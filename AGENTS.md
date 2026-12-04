@@ -13,6 +13,13 @@ Serves `GodUpload-Online-Viewer.html` on host port 3000 through nginx (`docker/n
 The file is bind-mounted read-only, so edits appear on reload — call `reload_preview` after changes.
 `?download=1` on the file URL returns it as an attachment.
 
+## Source bundle (ZIP)
+
+`./scripts/build-source-zip.sh` splits the standalone file into `source/index.html`,
+`source/styles.css`, `source/app.js` (viewable at `/source/`) and packages them as
+`download/GodUpload-Online-Viewer.zip`, served at `/download/GodUpload-Online-Viewer.zip`
+as an attachment. Re-run the script after editing the standalone HTML.
+
 ## Production integration (online.php)
 
 - Replace the `GODUPLOAD_CONFIG` object in the script with PHP output:
