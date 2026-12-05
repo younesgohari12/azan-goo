@@ -1,4 +1,28 @@
 services:
+  bundle:
+    image: python:3.12-slim
+    command:
+      - sh
+      - -ec
+      - |
+        while true; do
+          python /src/.base44/make-zip.py || true
+          sleep 10
+        done
+    volumes:
+      - ./:/src:ro
+      - bundle:/bundle
+    healthcheck:
+      test: ["CMD-SHELL", "test -s /bundle/GodUpload-Earnings.zip"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+      start_period: 5s
+    restart: on-failure
+    labels:
+      base44.project: "GodUpload Earnings"
+      base44.kind: "worker"
+
   web:
     image: nginx:alpine
     ports:
@@ -6,8 +30,12 @@ services:
     volumes:
       - ./GodUpload-Earnings.html:/usr/share/nginx/html/GodUpload-Earnings.html:ro
       - ./.base44/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - bundle:/bundle:ro
     environment:
       - BASE44_PREVIEW_MODE
+    depends_on:
+      bundle:
+        condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/GodUpload-Earnings.html | grep -q 'مرکز کسب درآمد' || exit 1"]
       interval: 10s
@@ -19,3 +47,6 @@ services:
       base44.project: "GodUpload Earnings"
       base44.kind: "web"
       base44.port: "3000"
+
+volumes:
+  bundle:

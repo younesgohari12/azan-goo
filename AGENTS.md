@@ -9,6 +9,10 @@ standalone interactive prototype of the GodUpload creator monetization dashboard
 - `docker compose -f docker-compose.base44.yml up -d --build`
 - nginx serves the bind-mounted file on host port 3000; `/` rewrites to
   `/GodUpload-Earnings.html`. `/download` returns the same file as an attachment.
+- `/download-zip` returns every repo source file as `GodUpload-Earnings.zip`
+  (`.git` excluded). The `bundle` service rebuilds that archive from `/src` every
+  10 seconds into the shared `bundle` volume, so the link always matches the
+  current checkout; no rebuild needed after editing files.
 - Because it is a static file with no dev server or HMR, call `reload_preview` after
   editing the HTML.
 
