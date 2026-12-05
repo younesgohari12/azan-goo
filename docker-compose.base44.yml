@@ -7,6 +7,7 @@ services:
       # Mount the single deliverable (the repo root itself is not world-readable).
       - ./GodUpload-Payment-Result.html:/usr/share/nginx/html/GodUpload-Payment-Result.html:ro
       - ./GodUpload-Payment-Result.html:/usr/share/nginx/html/index.html:ro
+      - ./downloads:/usr/share/nginx/html/downloads:ro
       - ./docker/nginx.base44.conf:/etc/nginx/conf.d/default.conf:ro
     restart: on-failure
     healthcheck:
