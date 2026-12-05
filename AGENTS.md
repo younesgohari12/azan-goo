@@ -10,7 +10,10 @@ no PHP backend and no dependency install.
 docker compose -f docker-compose.base44.yml up -d
 ```
 `nginx:1.27-alpine` serves the file read-only on host port 3000. `/` and
-`/GodUpload-Account-Settings.html` both return the page. Edits are picked up on
+`/GodUpload-Account-Settings.html` both return the page.
+`/GodUpload-Account-Settings.zip` downloads the packaged page (the committed
+zip is a build artifact — rebuild it whenever the HTML changes, e.g. with
+`docker run --rm -v "$PWD":/w -w /w python:3.12-slim python -c "import zipfile;zipfile.ZipFile('GodUpload-Account-Settings.zip','w',zipfile.ZIP_DEFLATED).write('GodUpload-Account-Settings.html')"`). Edits are picked up on
 the next page load (no live-reload dev server); call `reload_preview` after a
 change.
 
