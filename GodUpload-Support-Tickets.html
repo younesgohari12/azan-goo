@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#09090D" id="themeColor">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>تیکت‌های من — GodUpload</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%238B5CF6'/%3E%3Cpath d='M10 21a4 4 0 0 1 .4-8 5.4 5.4 0 0 1 10.3 1.4A3.3 3.3 0 0 1 21 21M16 24v-8m0 0-3 3m3-3 3 3' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('gu-theme')==='light'){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<style>
+/* ============ 1. Design tokens ============ */
+:root{
+  color-scheme: dark;
+  --bg:#09090D;
+  --sidebar:#0D0D12;
+  --card:#121218;
+  --surface:#191920;
+  --elevated:#22222C;
+  --text:#F1F1F5;
+  --text-2:#A5A5B5;
+  --text-3:#858596;
+  --accent:#8B5CF6;
+  --accent-2:#A78BFA;
+  --accent-ink:#EDE9FE;
+  --border:rgba(255,255,255,.08);
+  --border-strong:rgba(255,255,255,.14);
+  --track:rgba(255,255,255,.06);
+  --topbar:rgba(9,9,13,.74);
+  --overlay:rgba(4,4,7,.62);
+  --glow:rgba(139,92,246,.20);
+  --glow-2:rgba(99,102,241,.10);
+  --info:#60A5FA;    --info-bg:rgba(96,165,250,.12);   --info-bd:rgba(96,165,250,.24);
+  --success:#34D399; --success-bg:rgba(52,211,153,.12);--success-bd:rgba(52,211,153,.24);
+  --warning:#FBBF24; --warning-bg:rgba(251,191,36,.12);--warning-bd:rgba(251,191,36,.24);
+  --error:#F87171;   --error-bg:rgba(248,113,113,.12); --error-bd:rgba(248,113,113,.24);
+  --neutral:#9A9AAB; --neutral-bg:rgba(255,255,255,.05);--neutral-bd:rgba(255,255,255,.10);
+  --shadow-card:0 1px 0 rgba(255,255,255,.03) inset, 0 24px 48px -40px rgba(0,0,0,.9);
+  --shadow-lift:0 18px 40px -30px rgba(0,0,0,.9);
+  --r-card:18px;
+}
+[data-theme="light"]{
+  color-scheme: light;
+  --bg:#F5F5F8;
+  --sidebar:#FFFFFF;
+  --card:#FFFFFF;
+  --surface:#F7F7FA;
+  --elevated:#EFEFF5;
+  --text:#111119;
+  --text-2:#5B5B6B;
+  --text-3:#6E6E7E;
+  --accent:#7C3AED;
+  --accent-2:#6D28D9;
+  --accent-ink:#4C1D95;
+  --border:rgba(17,17,25,.08);
+  --border-strong:rgba(17,17,25,.15);
+  --track:rgba(17,17,25,.06);
+  --topbar:rgba(245,245,248,.84);
+  --overlay:rgba(17,17,25,.35);
+  --glow:rgba(124,58,237,.10);
+  --glow-2:rgba(99,102,241,.06);
+  --info:#2563EB;    --info-bg:rgba(37,99,235,.08);    --info-bd:rgba(37,99,235,.18);
+  --success:#059669; --success-bg:rgba(5,150,105,.08); --success-bd:rgba(5,150,105,.18);
+  --warning:#B45309; --warning-bg:rgba(180,83,9,.09);  --warning-bd:rgba(180,83,9,.20);
+  --error:#DC2626;   --error-bg:rgba(220,38,38,.08);   --error-bd:rgba(220,38,38,.18);
+  --neutral:#6B7280; --neutral-bg:rgba(107,114,128,.08);--neutral-bd:rgba(107,114,128,.18);
+  --shadow-card:0 1px 2px rgba(17,17,25,.04), 0 16px 32px -30px rgba(17,17,25,.45);
+  --shadow-lift:0 18px 36px -26px rgba(17,17,25,.35);
+}
+
+/* ============ 2. Base ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Vazirmatn",Tahoma,"Segoe UI",system-ui,sans-serif;
+  font-size:14px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(58% 46% at 88% -4%, var(--glow), transparent 70%),
+    radial-gradient(46% 40% at 4% 102%, var(--glow-2), transparent 72%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size:22px 22px;opacity:.3;
+}
+[data-theme="light"] body::after{background-image:radial-gradient(rgba(17,17,25,.05) 1px, transparent 1px);opacity:.35}
+::selection{background:rgba(139,92,246,.35);color:#fff}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+.ico{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body.no-scroll{overflow:hidden}
+.skip-link{
+  position:fixed;top:10px;right:10px;z-index:200;transform:translateY(-200%);
+  background:var(--elevated);color:var(--text);border:1px solid var(--border-strong);
+  padding:8px 14px;border-radius:10px;font-size:12px;text-decoration:none;transition:transform .18s;
+}
+.skip-link:focus{transform:translateY(0)}
+*{scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
+*::-webkit-scrollbar{width:9px;height:9px}
+*::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+*::-webkit-scrollbar-track{background:transparent}
+
+/* ============ 3. Layout ============ */
+.app{position:relative;z-index:1;display:flex;min-height:100vh}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+
+/* Sidebar */
+.sidebar{
+  width:264px;flex:0 0 264px;position:sticky;top:0;height:100vh;
+  display:flex;flex-direction:column;gap:4px;
+  padding:18px 14px 16px;
+  background:var(--sidebar);
+  border-inline-end:1px solid var(--border);
+  z-index:30;
+}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 6px 18px}
+.brand-mark{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(150deg,#A78BFA,#7C3AED 58%,#6D28D9);
+  box-shadow:0 10px 22px -12px rgba(139,92,246,.9), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.brand-mark .ico{width:21px;height:21px;stroke-width:1.9}
+.brand-text{display:flex;flex-direction:column;align-items:flex-start;min-width:0;line-height:1.35}
+.side-close{display:none;margin-inline-start:auto}
+.brand-name{font-size:15px;font-weight:700;letter-spacing:.2px;direction:ltr}
+.brand-sub{font-size:10.5px;color:var(--text-3);margin-top:1px}
+.nav{display:flex;flex-direction:column;gap:2px;overflow-y:auto;margin:0 -4px;padding:0 4px}
+.nav-group{margin-top:12px}
+.nav-label{font-size:10.5px;color:var(--text-3);padding:0 10px 6px;letter-spacing:.02em}
+.nav-item{
+  position:relative;display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;
+  border-radius:10px;border:1px solid transparent;
+  color:var(--text-2);font-size:13.5px;font-weight:500;text-decoration:none;
+  transition:background .16s,color .16s,border-color .16s;
+}
+.nav-item .ico{width:18px;height:18px;opacity:.85}
+.nav-item:hover{background:var(--surface);color:var(--text)}
+.nav-item.is-active{
+  background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.22);color:var(--accent-ink);
+}
+.nav-item.is-active::before{
+  content:"";position:absolute;inset-inline-start:0;top:9px;bottom:9px;width:3px;
+  border-radius:3px;background:var(--accent);
+}
+.nav-item.is-active .ico{opacity:1;color:var(--accent-2)}
+.nav-badge{
+  margin-inline-start:auto;min-width:19px;height:19px;padding:0 5px;border-radius:999px;
+  display:grid;place-items:center;font-size:10.5px;font-weight:600;
+  background:rgba(139,92,246,.2);color:#D8CCFF;
+}
+.nav-badge[hidden]{display:none}
+.side-help{
+  margin-top:auto;padding:14px;border-radius:16px;
+  background:linear-gradient(160deg,rgba(139,92,246,.16),rgba(139,92,246,.03));
+  border:1px solid rgba(139,92,246,.18);
+}
+.side-help-icon{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;margin-bottom:9px;
+  background:rgba(139,92,246,.16);color:var(--accent-2);border:1px solid rgba(139,92,246,.24);
+}
+.side-help-icon .ico{width:16px;height:16px}
+.side-help strong{display:block;font-size:12.5px;font-weight:600;margin-bottom:2px}
+.side-help p{font-size:11px;color:var(--text-2);line-height:1.8;margin:0 0 10px}
+.side-help-link{
+  display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:9px;
+  background:var(--accent);color:#fff;font-size:11.5px;font-weight:600;text-decoration:none;
+  transition:filter .16s,transform .16s;
+}
+.side-help-link:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.side-help-link .ico{width:14px;height:14px}
+.nav-scrim{display:none}
+
+/* Topbar */
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;
+  height:64px;padding:0 30px;
+  background:var(--topbar);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-toggle{display:none}
+.crumbs{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-3);min-width:0}
+.crumbs a{text-decoration:none;color:var(--text-3);transition:color .16s}
+.crumbs a:hover{color:var(--text)}
+.crumbs .sep{width:13px;height:13px;opacity:.5}
+.crumbs .current{color:var(--text);font-weight:500}
+.topbar-actions{margin-inline-start:auto;display:flex;align-items:center;gap:6px}
+.icon-btn{
+  width:36px;height:36px;border-radius:10px;border:1px solid transparent;background:transparent;
+  color:var(--text-2);display:grid;place-items:center;cursor:pointer;position:relative;
+  transition:background .16s,color .16s,border-color .16s;
+}
+.icon-btn:hover{background:var(--surface);color:var(--text);border-color:var(--border)}
+.icon-btn .ico{width:18px;height:18px}
+.icon-btn.has-dot::after{
+  content:"";position:absolute;top:8px;inset-inline-end:9px;width:7px;height:7px;border-radius:50%;
+  background:var(--success);box-shadow:0 0 0 3px var(--sidebar);
+}
+.theme-toggle .ico-moon{display:none}
+[data-theme="light"] .theme-toggle .ico-sun{display:none}
+[data-theme="light"] .theme-toggle .ico-moon{display:block}
+.topbar-user{display:flex;align-items:center;gap:9px;padding-inline-start:10px;margin-inline-start:4px;border-inline-start:1px solid var(--border)}
+.avatar{
+  width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#A78BFA,#6D28D9);color:#fff;font-size:11.5px;font-weight:600;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+}
+.topbar-user-text{display:flex;flex-direction:column;line-height:1.35}
+.topbar-user-text strong{font-size:12px;font-weight:600}
+.topbar-user-text small{font-size:10px;color:var(--text-3)}
+
+/* Content */
+.content{width:100%;max-width:1480px;margin-inline:auto;padding:24px 30px 46px}
+
+/* ============ 4. Buttons ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:40px;padding:0 16px;border-radius:11px;border:1px solid transparent;
+  font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;
+  transition:transform .16s,filter .16s,background .16s,border-color .16s;
+}
+.btn .ico{width:16px;height:16px}
+.btn-primary{
+  background:linear-gradient(180deg,#9B7BFF,#7C3AED);color:#fff;
+  box-shadow:0 10px 24px -12px rgba(139,92,246,.9), inset 0 1px 0 rgba(255,255,255,.28);
+}
+.btn-primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+.btn-ghost{background:var(--surface);border-color:var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--border-strong);background:var(--elevated)}
+
+/* ============ 5. Page head ============ */
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:16px}
+.page-head h1{font-size:25px;font-weight:700;line-height:1.45;letter-spacing:-.2px}
+.page-head p{font-size:13px;color:var(--text-2);margin-top:3px;max-width:640px}
+.page-head .btn{flex:0 0 auto;margin-top:4px}
+
+/* ============ 6. Demo strip ============ */
+.demo-bar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:8px 12px;margin-bottom:16px;
+  border:1px dashed rgba(139,92,246,.32);border-radius:12px;
+  background:rgba(139,92,246,.06);
+  font-size:11.5px;color:var(--text-2);
+}
+.demo-bar[hidden]{display:none}
+.demo-tag{
+  font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;
+  background:rgba(139,92,246,.18);color:#DDD6FE;
+}
+.demo-bar p{flex:1;min-width:180px;margin:0;line-height:1.8}
+.demo-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.demo-actions button{
+  height:26px;padding:0 9px;border-radius:8px;cursor:pointer;
+  border:1px solid var(--border);background:var(--surface);color:var(--text-2);
+  font-size:10.5px;font-weight:500;transition:background .16s,color .16s,border-color .16s;
+}
+.demo-actions button:hover{color:var(--text);border-color:var(--border-strong)}
+.demo-actions button.is-on{background:rgba(139,92,246,.18);border-color:rgba(139,92,246,.4);color:#EDE9FE}
+.demo-close{width:24px;height:24px;padding:0;display:grid;place-items:center;border:0;background:transparent;color:var(--text-3);cursor:pointer;border-radius:6px}
+.demo-close:hover{background:var(--surface);color:var(--text)}
+.demo-close .ico{width:14px;height:14px}
+
+/* ============ 7. Stats ============ */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stat{
+  position:relative;display:flex;flex-direction:column;gap:8px;overflow:hidden;
+  padding:15px 16px 14px;border-radius:16px;border:1px solid var(--border);
+  background:var(--card);color:inherit;text-decoration:none;
+  box-shadow:var(--shadow-card);
+  transition:transform .16s,border-color .16s,box-shadow .16s;
+}
+.stat::before{
+  content:"";position:absolute;top:-55%;inset-inline-end:-25%;width:80%;height:150%;
+  background:radial-gradient(circle at center,var(--tone-bg),transparent 70%);
+  opacity:.85;pointer-events:none;
+}
+.stat:hover{transform:translateY(-2px);border-color:var(--border-strong);box-shadow:var(--shadow-lift)}
+.stat.is-active{border-color:var(--tone-bd)}
+.stat[aria-disabled="true"]{opacity:.6;cursor:default;transform:none}
+.stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative}
+.stat-icon{
+  width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+  background:var(--tone-bg);border:1px solid var(--tone-bd);color:var(--tone-fg);
+}
+.stat-icon .ico{width:18px;height:18px}
+.stat-share{font-size:11px;color:var(--text-3)}
+.stat-count{font-size:26px;font-weight:700;line-height:1.15;position:relative;font-feature-settings:"ss01"}
+.stat-label{font-size:12.5px;color:var(--text-2);position:relative;line-height:1.6}
+.stat-bar{height:4px;border-radius:99px;background:var(--track);overflow:hidden;margin-top:2px;position:relative}
+.stat-bar i{display:block;height:100%;border-radius:inherit;background:var(--tone-fg);opacity:.75;transition:width .4s ease}
+.tone-info{--tone-fg:var(--info);--tone-bg:var(--info-bg);--tone-bd:var(--info-bd)}
+.tone-success{--tone-fg:var(--success);--tone-bg:var(--success-bg);--tone-bd:var(--success-bd)}
+.tone-warn{--tone-fg:var(--warning);--tone-bg:var(--warning-bg);--tone-bd:var(--warning-bd)}
+.tone-neutral{--tone-fg:var(--neutral);--tone-bg:var(--neutral-bg);--tone-bd:var(--neutral-bd)}
+.tone-error{--tone-fg:var(--error);--tone-bg:var(--error-bg);--tone-bd:var(--error-bd)}
+
+/* ============ 8. Filters + search ============ */
+.filters{
+  display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;
+  padding:2px 0 6px;margin:0 -2px;scrollbar-width:none;
+}
+.filters::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;
+  border-radius:999px;border:1px solid var(--border);background:var(--card);
+  color:var(--text-2);font-size:12.5px;font-weight:500;text-decoration:none;
+  transition:background .16s,color .16s,border-color .16s;
+}
+.chip:hover{color:var(--text);border-color:var(--border-strong)}
+.chip.is-active{background:rgba(139,92,246,.14);border-color:rgba(139,92,246,.4);color:var(--accent-ink)}
+.chip-count{
+  min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:grid;place-items:center;
+  background:var(--track);color:var(--text-2);font-size:11px;font-weight:500;
+}
+.chip.is-active .chip-count{background:var(--accent);color:#fff}
+.searchbar{
+  display:flex;align-items:center;gap:12px;margin:10px 0 16px;padding:7px 8px;
+  border:1px solid var(--border);border-radius:14px;background:var(--card);
+  box-shadow:var(--shadow-card);
+}
+.search-field{
+  flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:38px;padding:0 10px;
+  border-radius:10px;background:var(--surface);border:1px solid transparent;
+  transition:border-color .16s,box-shadow .16s;
+}
+.search-field:focus-within{border-color:rgba(139,92,246,.5);box-shadow:0 0 0 3px rgba(139,92,246,.12)}
+.search-field .ico{width:16px;height:16px;color:var(--text-3)}
+.search-field input{
+  flex:1;min-width:0;background:none;border:0;outline:none;color:var(--text);
+  font-family:inherit;font-size:13px;line-height:1.6;
+}
+.search-field input::placeholder{color:var(--text-3)}
+.search-field input::-webkit-search-cancel-button{display:none}
+.search-clear{
+  width:24px;height:24px;border:0;border-radius:7px;background:transparent;color:var(--text-3);
+  display:grid;place-items:center;cursor:pointer;flex:0 0 auto;
+}
+.search-clear:hover{background:var(--elevated);color:var(--text)}
+.search-clear .ico{width:13px;height:13px}
+.search-clear[hidden]{display:none}
+.search-meta{display:flex;align-items:center;gap:10px;padding-inline-end:8px;flex:0 0 auto}
+.sort-chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--text-3);white-space:nowrap}
+.sort-chip .ico{width:13px;height:13px}
+.result-count{font-size:11.5px;color:var(--text-2);white-space:nowrap;font-weight:500}
+.searchbar.is-disabled{opacity:.6}
+.searchbar.is-disabled input{cursor:not-allowed}
+
+/* ============ 9. Inbox ============ */
+.inbox{
+  border:1px solid var(--border);border-radius:var(--r-card);background:var(--card);
+  overflow:hidden;box-shadow:var(--shadow-card);
+}
+.inbox-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 18px;border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);
+}
+.inbox-title{display:flex;align-items:center;gap:9px;min-width:0}
+.inbox-title h2{font-size:14px;font-weight:600;white-space:nowrap}
+.pill-soft{
+  font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap;
+  background:var(--surface);border:1px solid var(--border);color:var(--text-2);
+}
+.inbox-hint{font-size:11.5px;color:var(--text-3);white-space:nowrap}
+.ticket-list{display:flex;flex-direction:column}
+.ticket-row{
+  position:relative;display:grid;
+  grid-template-columns:10px minmax(0,1fr) auto auto auto;
+  grid-template-areas:"dot main status time cta";
+  align-items:center;gap:14px;
+  min-height:76px;padding:0 18px;
+  border-bottom:1px solid var(--border);
+  text-decoration:none;color:inherit;
+  transition:background .16s;
+}
+.ticket-row:last-child{border-bottom:0}
+.ticket-row:hover{background:var(--surface)}
+.ticket-row:focus-visible{outline:2px solid var(--accent-2);outline-offset:-2px;background:var(--surface)}
+.row-dot{grid-area:dot;width:8px;height:8px;border-radius:50%;background:transparent;justify-self:center}
+.ticket-row.is-unread{background:linear-gradient(270deg,rgba(139,92,246,.055),transparent 45%)}
+.ticket-row.is-unread .row-dot{
+  background:var(--accent-2);
+  box-shadow:0 0 0 4px rgba(139,92,246,.16),0 0 12px rgba(167,139,250,.7);
+}
+.ticket-main{grid-area:main;min-width:0;display:flex;flex-direction:column;gap:3px;padding-block:12px}
+.ticket-subject-row{display:flex;align-items:center;gap:8px;min-width:0}
+.ticket-subject{
+  font-size:14px;font-weight:500;color:var(--text);min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.ticket-row.is-unread .ticket-subject{font-weight:600;color:var(--text)}
+.unread-chip{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 7px;
+  border-radius:999px;font-size:10.5px;font-weight:600;
+  background:rgba(139,92,246,.16);border:1px solid rgba(139,92,246,.26);color:#D8CCFF;
+}
+.unread-chip-dot{width:5px;height:5px;border-radius:50%;background:#C4B5FD}
+.ticket-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--text-3);min-width:0}
+.ticket-code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:10.8px;letter-spacing:.03em;color:var(--text-2);
+  direction:ltr;unicode-bidi:isolate;white-space:nowrap;
+}
+.meta-dot{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5;flex:0 0 auto}
+.ticket-dept{white-space:nowrap}
+.ticket-attach{display:inline-flex;align-items:center;gap:3px;color:var(--text-3);white-space:nowrap}
+.ticket-attach .ico{width:12px;height:12px}
+.status{
+  display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 9px;border-radius:999px;
+  font-size:11px;font-weight:500;white-space:nowrap;
+  background:var(--tone-bg);border:1px solid var(--tone-bd);color:var(--tone-fg);
+}
+.status .status-dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.ticket-row > .status{grid-area:status}
+.ticket-time{
+  grid-area:time;display:inline-flex;align-items:center;gap:5px;
+  font-size:11.5px;color:var(--text-3);white-space:nowrap;
+}
+.ticket-time .ico{width:13px;height:13px;opacity:.8}
+.ticket-cta{
+  grid-area:cta;display:inline-flex;align-items:center;gap:4px;
+  font-size:11.5px;font-weight:600;color:var(--text-2);white-space:nowrap;
+  transition:color .16s;
+}
+.ticket-cta .ico{width:14px;height:14px;transition:transform .16s}
+.ticket-row:hover .ticket-cta{color:var(--accent-2)}
+.ticket-row:hover .ticket-cta .ico{transform:translateX(-3px)}
+
+/* ============ 10. States ============ */
+.state{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:52px 24px 56px;min-height:330px;
+}
+.state-art{
+  position:relative;width:108px;height:108px;display:grid;place-items:center;margin-bottom:16px;
+  color:var(--tone-fg);
+}
+.state-art .ring{position:absolute;inset:0;border-radius:50%;border:1px dashed var(--border-strong)}
+.state-art .ring:nth-child(2){
+  inset:13px;border-style:solid;border-color:var(--border);
+  background:radial-gradient(circle at 50% 32%,var(--tone-bg),transparent 72%);
+}
+.state-art .ico{position:relative;width:36px;height:36px;stroke-width:1.6}
+.state-art::before,.state-art::after{
+  content:"";position:absolute;border-radius:2px;background:var(--tone-fg);opacity:.22;
+  width:6px;height:6px;transform:rotate(45deg);
+}
+.state-art::before{top:2px;inset-inline-start:16px}
+.state-art::after{bottom:8px;inset-inline-end:12px;width:4px;height:4px;opacity:.35}
+.state h3{font-size:15px;font-weight:600;margin-bottom:5px}
+.state p{font-size:12.5px;color:var(--text-2);max-width:340px;margin-bottom:18px;line-height:1.9}
+.noscript{
+  margin:16px;padding:12px 14px;border-radius:12px;font-size:12px;
+  background:var(--warning-bg);border:1px solid var(--warning-bd);color:var(--text);
+}
+
+/* ============ 11. Support cards ============ */
+.support-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px;margin-top:16px}
+.card{
+  border:1px solid var(--border);border-radius:16px;background:var(--card);
+  padding:16px 18px;box-shadow:var(--shadow-card);
+}
+.card-head{display:flex;align-items:center;gap:10px}
+.card-head-icon{
+  width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto;
+  background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.22);color:var(--accent-2);
+}
+.card-head-icon .ico{width:16px;height:16px}
+.card-head h2{font-size:13px;font-weight:600;line-height:1.5}
+.card-head p{font-size:11px;color:var(--text-3);margin-top:1px}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.steps li{display:flex;gap:10px;align-items:flex-start}
+.step-n{
+  width:24px;height:24px;flex:0 0 24px;border-radius:8px;display:grid;place-items:center;
+  background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.22);
+  color:#C4B5FD;font-size:11px;font-weight:600;
+}
+.steps strong{display:block;font-size:12.5px;font-weight:600;margin-bottom:1px}
+.steps p{font-size:11.5px;color:var(--text-2);line-height:1.8}
+.legend{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.legend li{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.legend small{font-size:11px;color:var(--text-3);text-align:end}
+.status.status--sm{height:22px;padding:0 8px;font-size:10.5px}
+.status.status--sm .status-dot{width:5px;height:5px}
+.privacy p{font-size:11.5px;color:var(--text-2);line-height:1.9;margin-top:12px}
+.text-link{
+  display:inline-flex;align-items:center;gap:5px;margin-top:13px;
+  font-size:11.5px;font-weight:600;color:var(--accent-2);text-decoration:none;
+}
+.text-link:hover{color:var(--accent)}
+.text-link .ico{width:13px;height:13px}
+.privacy .card-head-icon{background:var(--success-bg);border-color:var(--success-bd);color:var(--success)}
+
+/* ============ 12. Drawer ============ */
+.drawer-layer{position:fixed;inset:0;z-index:60}
+.drawer-layer[hidden]{display:none}
+.drawer-scrim{
+  position:absolute;inset:0;background:var(--overlay);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;transition:opacity .22s;
+}
+.drawer{
+  position:absolute;inset-block:0;inset-inline-end:0;width:min(430px,100%);
+  display:flex;flex-direction:column;background:var(--card);
+  border-inline-start:1px solid var(--border);
+  box-shadow:-24px 0 70px -40px rgba(0,0,0,.9);
+  transform:translateX(-100%);transition:transform .26s cubic-bezier(.2,.8,.2,1);
+}
+.drawer-layer.is-open .drawer-scrim{opacity:1}
+.drawer-layer.is-open .drawer{transform:translateX(0)}
+.drawer-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:14px 18px;border-bottom:1px solid var(--border);
+}
+.drawer-head h2{font-size:13px;font-weight:600}
+.drawer-body{flex:1;overflow-y:auto;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.drawer-tags{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.drawer-subject{font-size:17px;font-weight:600;line-height:1.75}
+.drawer-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.meta-item{
+  display:flex;flex-direction:column;gap:1px;padding:8px 11px;
+  background:var(--surface);border:1px solid var(--border);border-radius:11px;
+}
+.meta-label{font-size:10.5px;color:var(--text-3)}
+.meta-value{font-size:12.5px;color:var(--text)}
+.drawer-message{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+.drawer-message p{font-size:12.5px;color:var(--text-2);line-height:1.95;margin-top:4px}
+.drawer-note{display:flex;gap:7px;align-items:flex-start;font-size:11px;color:var(--text-3);line-height:1.9}
+.drawer-note .ico{width:14px;height:14px;margin-top:3px;color:var(--success);flex:0 0 auto}
+.drawer-foot{display:flex;gap:8px;padding:13px 18px;border-top:1px solid var(--border);background:var(--card)}
+.drawer-foot .btn-primary{flex:1}
+.drawer-foot .btn-ghost{flex:0 0 auto}
+
+/* ============ 13. Responsive ============ */
+@media (max-width:1280px){
+  .content{padding:22px 22px 40px}
+  .topbar{padding:0 22px}
+}
+@media (max-width:1180px){
+  .support-grid{grid-template-columns:1fr 1fr}
+  .support-grid > :first-child{grid-column:1/-1}
+}
+@media (max-width:1024px){
+  .sidebar{
+    position:fixed;inset-block:0;inset-inline-start:0;width:280px;flex-basis:280px;
+    transform:translateX(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1);
+    z-index:50;box-shadow:-30px 0 70px -40px rgba(0,0,0,.9);
+  }
+  body.nav-open .sidebar{transform:translateX(0)}
+  body.nav-open .nav-scrim{
+    display:block;position:fixed;inset:0;z-index:45;
+    background:var(--overlay);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  }
+  .nav-toggle{display:grid}
+  .side-close{display:grid}
+  .content{padding:22px 20px 40px}
+  .topbar{padding:0 20px}
+}
+@media (max-width:860px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inbox-hint{display:none}
+  .ticket-row{
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"main main main" "status time cta";
+    gap:7px 12px;padding:12px 14px;min-height:0;
+  }
+  .ticket-main{padding-block:0;gap:4px}
+  .ticket-subject{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.6}
+  .ticket-time{justify-self:end}
+  .ticket-cta span{display:none}
+  .ticket-cta .ico{width:16px;height:16px}
+  .state{min-height:300px;padding:44px 20px 48px}
+}
+@media (max-width:720px){
+  .content{padding:16px 14px 32px}
+  .topbar{height:58px;padding:0 14px}
+  .page-head{flex-direction:column;align-items:stretch;gap:12px}
+  .page-head h1{font-size:22px}
+  .page-head p{font-size:12.5px}
+  .page-head .btn{width:100%;margin-top:0}
+  .support-grid{grid-template-columns:1fr}
+  .support-grid > :first-child{grid-column:auto}
+  .searchbar{flex-wrap:wrap;gap:8px;padding:7px}
+  .search-meta{width:100%;justify-content:space-between;padding:0 4px 2px}
+  .sort-chip{display:none}
+  .demo-bar{padding:8px 10px}
+  .demo-bar p{min-width:0;font-size:11px}
+  .drawer{width:100%}
+  .drawer-meta{grid-template-columns:1fr 1fr}
+}
+@media (max-width:420px){
+  .stat{padding:12px;border-radius:14px}
+  .stat-count{font-size:22px}
+  .stat-label{font-size:11px}
+  .stat-icon{width:32px;height:32px}
+  .chip{height:32px;font-size:11.5px;padding:0 10px}
+  .topbar-user-text{display:none}
+  .topbar-user{padding-inline-start:8px;margin-inline-start:2px}
+  .drawer-meta{grid-template-columns:1fr}
+}
+
+/* ============ 14. Light theme component tweaks ============ */
+[data-theme="light"] .nav-item.is-active{
+  background:rgba(124,58,237,.08);border-color:rgba(124,58,237,.18);color:#5B21B6;
+}
+[data-theme="light"] .nav-item.is-active .ico{color:var(--accent)}
+[data-theme="light"] .nav-badge{background:rgba(124,58,237,.12);color:#5B21B6}
+[data-theme="light"] .side-help{
+  background:linear-gradient(160deg,rgba(124,58,237,.09),rgba(124,58,237,.02));
+  border-color:rgba(124,58,237,.16);
+}
+[data-theme="light"] .side-help-icon{background:rgba(124,58,237,.1);border-color:rgba(124,58,237,.2);color:var(--accent)}
+[data-theme="light"] .chip.is-active{background:rgba(124,58,237,.1);border-color:rgba(124,58,237,.3);color:#5B21B6}
+[data-theme="light"] .chip.is-active .chip-count{background:var(--accent);color:#fff}
+[data-theme="light"] .unread-chip{background:rgba(124,58,237,.1);border-color:rgba(124,58,237,.2);color:#5B21B6}
+[data-theme="light"] .unread-chip-dot{background:var(--accent)}
+[data-theme="light"] .ticket-row.is-unread{background:linear-gradient(270deg,rgba(124,58,237,.05),transparent 48%)}
+[data-theme="light"] .btn-primary{
+  background:linear-gradient(180deg,#8B5CF6,#6D28D9);
+  box-shadow:0 10px 24px -14px rgba(124,58,237,.7), inset 0 1px 0 rgba(255,255,255,.25);
+}
+[data-theme="light"] .demo-actions button.is-on{background:rgba(124,58,237,.12);border-color:rgba(124,58,237,.3);color:#5B21B6}
+[data-theme="light"] .demo-tag{background:rgba(124,58,237,.12);color:#5B21B6}
+[data-theme="light"] .step-n{background:rgba(124,58,237,.09);border-color:rgba(124,58,237,.2);color:#6D28D9}
+[data-theme="light"] .card-head-icon{background:rgba(124,58,237,.08);border-color:rgba(124,58,237,.18);color:var(--accent)}
+[data-theme="light"] .drawer{box-shadow:-24px 0 70px -45px rgba(17,17,25,.5)}
+[data-theme="light"] .topbar{box-shadow:0 1px 0 rgba(17,17,25,.02)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.1l2 2.5h7.9A2.5 2.5 0 0 1 21 10v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.4"/><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="M8.2 10.9 15.8 6.4M8.2 13.1l7.6 4.5"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18"/><path d="M16.5 15h.01"/></symbol>
+  <symbol id="i-life" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.4"/><path d="M5.9 5.9l3.7 3.7M14.4 14.4l3.7 3.7M18.1 5.9l-3.7 3.7M9.6 14.4l-3.7 3.7"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.11a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.11A1.7 1.7 0 0 0 4.6 8.86a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.11a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.11a1.7 1.7 0 0 0-1.49 1z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.3-3.3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8.5a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+  <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="M21 11.5 12.6 19.9a5 5 0 0 1-7.1-7.1l8.4-8.4a3.4 3.4 0 0 1 4.8 4.8l-8.4 8.4a1.8 1.8 0 0 1-2.5-2.5l7.7-7.7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.6a8.5 8.5 0 1 1 16.1-3.9z"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.2 2.5 2.5 4.7-5.2"/></symbol>
+  <symbol id="i-circle-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.3 2.9 17a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.7v5.6c0 4.4 3 8.2 7 9.7 4-1.5 7-5.3 7-9.7V5.7z"/><path d="m9.2 12 2 2 3.6-4"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5"/><path d="M8 7h8"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 12.5 5.4 6A2 2 0 0 1 7.3 4.5h9.4A2 2 0 0 1 18.6 6L21 12.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 12.5h5l1.5 2.5h5L16 12.5h5"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.4"/><path d="M20 5v6h-6"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18.1l-1.8-5.5L4.7 10.8 10.2 9z"/></symbol>
+  <symbol id="i-cloud-up" viewBox="0 0 24 24"><path d="M7.4 17.5A4.5 4.5 0 0 1 7 8.6a6 6 0 0 1 11.4 1.5 3.7 3.7 0 0 1-.6 7.4"/><path d="M12 20.5V11"/><path d="m8.8 14.2 3.2-3.2 3.2 3.2"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="ناوبری اصلی">
+    <div class="brand">
+      <span class="brand-mark"><svg class="ico" aria-hidden="true"><use href="#i-cloud-up"/></svg></span>
+      <span class="brand-text">
+        <span class="brand-name">GodUpload</span>
+        <span class="brand-sub">مرکز پشتیبانی</span>
+      </span>
+      <button class="icon-btn side-close" id="navClose" type="button" aria-label="بستن منو">
+        <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-group">
+        <p class="nav-label">فضای کاری</p>
+        <a class="nav-item" href="/dashboard.php"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>داشبورد</a>
+        <a class="nav-item" href="/files.php"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg>فایل‌های من</a>
+        <a class="nav-item" href="/share.php"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg>اشتراک‌گذاری</a>
+        <a class="nav-item" href="/wallet.php"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg>کیف پول</a>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label">حساب</p>
+        <a class="nav-item is-active" href="/tickets.php" aria-current="page">
+          <svg class="ico" aria-hidden="true"><use href="#i-life"/></svg>پشتیبانی
+          <span class="nav-badge" id="navBadge">۷</span>
+        </a>
+        <a class="nav-item" href="/settings.php"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg>تنظیمات</a>
+      </div>
+    </nav>
+
+    <div class="side-help">
+      <span class="side-help-icon"><svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+      <strong>به کمک نیاز داری؟</strong>
+      <p>پاسخ کارشناسان از طریق تیکت ارسال می‌شود.</p>
+      <a class="side-help-link" href="/new-ticket.php"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>ثبت تیکت جدید</a>
+    </div>
+  </aside>
+
+  <div class="nav-scrim" id="navScrim" aria-hidden="true"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="sidebar">
+        <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+      <nav class="crumbs" aria-label="مسیر صفحه">
+        <a href="/dashboard.php">پنل کاربری</a>
+        <svg class="ico sep" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+        <span class="current" aria-current="page">پشتیبانی</span>
+      </nav>
+      <div class="topbar-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="فعال‌سازی تم روشن" aria-pressed="false">
+          <svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button class="icon-btn has-dot" type="button" aria-label="اعلان‌ها">
+          <svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>
+        </button>
+        <div class="topbar-user">
+          <span class="avatar" aria-hidden="true">آم</span>
+          <span class="topbar-user-text"><strong>آرش محمدی</strong><small>حساب شخصی</small></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="content" id="main">
+      <div class="page-head">
+        <div>
+          <h1>تیکت‌های من</h1>
+          <p>درخواست‌ها، پاسخ کارشناسان و فایل‌های پیوست رو یکجا مدیریت کن.</p>
+        </div>
+        <a class="btn btn-primary" href="/new-ticket.php">
+          <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>
+          تیکت جدید
+        </a>
+      </div>
+
+      <div class="demo-bar" id="demoBar">
+        <span class="demo-tag">نمونه</span>
+        <p>این صفحه با داده‌های نمونه نمایش داده می‌شود؛ هیچ تیکتی ارسال یا علامت‌گذاری نمی‌شود.</p>
+        <div class="demo-actions">
+          <button type="button" data-demo="empty">بدون تیکت</button>
+          <button type="button" data-demo="error">خطای بارگذاری</button>
+          <button type="button" data-demo="locked">دسترسی محدود</button>
+          <button type="button" data-demo="reset">بازنشانی</button>
+          <button type="button" class="demo-close" id="demoClose" aria-label="بستن نوار نمایشی">
+            <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <section class="stats" id="stats" aria-label="آمار تیکت‌های من">
+        <a class="stat tone-info" href="/tickets.php?status=open" data-filter="open" data-stat="open">
+          <span class="stat-top">
+            <span class="stat-icon"><svg class="ico" aria-hidden="true"><use href="#i-circle-dot"/></svg></span>
+            <span class="stat-share" data-share>۲۵٪</span>
+          </span>
+          <span class="stat-count" data-count>۳</span>
+          <span class="stat-label">باز</span>
+          <span class="stat-bar" aria-hidden="true"><i data-bar style="width:25%"></i></span>
+        </a>
+        <a class="stat tone-success" href="/tickets.php?status=answered" data-filter="answered" data-stat="answered">
+          <span class="stat-top">
+            <span class="stat-icon"><svg class="ico" aria-hidden="true"><use href="#i-check-circle"/></svg></span>
+            <span class="stat-share" data-share>۳۳٪</span>
+          </span>
+          <span class="stat-count" data-count>۴</span>
+          <span class="stat-label">پاسخ داده‌شده</span>
+          <span class="stat-bar" aria-hidden="true"><i data-bar style="width:33%"></i></span>
+        </a>
+        <a class="stat tone-warn" href="/tickets.php?status=customer_reply" data-filter="customer_reply" data-stat="customer_reply">
+          <span class="stat-top">
+            <span class="stat-icon"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <span class="stat-share" data-share>۲۵٪</span>
+          </span>
+          <span class="stat-count" data-count>۳</span>
+          <span class="stat-label">در انتظار پشتیبانی</span>
+          <span class="stat-bar" aria-hidden="true"><i data-bar style="width:25%"></i></span>
+        </a>
+        <a class="stat tone-neutral" href="/tickets.php?status=closed" data-filter="closed" data-stat="closed">
+          <span class="stat-top">
+            <span class="stat-icon"><svg class="ico" aria-hidden="true"><use href="#i-archive"/></svg></span>
+            <span class="stat-share" data-share>۱۷٪</span>
+          </span>
+          <span class="stat-count" data-count>۲</span>
+          <span class="stat-label">بسته</span>
+          <span class="stat-bar" aria-hidden="true"><i data-bar style="width:17%"></i></span>
+        </a>
+      </section>
+
+      <nav class="filters" aria-label="فیلتر وضعیت تیکت‌ها">
+        <a class="chip is-active" href="/tickets.php?status=all" data-filter="all" aria-current="true">همه <span class="chip-count" data-chip-count>۱۲</span></a>
+        <a class="chip" href="/tickets.php?status=open" data-filter="open">باز <span class="chip-count" data-chip-count>۳</span></a>
+        <a class="chip" href="/tickets.php?status=answered" data-filter="answered">پاسخ داده‌شده <span class="chip-count" data-chip-count>۴</span></a>
+        <a class="chip" href="/tickets.php?status=customer_reply" data-filter="customer_reply">در انتظار پشتیبانی <span class="chip-count" data-chip-count>۳</span></a>
+        <a class="chip" href="/tickets.php?status=closed" data-filter="closed">بسته <span class="chip-count" data-chip-count>۲</span></a>
+      </nav>
+
+      <div class="searchbar" role="search">
+        <div class="search-field">
+          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="ticketSearch" type="search" aria-label="جستجوی تیکت‌ها" placeholder="جستجو در موضوع، کد تیکت یا دپارتمان…" autocomplete="off" spellcheck="false">
+          <button class="search-clear" id="searchClear" type="button" aria-label="پاک کردن جستجو" hidden>
+            <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
+          </button>
+        </div>
+        <div class="search-meta">
+          <span class="sort-chip"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>مرتب‌سازی: آخرین پیام</span>
+          <span class="result-count" id="resultCount" aria-live="polite">۱۲ تیکت</span>
+        </div>
+      </div>
+
+      <!-- Production keeps the server-side order (latest message) and the existing ownership filters. -->
+      <section class="inbox" aria-labelledby="inboxTitle">
+        <div class="inbox-head">
+          <div class="inbox-title">
+            <h2 id="inboxTitle">صندوق تیکت‌ها</h2>
+            <span class="pill-soft" id="inboxCount">۱۲ تیکت</span>
+          </div>
+          <p class="inbox-hint">مرتب‌شده بر اساس آخرین پیام</p>
+        </div>
+        <div class="ticket-list" id="ticketList"></div>
+        <noscript><div class="noscript">برای نمایش و فیلتر تیکت‌ها، JavaScript مرورگر را فعال کن.</div></noscript>
+      </section>
+
+      <section class="support-grid" aria-label="اطلاعات پشتیبانی">
+        <article class="card">
+          <div class="card-head">
+            <span class="card-head-icon"><svg class="ico" aria-hidden="true"><use href="#i-life"/></svg></span>
+            <div>
+              <h2>راهنمای پشتیبانی</h2>
+              <p>سه قدم برای پیگیری سریع‌تر</p>
+            </div>
+          </div>
+          <ol class="steps">
+            <li>
+              <span class="step-n">۱</span>
+              <div><strong>موضوع را دقیق انتخاب کن</strong><p>دسته‌بندی درست و توضیح کوتاه، زمان بررسی را کوتاه‌تر می‌کند.</p></div>
+            </li>
+            <li>
+              <span class="step-n">۲</span>
+              <div><strong>پاسخ‌ها را همین‌جا ببین</strong><p>پاسخ‌های خوانده‌نشده با نشان «پاسخ جدید» مشخص می‌شوند.</p></div>
+            </li>
+            <li>
+              <span class="step-n">۳</span>
+              <div><strong>تیکت تکراری نساز</strong><p>برای پیگیری همان موضوع، داخل همان تیکت پاسخ بده.</p></div>
+            </li>
+          </ol>
+          <a class="text-link" href="/help.php">مطالعه مقالات راهنما<svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg></a>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-head-icon"><svg class="ico" aria-hidden="true"><use href="#i-filter"/></svg></span>
+            <div>
+              <h2>معنی وضعیت‌ها</h2>
+              <p>وضعیت هر تیکت چه می‌گوید</p>
+            </div>
+          </div>
+          <ul class="legend">
+            <li><span class="status status--sm tone-info"><span class="status-dot"></span>باز</span><small>در انتظار بررسی اولیه</small></li>
+            <li><span class="status status--sm tone-success"><span class="status-dot"></span>پاسخ داده‌شده</span><small>کارشناس پاسخ داده است</small></li>
+            <li><span class="status status--sm tone-warn"><span class="status-dot"></span>در انتظار پشتیبانی</span><small>پاسخ تو ثبت شده است</small></li>
+            <li><span class="status status--sm tone-neutral"><span class="status-dot"></span>بسته</span><small>این تیکت پایان یافته است</small></li>
+          </ul>
+        </article>
+
+        <article class="card privacy">
+          <div class="card-head">
+            <span class="card-head-icon"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <div>
+              <h2>پیوست‌ها و حریم خصوصی</h2>
+              <p>فقط برای حساب تو</p>
+            </div>
+          </div>
+          <p>فایل‌های پیوست فقط داخل صفحه همان تیکت و برای حساب تو نمایش داده می‌شوند و در این فهرست بارگذاری نمی‌شوند.</p>
+          <a class="text-link" href="/privacy.php">سیاست حریم خصوصی<svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg></a>
+        </article>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="drawer-layer" id="drawerLayer" hidden>
+  <div class="drawer-scrim" data-close-drawer></div>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerSubject" tabindex="-1">
+    <header class="drawer-head">
+      <h2>پیش‌نمایش تیکت</h2>
+      <button class="icon-btn" id="drawerClose" type="button" aria-label="بستن پیش‌نمایش">
+        <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </header>
+    <div class="drawer-body">
+      <div class="drawer-tags">
+        <span class="status tone-info" id="dStatus"><span class="status-dot"></span>باز</span>
+        <span class="ticket-code" id="dCode" dir="ltr">GD-TKT-0000</span>
+      </div>
+      <h2 class="drawer-subject" id="drawerSubject">—</h2>
+      <div class="drawer-meta">
+        <div class="meta-item"><span class="meta-label">دپارتمان</span><span class="meta-value" id="dDept">—</span></div>
+        <div class="meta-item"><span class="meta-label">آخرین پیام</span><span class="meta-value" id="dTime">—</span></div>
+        <div class="meta-item"><span class="meta-label">پیوست‌ها</span><span class="meta-value" id="dAttach">—</span></div>
+        <div class="meta-item"><span class="meta-label">پاسخ‌های جدید</span><span class="meta-value" id="dUnread">—</span></div>
+      </div>
+      <div class="drawer-message">
+        <span class="meta-label">آخرین پیام</span>
+        <p id="dSnippet">—</p>
+      </div>
+      <p class="drawer-note">
+        <svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
+        این پیش‌نمایش فقط خلاصه است. برای دیدن گفتگو و پیوست‌ها، تیکت را باز کن.
+      </p>
+    </div>
+    <footer class="drawer-foot">
+      <a class="btn btn-primary" id="dOpen" href="/ticket.php?id=0">مشاهده تیکت<svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg></a>
+      <button class="btn btn-ghost" type="button" data-close-drawer>بستن</button>
+    </footer>
+  </aside>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Helpers ---------- */
+  var FA = '۰۱۲۳۴۵۶۷۸۹';
+  function fa(v){ return String(v).replace(/\d/g, function(d){ return FA[+d]; }); }
+  function esc(v){ return String(v).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  }); }
+  function norm(v){
+    return String(v).replace(/\u200c/g,'').replace(/ي/g,'ی').replace(/ك/g,'ک').toLowerCase().trim();
+  }
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  var MIN = 60000, HOUR = 60 * MIN, DAY = 24 * HOUR;
+
+  /* ---------- Sample data (mirrors tickets + ticket_messages + ticket_attachments) ---------- */
+  var DEPTS = {
+    technical: 'پشتیبانی فنی',
+    billing: 'مالی و پرداخت',
+    account: 'حساب کاربری',
+    storage: 'ذخیره‌سازی و فایل‌ها',
+    abuse: 'گزارش تخلف',
+    partnership: 'همکاری و تبلیغات'
+  };
+  var STATUS = {
+    open:           { label: 'باز',                 tone: 'info' },
+    answered:       { label: 'پاسخ داده‌شده',        tone: 'success' },
+    customer_reply: { label: 'در انتظار پشتیبانی',  tone: 'warn' },
+    closed:         { label: 'بسته',                tone: 'neutral' }
+  };
+  var TICKETS = [
+    { id: 4821, code: 'GD-TKT-4821', subject: 'خطا در آپلود فایل‌های حجیم بالای ۲ گیگابایت و قطع شدن مکرر اتصال', dept: 'technical', status: 'customer_reply', unread: 0, attachments: 2, ago: 12 * MIN, snippet: 'آپلود فایل ۲.۴ گیگابایتی در ۸۰٪ متوقف می‌شود و پیام «اتصال قطع شد» نمایش داده می‌شود.' },
+    { id: 4818, code: 'GD-TKT-4818', subject: 'درخواست فاکتور رسمی برای خرید اشتراک پریمیوم', dept: 'billing', status: 'answered', unread: 2, attachments: 1, ago: 42 * MIN, snippet: 'فاکتور رسمی به نام شرکت صادر شد و از همین تیکت قابل دانلود است.' },
+    { id: 4814, code: 'GD-TKT-4814', subject: 'فایل حذف‌شده از سبد بازیابی نمی‌شود', dept: 'storage', status: 'open', unread: 0, attachments: 0, ago: 3 * HOUR, snippet: 'فایل را دیروز حذف کردم و در سبد بازیابی نمایش داده نمی‌شود.' },
+    { id: 4809, code: 'GD-TKT-4809', subject: 'پرداخت موفق بود اما اشتراک فعال نشد', dept: 'billing', status: 'customer_reply', unread: 0, attachments: 3, ago: 5 * HOUR, snippet: 'مبلغ از حساب کسر شده اما وضعیت اشتراک هنوز رایگان است.' },
+    { id: 4803, code: 'GD-TKT-4803', subject: 'گزارش لینک اشتراک‌گذاری با محتوای نامناسب', dept: 'abuse', status: 'answered', unread: 1, attachments: 0, ago: 26 * HOUR, snippet: 'گزارش دریافت شد و لینک برای بررسی به تیم محتوا ارجاع داده شد.' },
+    { id: 4798, code: 'GD-TKT-4798', subject: 'همکاری در تولید محتوا و انتشار ویدیوهای اختصاصی', dept: 'partnership', status: 'open', unread: 0, attachments: 1, ago: 30 * HOUR, snippet: 'نمونه‌کارها و پیشنهاد همکاری را در فایل پیوست ارسال کردم.' },
+    { id: 4790, code: 'GD-TKT-4790', subject: 'تغییر شماره موبایل حساب کاربری', dept: 'account', status: 'closed', unread: 0, attachments: 0, ago: 3 * DAY, snippet: 'شماره موبایل با موفقیت تغییر کرد و تیکت بسته شد.' },
+    { id: 4786, code: 'GD-TKT-4786', subject: 'کیفیت پایین پیش‌نمایش ویدیوها در پلیر', dept: 'technical', status: 'answered', unread: 3, attachments: 2, ago: 4 * DAY, snippet: 'تنظیمات ترنسکودینگ بررسی شد؛ لطفاً کش مرورگر را پاک کن و دوباره تست کن.' },
+    { id: 4779, code: 'GD-TKT-4779', subject: 'کاهش سرعت دانلود از سرورهای اروپا', dept: 'technical', status: 'customer_reply', unread: 0, attachments: 0, ago: 5 * DAY, snippet: 'سرعت دانلود در ساعات شب به کمتر از ۲۰۰ کیلوبایت می‌رسد.' },
+    { id: 4771, code: 'GD-TKT-4771', subject: 'برداشت وجه از کیف پول انجام نشد', dept: 'billing', status: 'answered', unread: 1, attachments: 0, ago: 6 * DAY, snippet: 'درخواست برداشت تأیید شد و مبلغ تا پایان روز کاری واریز می‌شود.' },
+    { id: 4764, code: 'GD-TKT-4764', subject: 'درخواست افزایش فضای ذخیره‌سازی سازمانی', dept: 'storage', status: 'closed', unread: 0, attachments: 0, ago: 9 * DAY, snippet: 'فضای ذخیره‌سازی سازمانی به ۵۰۰ گیگابایت ارتقا یافت.' },
+    { id: 4752, code: 'GD-TKT-4752', subject: 'ایمیل تأیید ثبت‌نام دریافت نمی‌شود', dept: 'account', status: 'open', unread: 0, attachments: 0, ago: 11 * DAY, snippet: 'چند بار درخواست ارسال مجدد دادم اما ایمیلی دریافت نکردم.' }
+  ].sort(function(a, b){ return a.ago - b.ago; });
+
+  /* ---------- State ---------- */
+  var state = { filter: 'all', query: '', mode: 'normal' };
+
+  /* ---------- Elements ---------- */
+  var list = $('#ticketList');
+  var statsWrap = $('#stats');
+  var searchInput = $('#ticketSearch');
+  var searchClear = $('#searchClear');
+  var resultCount = $('#resultCount');
+  var inboxCount = $('#inboxCount');
+  var navBadge = $('#navBadge');
+  var demoBar = $('#demoBar');
+  var drawerLayer = $('#drawerLayer');
+
+  /* ---------- Time ---------- */
+  function timeAgo(ms){
+    if (ms < MIN) return 'همین حالا';
+    if (ms < HOUR) return fa(Math.floor(ms / MIN)) + ' دقیقه پیش';
+    if (ms < DAY) return fa(Math.floor(ms / HOUR)) + ' ساعت پیش';
+    var days = Math.floor(ms / DAY);
+    if (days === 1) return 'دیروز';
+    if (days < 7) return fa(days) + ' روز پیش';
+    return new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long' }).format(new Date(Date.now() - ms));
+  }
+
+  /* ---------- Data helpers ---------- */
+  function getData(){ return state.mode === 'empty' ? [] : TICKETS; }
+  function isLocked(){ return state.mode === 'error' || state.mode === 'locked'; }
+
+  /* ---------- Counts ---------- */
+  function updateCounts(){
+    var data = getData();
+    var locked = isLocked();
+    var total = data.length;
+    var keys = ['open', 'answered', 'customer_reply', 'closed'];
+    var counts = { all: total };
+    keys.forEach(function(k){
+      counts[k] = data.filter(function(t){ return t.status === k; }).length;
+    });
+
+    keys.forEach(function(k){
+      var stat = $('.stat[data-stat="' + k + '"]');
+      if (!stat) return;
+      stat.querySelector('[data-count]').textContent = locked ? '—' : fa(counts[k]);
+      var share = (!locked && total) ? Math.round(counts[k] / total * 100) : 0;
+      stat.querySelector('[data-share]').textContent = locked ? '' : fa(share) + '٪';
+      stat.querySelector('[data-bar]').style.width = share + '%';
+      if (locked) stat.setAttribute('aria-disabled', 'true');
+      else stat.removeAttribute('aria-disabled');
+    });
+
+    $$('.filters [data-filter]').forEach(function(chip){
+      var el = chip.querySelector('[data-chip-count]');
+      if (el) el.textContent = locked ? '—' : fa(counts[chip.getAttribute('data-filter')] || 0);
+    });
+
+    var unread = data.reduce(function(sum, t){ return sum + t.unread; }, 0);
+    navBadge.textContent = fa(unread);
+    navBadge.hidden = locked || unread === 0;
+  }
+
+  /* ---------- Row markup ---------- */
+  function rowHTML(t){
+    var st = STATUS[t.status];
+    var unread = t.unread > 0;
+    return '<a class="ticket-row' + (unread ? ' is-unread' : '') + '" href="/ticket.php?id=' + t.id + '" data-id="' + t.id + '">' +
+      '<span class="row-dot" aria-hidden="true"></span>' +
+      '<span class="ticket-main">' +
+        '<span class="ticket-subject-row">' +
+          '<span class="ticket-subject" title="' + esc(t.subject) + '">' + esc(t.subject) + '</span>' +
+          (unread ? '<span class="unread-chip"><span class="unread-chip-dot"></span>' + fa(t.unread) + ' پاسخ جدید</span>' : '') +
+        '</span>' +
+        '<span class="ticket-meta">' +
+          '<span class="ticket-code" dir="ltr">' + esc(t.code) + '</span>' +
+          '<span class="meta-dot" aria-hidden="true"></span>' +
+          '<span class="ticket-dept">' + esc(DEPTS[t.dept]) + '</span>' +
+          (t.attachments > 0
+            ? '<span class="meta-dot" aria-hidden="true"></span><span class="ticket-attach" title="' + fa(t.attachments) + ' پیوست"><svg class="ico" aria-hidden="true"><use href="#i-paperclip"/></svg>' + fa(t.attachments) + '</span>'
+            : '') +
+        '</span>' +
+      '</span>' +
+      '<span class="status tone-' + st.tone + '"><span class="status-dot"></span>' + st.label + '</span>' +
+      '<span class="ticket-time"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>' + timeAgo(t.ago) + '</span>' +
+      '<span class="ticket-cta"><span>مشاهده تیکت</span><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg></span>' +
+    '</a>';
+  }
+
+  /* ---------- State markup ---------- */
+  function stateHTML(kind){
+    var map = {
+      noTickets: {
+        icon: 'i-inbox', tone: 'tone-info',
+        title: 'هنوز تیکتی ثبت نکردی.',
+        desc: 'برای شروع، اولین تیکت خودت را ثبت کن تا کارشناسان بررسی کنند.',
+        action: '<a class="btn btn-primary" href="/new-ticket.php"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>ایجاد اولین تیکت</a>'
+      },
+      noStatus: {
+        icon: 'i-filter', tone: 'tone-neutral',
+        title: 'تیکتی با این وضعیت وجود ندارد.',
+        desc: 'فیلتر وضعیت دیگری را انتخاب کن یا همه تیکت‌ها را ببین.',
+        action: '<button class="btn btn-ghost" type="button" data-reset-filter>نمایش همه تیکت‌ها</button>'
+      },
+      noResults: {
+        icon: 'i-search', tone: 'tone-neutral',
+        title: 'تیکت موردنظر پیدا نشد.',
+        desc: 'عبارت جستجو را تغییر بده یا فیلتر وضعیت را بردار.',
+        action: '<button class="btn btn-ghost" type="button" data-clear-search><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>پاک کردن جستجو</button>'
+      },
+      error: {
+        icon: 'i-alert', tone: 'tone-error',
+        title: 'بارگذاری تیکت‌ها ناموفق بود.',
+        desc: 'اتصال به سرور برقرار نشد. اینترنت خود را بررسی کن و دوباره تلاش کن.',
+        action: '<button class="btn btn-primary" type="button" data-retry><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>تلاش دوباره</button>'
+      },
+      locked: {
+        icon: 'i-lock', tone: 'tone-warn',
+        title: 'دسترسی به پشتیبانی محدود شده است.',
+        desc: 'برای ثبت و پیگیری تیکت، ابتدا وضعیت حساب کاربری خود را بررسی کن.',
+        action: '<a class="btn btn-ghost" href="/dashboard.php">بازگشت به داشبورد</a>'
+      }
+    };
+    var s = map[kind];
+    return '<div class="state">' +
+      '<div class="state-art ' + s.tone + '">' +
+        '<span class="ring" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>' +
+        '<svg class="ico" aria-hidden="true"><use href="#' + s.icon + '"/></svg>' +
+      '</div>' +
+      '<h3>' + s.title + '</h3><p>' + s.desc + '</p>' + s.action +
+    '</div>';
+  }
+
+  function setList(html){
+    list.innerHTML = html;
+    list.classList.add('is-state');
+  }
+  function setResult(text){
+    resultCount.textContent = text;
+    inboxCount.textContent = text;
+  }
+
+  /* ---------- Render ---------- */
+  function render(){
+    updateCounts();
+    var locked = isLocked();
+    searchInput.disabled = locked;
+    searchClear.hidden = locked || !state.query;
+    $('.searchbar').classList.toggle('is-disabled', locked);
+
+    if (state.mode === 'error'){ setList(stateHTML('error')); setResult('—'); return; }
+    if (state.mode === 'locked'){ setList(stateHTML('locked')); setResult('—'); return; }
+
+    var data = getData();
+    var q = norm(state.query);
+    var items = data.filter(function(t){ return state.filter === 'all' || t.status === state.filter; });
+    if (q){
+      items = items.filter(function(t){
+        return norm(t.subject).indexOf(q) !== -1 ||
+               norm(t.code).indexOf(q) !== -1 ||
+               norm(DEPTS[t.dept]).indexOf(q) !== -1;
+      });
+    }
+
+    if (!data.length){ setList(stateHTML('noTickets')); setResult('۰ تیکت'); return; }
+    if (!items.length){ setList(stateHTML(q ? 'noResults' : 'noStatus')); setResult('۰ تیکت'); return; }
+
+    list.innerHTML = items.map(rowHTML).join('');
+    list.classList.remove('is-state');
+    setResult(fa(items.length) + ' تیکت');
+  }
+
+  /* ---------- Filters ---------- */
+  function syncFilterUI(){
+    $$('.filters [data-filter]').forEach(function(a){
+      var on = a.getAttribute('data-filter') === state.filter;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    $$('.stat').forEach(function(a){
+      a.classList.toggle('is-active', a.getAttribute('data-filter') === state.filter);
+    });
+  }
+  function setFilter(f){
+    state.filter = f;
+    syncFilterUI();
+    render();
+    try { history.replaceState(null, '', '?status=' + encodeURIComponent(f)); } catch (err) {}
+  }
+
+  /* ---------- Search ---------- */
+  var searchTimer;
+  searchInput.addEventListener('input', function(){
+    searchClear.hidden = !searchInput.value;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function(){
+      state.query = searchInput.value.trim();
+      render();
+    }, 120);
+  });
+  function clearSearch(){
+    searchInput.value = '';
+    state.query = '';
+    searchClear.hidden = true;
+    render();
+    searchInput.focus();
+  }
+  searchClear.addEventListener('click', clearSearch);
+
+  /* ---------- List interactions ---------- */
+  list.addEventListener('click', function(e){
+    if (e.target.closest('[data-retry]')){
+      state.mode = 'normal';
+      syncDemoUI();
+      render();
+      return;
+    }
+    if (e.target.closest('[data-clear-search]')){ clearSearch(); return; }
+    if (e.target.closest('[data-reset-filter]')){ setFilter('all'); return; }
+
+    var row = e.target.closest('.ticket-row');
+    if (!row) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openDrawer(row.getAttribute('data-id'));
+  });
+
+  /* ---------- Document-level filter clicks ---------- */
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('[data-filter]');
+    if (!el) return;
+    if (el.getAttribute('aria-disabled') === 'true') return;
+    e.preventDefault();
+    setFilter(el.getAttribute('data-filter'));
+  });
+
+  /* ---------- Drawer ---------- */
+  var lastFocus = null;
+  var closeTimer = null;
+
+  function openDrawer(id){
+    var t = TICKETS.filter(function(x){ return String(x.id) === String(id); })[0];
+    if (!t) return;
+    lastFocus = document.activeElement;
+
+    $('#dCode').textContent = t.code;
+    var st = STATUS[t.status];
+    var stEl = $('#dStatus');
+    stEl.className = 'status tone-' + st.tone;
+    stEl.innerHTML = '<span class="status-dot"></span>' + st.label;
+    $('#drawerSubject').textContent = t.subject;
+    $('#dDept').textContent = DEPTS[t.dept];
+    $('#dTime').textContent = timeAgo(t.ago);
+    $('#dAttach').textContent = t.attachments > 0 ? fa(t.attachments) + ' پیوست' : 'بدون پیوست';
+    $('#dUnread').textContent = t.unread > 0 ? fa(t.unread) + ' پاسخ جدید' : 'بدون پاسخ جدید';
+    $('#dSnippet').textContent = t.snippet;
+    $('#dOpen').setAttribute('href', '/ticket.php?id=' + t.id);
+
+    clearTimeout(closeTimer);
+    drawerLayer.hidden = false;
+    document.body.classList.add('no-scroll');
+    requestAnimationFrame(function(){
+      drawerLayer.classList.add('is-open');
+      $('#drawerClose').focus();
+    });
+  }
+
+  function closeDrawer(){
+    if (drawerLayer.hidden) return;
+    drawerLayer.classList.remove('is-open');
+    document.body.classList.remove('no-scroll');
+    closeTimer = setTimeout(function(){
+      drawerLayer.hidden = true;
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    }, 260);
+  }
+
+  $$('[data-close-drawer]').forEach(function(el){
+    el.addEventListener('click', closeDrawer);
+  });
+  $('#drawerClose').addEventListener('click', closeDrawer);
+
+  drawerLayer.addEventListener('keydown', function(e){
+    if (e.key !== 'Tab') return;
+    var f = $$('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])', drawerLayer).filter(function(el){
+      return el.offsetParent !== null;
+    });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
+
+  /* ---------- Theme ---------- */
+  var rootEl = document.documentElement;
+  var themeBtn = $('#themeToggle');
+  var themeMeta = $('#themeColor');
+  var theme = 'dark';
+  try { theme = localStorage.getItem('gu-theme') === 'light' ? 'light' : 'dark'; } catch (err) {}
+
+  function applyTheme(t){
+    if (t === 'light'){
+      rootEl.setAttribute('data-theme', 'light');
+      themeMeta.setAttribute('content', '#F5F5F8');
+    } else {
+      rootEl.setAttribute('data-theme', 'dark');
+      themeMeta.setAttribute('content', '#09090D');
+    }
+    themeBtn.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
+    themeBtn.setAttribute('aria-label', t === 'light' ? 'فعال‌سازی تم تاریک' : 'فعال‌سازی تم روشن');
+  }
+  applyTheme(theme);
+  themeBtn.addEventListener('click', function(){
+    theme = theme === 'light' ? 'dark' : 'light';
+    applyTheme(theme);
+    try { localStorage.setItem('gu-theme', theme); } catch (err) {}
+  });
+
+  /* ---------- Mobile navigation ---------- */
+  var navToggle = $('#navToggle');
+  var navScrim = $('#navScrim');
+  var navClose = $('#navClose');
+  function setNav(open){
+    document.body.classList.toggle('nav-open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? 'بستن منو' : 'باز کردن منو');
+    if (open) navClose.focus();
+    else navToggle.focus();
+  }
+  navToggle.addEventListener('click', function(){
+    setNav(!document.body.classList.contains('nav-open'));
+  });
+  navScrim.addEventListener('click', function(){ setNav(false); });
+  navClose.addEventListener('click', function(){ setNav(false); });
+  $$('.nav-item').forEach(function(a){
+    a.addEventListener('click', function(){
+      if (window.matchMedia('(max-width: 1024px)').matches) setNav(false);
+    });
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    if (drawerLayer.classList.contains('is-open')) closeDrawer();
+    else if (document.body.classList.contains('nav-open')) setNav(false);
+  });
+
+  /* ---------- Demo strip ---------- */
+  function syncDemoUI(){
+    $$('[data-demo]').forEach(function(b){
+      var m = b.getAttribute('data-demo');
+      b.classList.toggle('is-on', m !== 'reset' && state.mode === m);
+    });
+  }
+  $$('[data-demo]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var mode = btn.getAttribute('data-demo');
+      if (mode === 'reset'){
+        state.mode = 'normal';
+        state.query = '';
+        state.filter = 'all';
+        searchInput.value = '';
+        syncFilterUI();
+      } else {
+        state.mode = state.mode === mode ? 'normal' : mode;
+      }
+      syncDemoUI();
+      render();
+    });
+  });
+  $('#demoClose').addEventListener('click', function(){ demoBar.hidden = true; });
+
+  /* ---------- Init ---------- */
+  var initial = 'all';
+  try { initial = new URLSearchParams(location.search).get('status') || 'all'; } catch (err) {}
+  if (['all', 'open', 'answered', 'customer_reply', 'closed'].indexOf(initial) !== -1) state.filter = initial;
+
+  syncFilterUI();
+  syncDemoUI();
+  render();
+})();
+</script>
+</body>
+</html>
