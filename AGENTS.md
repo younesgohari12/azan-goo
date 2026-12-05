@@ -10,7 +10,8 @@
 ```bash
 docker compose -f docker-compose.base44.yml up -d
 ```
-`/` is mapped to `/GodUpload-Wallet.html`; `/download` returns the same file as an attachment. The preview proxy appends
+`/` is mapped to `/GodUpload-Wallet.html`; `/download` returns the same file as an attachment and
+`/download.zip` returns all source files as `GodUpload-Wallet.zip`. The preview proxy appends
 `?_preview_token=…`, so the mapping parses the query string instead of matching the raw path.
 The page has no backend: every figure comes from an explicitly labelled demo dataset in the
 inline script, and no payment request leaves the browser.
