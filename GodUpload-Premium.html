@@ -1,0 +1,2882 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="پرمیوم گاد آپلود — پلن‌های اشتراک، مقایسه امکانات و خرید اشتراک.">
+<title>پرمیوم — گاد آپلود</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+/* ============================================================
+   1. DESIGN TOKENS
+   ============================================================ */
+:root{
+  --bg:#09090D;
+  --sidebar:#0D0D12;
+  --card:#121218;
+  --surface:#191920;
+  --elevated:#22222C;
+  --accent:#8B5CF6;
+  --accent-2:#A78BFA;
+  --accent-3:#C4B5FD;
+  --gold:#FBBF24;
+  --gold-soft:rgba(251,191,36,.12);
+  --gold-line:rgba(251,191,36,.34);
+  --text:#F1F1F5;
+  --text-2:#A5A5B5;
+  --text-3:#858596;
+  --success:#34D399;
+  --error:#F87171;
+  --warn:#FBBF24;
+  --border:rgba(255,255,255,.08);
+  --border-strong:rgba(255,255,255,.15);
+  --accent-soft:rgba(139,92,246,.14);
+  --accent-line:rgba(139,92,246,.42);
+  --topbar-bg:rgba(9,9,13,.76);
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 18px 40px -28px rgba(0,0,0,.95);
+  --shadow-lg:0 40px 100px -40px rgba(0,0,0,.95);
+  --radius:20px;
+  --radius-sm:14px;
+  --radius-lg:24px;
+  --font:"Vazirmatn","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --topbar-h:68px;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+[data-theme="light"]{
+  --bg:#F5F5F8;
+  --sidebar:#FFFFFF;
+  --card:#FFFFFF;
+  --surface:#F7F7FA;
+  --elevated:#EFEFF4;
+  --accent:#7C3AED;
+  --accent-2:#8B5CF6;
+  --accent-3:#6D28D9;
+  --gold:#B45309;
+  --gold-soft:rgba(180,83,9,.09);
+  --gold-line:rgba(180,83,9,.28);
+  --text:#111119;
+  --text-2:#5B5B6B;
+  --text-3:#8A8A99;
+  --success:#059669;
+  --error:#DC2626;
+  --warn:#B45309;
+  --border:rgba(17,17,25,.09);
+  --border-strong:rgba(17,17,25,.18);
+  --accent-soft:rgba(124,58,237,.08);
+  --accent-line:rgba(124,58,237,.34);
+  --topbar-bg:rgba(245,245,248,.84);
+  --shadow:0 1px 2px rgba(17,17,25,.04),0 16px 36px -28px rgba(17,17,25,.4);
+  --shadow-lg:0 40px 100px -50px rgba(17,17,25,.45);
+}
+
+/* ============================================================
+   2. BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:15px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(900px 460px at 88% -6%,rgba(139,92,246,.16),transparent 62%),
+    radial-gradient(720px 400px at 6% 2%,rgba(99,102,241,.08),transparent 66%);
+}
+[data-theme="light"] body::before{
+  background:
+    radial-gradient(900px 460px at 88% -6%,rgba(124,58,237,.11),transparent 62%),
+    radial-gradient(720px 400px at 6% 2%,rgba(139,92,246,.06),transparent 66%);
+}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+svg{display:block}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:8px}
+::selection{background:rgba(139,92,246,.35);color:#fff}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+.skip-link{
+  position:fixed;top:-60px;right:16px;z-index:200;
+  background:var(--elevated);color:var(--text);
+  padding:10px 16px;border-radius:12px;border:1px solid var(--border-strong);
+  transition:top .2s;
+}
+.skip-link:focus{top:12px}
+.mono{font-family:var(--mono);font-size:.92em;letter-spacing:.01em}
+.muted{color:var(--text-2)}
+.dim{color:var(--text-3)}
+.tnum{font-variant-numeric:tabular-nums}
+.ico{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ico-sm{width:16px;height:16px}
+.ico-xs{width:13px;height:13px}
+
+/* ============================================================
+   3. APP SHELL
+   ============================================================ */
+.app{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:264px minmax(0,1fr);
+  min-height:100vh;
+}
+.shell{min-width:0;display:flex;flex-direction:column}
+.main{
+  width:100%;
+  max-width:1280px;
+  margin:0 auto;
+  padding:24px 30px 72px;
+  display:grid;
+  gap:26px;
+}
+.section{display:grid;gap:16px}
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;
+}
+.section-head h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:-.005em;line-height:1.5;
+  display:flex;align-items:center;gap:9px;
+}
+.section-head h2 .ico{width:18px;height:18px;color:var(--accent-2)}
+.section-head p{font-size:.83rem;color:var(--text-3);margin-top:3px}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.link{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:.82rem;font-weight:600;color:var(--accent-2);
+  border-radius:8px;transition:color .2s;
+}
+.link:hover{color:var(--accent-3)}
+.link .ico{width:15px;height:15px}
+
+/* ============================================================
+   4. SIDEBAR
+   ============================================================ */
+.sidebar{
+  position:sticky;top:0;
+  height:100vh;
+  display:flex;flex-direction:column;
+  gap:6px;
+  padding:20px 14px 16px;
+  background:var(--sidebar);
+  border-inline-end:1px solid var(--border);
+  z-index:45;
+}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 16px}
+.brand-mark{
+  width:38px;height:38px;border-radius:12px;flex:0 0 auto;
+  display:grid;place-items:center;
+  box-shadow:0 8px 20px -10px rgba(139,92,246,.8),inset 0 1px 0 rgba(255,255,255,.25);
+}
+.brand-mark svg{width:38px;height:38px}
+.brand-text{display:grid;line-height:1.35;min-width:0}
+.brand-text strong{font-size:.98rem;font-weight:700}
+.brand-text span{font-size:.68rem;color:var(--text-3)}
+.sidebar-close{display:none}
+.nav{display:flex;flex-direction:column;gap:2px;overflow-y:auto;padding-bottom:8px}
+.nav-label{
+  font-size:.66rem;font-weight:600;color:var(--text-3);
+  letter-spacing:.02em;padding:14px 10px 6px;
+}
+.nav-item{
+  position:relative;
+  display:flex;align-items:center;gap:11px;
+  padding:9px 11px;border-radius:11px;
+  font-size:.855rem;font-weight:500;color:var(--text-2);
+  transition:background .18s,color .18s;
+}
+.nav-item .ico{width:18px;height:18px;color:var(--text-3);transition:color .18s}
+.nav-item:hover{background:var(--surface);color:var(--text)}
+.nav-item:hover .ico{color:var(--text-2)}
+.nav-item.is-active{
+  color:var(--text);font-weight:600;
+  background:linear-gradient(90deg,var(--accent-soft),rgba(139,92,246,.02));
+  box-shadow:inset 0 0 0 1px rgba(139,92,246,.18);
+}
+.nav-item.is-active .ico{color:var(--accent-2)}
+.nav-item.is-active::before{
+  content:"";position:absolute;inset-inline-start:0;top:50%;translate:0 -50%;
+  width:3px;height:18px;border-radius:3px;
+  background:linear-gradient(180deg,var(--accent-2),var(--accent));
+}
+.nav-badge{
+  margin-inline-start:auto;font-size:.68rem;color:var(--text-3);
+  background:var(--surface);border:1px solid var(--border);
+  padding:1px 7px;border-radius:99px;
+}
+.nav-dot{
+  margin-inline-start:auto;width:6px;height:6px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 0 3px var(--gold-soft);
+}
+.sidebar-foot{margin-top:auto;display:grid;gap:12px;padding-top:12px}
+.storage-card{
+  padding:12px 13px;border-radius:14px;
+  background:var(--surface);border:1px solid var(--border);
+}
+.storage-head{display:flex;justify-content:space-between;font-size:.74rem;color:var(--text-2)}
+.meter{height:6px;border-radius:99px;background:rgba(255,255,255,.07);margin:9px 0 7px;overflow:hidden}
+[data-theme="light"] .meter{background:rgba(17,17,25,.08)}
+.meter > span{
+  display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-3));
+}
+.storage-card p{font-size:.68rem;color:var(--text-3)}
+.user-chip{
+  display:flex;align-items:center;gap:10px;
+  padding:9px;border-radius:13px;border:1px solid var(--border);
+  background:var(--surface);
+}
+.avatar-sm{
+  width:32px;height:32px;border-radius:50%;flex:0 0 auto;
+  display:grid;place-items:center;font-size:.8rem;font-weight:700;color:#fff;
+  background:linear-gradient(150deg,#8B5CF6,#6D28D9);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+}
+.user-chip div{display:grid;line-height:1.4;min-width:0}
+.user-chip strong{font-size:.8rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user-chip span{font-size:.67rem;color:var(--text-3)}
+.user-chip .icon-btn{margin-inline-start:auto}
+
+/* ============================================================
+   5. TOPBAR
+   ============================================================ */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;gap:14px;
+  height:var(--topbar-h);padding:0 30px;
+  background:var(--topbar-bg);
+  border-bottom:1px solid var(--border);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+}
+.menu-btn{display:none}
+.crumbs{display:flex;align-items:center;gap:7px;font-size:.82rem;color:var(--text-3);min-width:0}
+.crumbs strong{color:var(--text);font-weight:600}
+.crumbs .ico{width:14px;height:14px;opacity:.6}
+.topbar-actions{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.search{
+  display:flex;align-items:center;gap:8px;
+  height:38px;padding:0 12px;width:270px;
+  background:var(--surface);border:1px solid var(--border);border-radius:11px;
+  color:var(--text-3);transition:border-color .2s,background .2s;
+}
+.search:focus-within{border-color:var(--accent-line);background:var(--card)}
+.search .ico{width:16px;height:16px}
+.search input{
+  flex:1;min-width:0;border:0;background:none;outline:none;
+  font:inherit;font-size:.82rem;color:var(--text);
+}
+.search input::placeholder{color:var(--text-3)}
+.search kbd{
+  font-family:var(--mono);font-size:.64rem;color:var(--text-3);
+  border:1px solid var(--border);border-radius:6px;padding:1px 5px;
+}
+.icon-btn{
+  position:relative;display:grid;place-items:center;
+  width:38px;height:38px;border-radius:11px;
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text-2);cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s,transform .18s;
+}
+.icon-btn:hover{background:var(--elevated);color:var(--text);border-color:var(--border-strong)}
+.icon-btn:active{transform:scale(.96)}
+.icon-btn .ico{width:18px;height:18px}
+.icon-btn .dot{
+  position:absolute;top:9px;inset-inline-end:10px;
+  width:6px;height:6px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 0 2px var(--surface);
+}
+.theme-btn .ico-sun{display:none}
+[data-theme="light"] .theme-btn .ico-sun{display:block}
+[data-theme="light"] .theme-btn .ico-moon{display:none}
+.avatar-btn{
+  width:38px;height:38px;border-radius:50%;cursor:pointer;
+  border:1px solid var(--border-strong);
+  background:linear-gradient(150deg,#8B5CF6,#5B21B6);
+  color:#fff;font-weight:700;font-size:.85rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .18s;
+}
+.avatar-btn:hover{transform:translateY(-1px)}
+.scrim{
+  position:fixed;inset:0;z-index:44;
+  background:rgba(4,4,8,.6);
+  opacity:0;pointer-events:none;transition:opacity .22s;
+}
+.scrim.is-open{opacity:1;pointer-events:auto}
+
+/* ============================================================
+   6. BUTTONS / PILLS / CHIPS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:42px;padding:0 18px;border-radius:12px;
+  border:1px solid transparent;background:none;
+  font-size:.855rem;font-weight:600;line-height:1;
+  cursor:pointer;white-space:nowrap;
+  transition:background .2s,border-color .2s,color .2s,transform .18s,box-shadow .2s,filter .2s;
+}
+.btn .ico{width:17px;height:17px}
+.btn:active{transform:scale(.985)}
+.btn-primary{
+  color:#fff;
+  background:linear-gradient(180deg,#9D6DFF,#7C3AED);
+  border-color:rgba(255,255,255,.14);
+  box-shadow:0 10px 24px -12px rgba(139,92,246,.85),inset 0 1px 0 rgba(255,255,255,.24);
+}
+.btn-primary:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 14px 30px -12px rgba(139,92,246,.95),inset 0 1px 0 rgba(255,255,255,.26)}
+.btn-ghost{background:var(--surface);border-color:var(--border);color:var(--text)}
+.btn-ghost:hover{background:var(--elevated);border-color:var(--border-strong)}
+.btn-quiet{background:none;border-color:transparent;color:var(--text-2)}
+.btn-quiet:hover{background:var(--surface);color:var(--text)}
+.btn-quiet.is-danger{color:var(--error)}
+.btn-quiet.is-danger:hover{background:rgba(248,113,113,.1);color:var(--error)}
+.btn-gold{
+  color:#3A2604;
+  background:linear-gradient(180deg,#FCD34D,#F5B21B);
+  border-color:rgba(255,255,255,.28);
+  box-shadow:0 10px 24px -14px rgba(251,191,36,.8),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.btn-gold:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn-sm{height:36px;padding:0 14px;font-size:.79rem;border-radius:10px}
+.btn-sm .ico{width:15px;height:15px}
+.btn-xs{height:30px;padding:0 11px;font-size:.72rem;border-radius:9px}
+.btn-block{width:100%}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.48;cursor:not-allowed;filter:none;transform:none;box-shadow:none}
+.btn.is-busy{pointer-events:none;opacity:.8}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:3px 10px;border-radius:99px;
+  font-size:.71rem;font-weight:600;line-height:1.7;
+  border:1px solid var(--border);
+  background:var(--surface);color:var(--text-2);
+  white-space:nowrap;
+}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill-success{color:var(--success);background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.28)}
+.pill-error{color:var(--error);background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.28)}
+.pill-warn{color:var(--warn);background:var(--gold-soft);border-color:var(--gold-line)}
+.pill-accent{color:var(--accent-3);background:var(--accent-soft);border-color:rgba(139,92,246,.3)}
+.pill-info{color:#7DD3FC;background:rgba(56,189,248,.1);border-color:rgba(56,189,248,.26)}
+[data-theme="light"] .pill-info{color:#0369A1}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:2px 9px;border-radius:8px;
+  font-size:.7rem;font-weight:600;color:var(--text-2);
+  background:var(--surface);border:1px solid var(--border);
+}
+.chip .ico{width:13px;height:13px}
+
+/* ============================================================
+   7. DEMO NOTICE
+   ============================================================ */
+.demo-bar{
+  position:relative;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:9px 14px;
+  border:1px dashed var(--border-strong);
+  border-radius:13px;
+  background:rgba(255,255,255,.02);
+  font-size:.76rem;color:var(--text-3);
+}
+[data-theme="light"] .demo-bar{background:rgba(17,17,25,.02)}
+.demo-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.7rem;font-weight:700;color:var(--gold);
+  background:var(--gold-soft);border:1px solid var(--gold-line);
+  padding:2px 9px;border-radius:99px;
+}
+.demo-chip .ico{width:13px;height:13px}
+.demo-bar p{flex:1;min-width:180px;line-height:1.6}
+.demo-controls{position:relative}
+.demo-panel{
+  position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:60;
+  width:min(420px,calc(100vw - 40px));
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  padding:16px;
+  background:var(--elevated);
+  border:1px solid var(--border-strong);
+  border-radius:16px;
+  box-shadow:var(--shadow-lg);
+}
+.demo-panel label{display:grid;gap:5px;font-size:.7rem;color:var(--text-3);font-weight:600}
+.demo-panel label.is-wide{grid-column:1 / -1}
+.demo-panel select{
+  height:34px;padding:0 9px;border-radius:9px;
+  background:var(--card);border:1px solid var(--border);
+  color:var(--text);font:inherit;font-size:.76rem;cursor:pointer;
+}
+.demo-panel .check{display:flex;align-items:center;gap:8px;font-size:.76rem;color:var(--text-2);font-weight:500}
+.demo-panel input[type="checkbox"]{accent-color:var(--accent);width:15px;height:15px}
+html{scroll-behavior:smooth}
+.section{scroll-margin-top:88px}
+.btn-danger{
+  color:#fff;
+  background:linear-gradient(180deg,#EF4444,#B91C1C);
+  border-color:rgba(255,255,255,.16);
+  box-shadow:0 10px 24px -14px rgba(239,68,68,.8),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.btn-danger:hover{filter:brightness(1.06);transform:translateY(-1px)}
+body.modal-open{overflow:hidden}
+
+/* ============================================================
+   8. HERO
+   ============================================================ */
+.hero{
+  position:relative;overflow:hidden;
+  padding:30px 34px;
+  display:grid;grid-template-columns:minmax(0,1fr) 248px;
+  gap:22px;align-items:center;
+  background:
+    radial-gradient(560px 240px at 88% 0%,rgba(139,92,246,.16),transparent 70%),
+    linear-gradient(180deg,rgba(255,255,255,.02),transparent),
+    var(--card);
+}
+.hero::after{
+  content:"";position:absolute;inset-inline:0;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(167,139,250,.55),rgba(251,191,36,.35),transparent);
+}
+.hero-copy{display:grid;gap:12px;justify-items:start;min-width:0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:4px 11px;border-radius:99px;
+  font-size:.71rem;font-weight:600;letter-spacing:.01em;
+  color:var(--accent-3);
+  background:var(--accent-soft);
+  border:1px solid rgba(139,92,246,.28);
+}
+.eyebrow .ico{width:13px;height:13px;color:var(--gold)}
+.hero h1{
+  font-size:clamp(1.6rem,2.6vw,2.2rem);
+  font-weight:800;line-height:1.4;letter-spacing:-.01em;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,var(--accent-3),#fff 60%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+[data-theme="light"] .hero h1 em{background:linear-gradient(100deg,#7C3AED,#111119 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy > p{font-size:.9rem;color:var(--text-2);max-width:46ch;line-height:1.85}
+.hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:2px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:22px;margin-top:8px;padding-top:14px;border-top:1px solid var(--border);width:100%}
+.hero-facts li{display:grid;gap:1px}
+.hero-facts strong{font-size:.98rem;font-weight:700;font-variant-numeric:tabular-nums}
+.hero-facts span{font-size:.69rem;color:var(--text-3)}
+.hero-art{position:relative;justify-self:center;width:100%;max-width:236px}
+.crown-art{width:100%;height:auto}
+.crown-art .orbit{transform-origin:120px 120px}
+.crown-art .star{opacity:.85}
+[data-theme="light"] .crown-art{filter:saturate(1.05)}
+
+/* ============================================================
+   9. CURRENT SUBSCRIPTION + WALLET
+   ============================================================ */
+.overview-grid{
+  display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);
+  gap:18px;align-items:stretch;
+}
+.overview-side{display:grid;gap:18px;align-content:start}
+.current-card{
+  position:relative;overflow:hidden;
+  padding:24px;display:grid;gap:18px;align-content:start;
+}
+.current-card::before{
+  content:"";position:absolute;inset-inline-end:-40px;top:-70px;
+  width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,92,246,.18),transparent 70%);
+  pointer-events:none;
+}
+.current-card.is-expired::before{background:radial-gradient(circle,rgba(248,113,113,.16),transparent 70%)}
+.current-top{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;position:relative}
+.plan-orb{
+  width:52px;height:52px;border-radius:15px;flex:0 0 auto;
+  display:grid;place-items:center;
+  color:var(--accent-3);
+  background:linear-gradient(150deg,rgba(139,92,246,.3),rgba(139,92,246,.05));
+  border:1px solid rgba(139,92,246,.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.plan-orb .ico{width:25px;height:25px}
+.plan-orb.is-gold{color:var(--gold);background:linear-gradient(150deg,rgba(251,191,36,.24),rgba(251,191,36,.04));border-color:rgba(251,191,36,.3)}
+.current-title{display:grid;gap:3px;flex:1 1 190px;min-width:0}
+.current-title .row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.current-title h3{font-size:1.24rem;font-weight:700;letter-spacing:-.01em}
+.current-title p{font-size:.8rem;color:var(--text-3)}
+.current-cta{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+.current-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.meta-cell{
+  padding:11px 13px;border-radius:13px;
+  background:var(--surface);border:1px solid var(--border);
+  min-width:0;
+}
+.meta-cell dt{font-size:.69rem;color:var(--text-3);display:flex;align-items:center;gap:5px}
+.meta-cell dt .ico{width:12px;height:12px}
+.meta-cell dd{margin:4px 0 0;font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta-cell.is-remaining{background:linear-gradient(150deg,rgba(139,92,246,.14),transparent);border-color:rgba(139,92,246,.24)}
+.meta-cell.is-remaining dd{font-size:1.08rem;color:var(--accent-3);font-variant-numeric:tabular-nums}
+.plan-progress{display:grid;gap:7px}
+.plan-progress .bar{
+  height:7px;border-radius:99px;overflow:hidden;
+  background:rgba(255,255,255,.07);
+}
+[data-theme="light"] .plan-progress .bar{background:rgba(17,17,25,.07)}
+.plan-progress .bar span{
+  display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-3));
+  box-shadow:0 0 12px rgba(139,92,246,.5);
+  transition:width .6s var(--ease);
+}
+.plan-progress.is-expired .bar span{background:linear-gradient(90deg,#B91C1C,var(--error));box-shadow:none}
+.plan-progress .caption{display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-3)}
+.benefit-chips{display:flex;flex-wrap:wrap;gap:7px}
+.benefit-chips .chip{padding:4px 10px;font-size:.72rem;font-weight:500;color:var(--text-2)}
+.benefit-chips .chip .ico{width:13px;height:13px;color:var(--accent-2)}
+.current-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:2px}
+.empty-sub{
+  display:grid;gap:14px;justify-items:start;
+  padding:24px;border:1px dashed var(--border-strong);border-radius:var(--radius);
+  background:var(--surface);
+}
+.empty-sub .plan-orb{background:var(--card)}
+.empty-sub h3{font-size:1.05rem;font-weight:700}
+.empty-sub p{font-size:.83rem;color:var(--text-2);max-width:52ch}
+.wallet-card{padding:20px;display:grid;gap:12px;align-content:start}
+.wallet-head{display:flex;align-items:center;gap:10px}
+.wallet-icon{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);
+}
+.wallet-icon .ico{width:18px;height:18px}
+.wallet-head p{font-size:.78rem;color:var(--text-2)}
+.wallet-amount{display:flex;align-items:baseline;gap:6px;line-height:1.2}
+.wallet-amount b{font-size:1.62rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.wallet-amount small{font-size:.75rem;color:var(--text-3)}
+.wallet-card > p{font-size:.74rem;color:var(--text-3);line-height:1.7}
+.wallet-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:2px}
+.active-benefits{padding:20px;display:grid;gap:12px;align-content:start}
+.active-benefits h3{font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:7px}
+.active-benefits h3 .ico{width:15px;height:15px;color:var(--accent-2)}
+.active-list{display:grid;gap:9px}
+.active-list li{display:flex;align-items:flex-start;gap:9px;font-size:.79rem;color:var(--text-2)}
+.active-list .tick{
+  width:18px;height:18px;border-radius:6px;flex:0 0 auto;margin-top:1px;
+  display:grid;place-items:center;
+  color:var(--accent-3);background:var(--accent-soft);
+}
+.active-list .tick .ico{width:11px;height:11px}
+
+/* ============================================================
+   10. PRICING CARDS
+   ============================================================ */
+.plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.plan-card{
+  position:relative;display:flex;flex-direction:column;gap:15px;
+  padding:22px;border-radius:22px;
+  background:var(--card);border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  transition:transform .28s var(--ease),border-color .28s,box-shadow .28s;
+  min-width:0;
+}
+.plan-card:hover{transform:translateY(-3px);border-color:var(--border-strong);box-shadow:0 26px 50px -34px rgba(0,0,0,.95)}
+.plan-card.is-featured{
+  border-color:transparent;
+  background:
+    linear-gradient(var(--card),var(--card)) padding-box,
+    linear-gradient(155deg,rgba(196,181,253,.9),rgba(139,92,246,.28) 42%,rgba(251,191,36,.55)) border-box;
+  box-shadow:0 0 0 1px rgba(139,92,246,.12),0 28px 60px -40px rgba(139,92,246,.85);
+}
+.plan-card.is-featured::before{
+  content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;
+  background:radial-gradient(280px 130px at 50% -30%,rgba(139,92,246,.28),transparent 72%);
+}
+.plan-card.is-current{box-shadow:0 0 0 1px rgba(139,92,246,.28),var(--shadow)}
+.plan-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:24px;position:relative}
+.level-chip{
+  font-size:.68rem;font-weight:700;letter-spacing:.01em;
+  padding:2px 9px;border-radius:7px;
+  color:var(--text-2);background:var(--surface);border:1px solid var(--border);
+}
+.plan-tag{
+  margin-inline-start:auto;
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:.68rem;font-weight:700;
+  padding:2px 9px;border-radius:99px;
+  color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);
+  white-space:nowrap;
+}
+.plan-tag .ico{width:11px;height:11px}
+.plan-tag.is-muted{color:var(--text-2);background:var(--surface);border-color:var(--border)}
+.plan-identity{display:flex;align-items:center;gap:11px;min-height:44px}
+.plan-mini-badge{position:relative;width:42px;height:42px;flex:0 0 auto}
+.plan-mini-badge .mini-avatar{
+  width:42px;height:42px;border-radius:50%;
+  display:grid;place-items:center;
+  font-size:.85rem;font-weight:700;color:#fff;
+  background:linear-gradient(150deg,#3B3B4A,#22222C);
+  box-shadow:0 0 0 2px var(--mini-ring,transparent);
+}
+.plan-mini-badge .mini-badge{
+  position:absolute;bottom:-4px;inset-inline-start:50%;translate:-50% 0;
+  font-size:.5rem;font-weight:700;line-height:1;
+  padding:2px 5px;border-radius:5px;white-space:nowrap;
+  background:var(--mini-bg,#8B5CF6);color:var(--mini-fg,#fff);
+  border:1px solid rgba(255,255,255,.18);
+}
+.plan-identity h3{font-size:1.05rem;font-weight:700;line-height:1.45}
+.plan-identity p{font-size:.74rem;color:var(--text-3);line-height:1.6;margin-top:1px}
+.plan-price{display:flex;align-items:baseline;gap:6px;min-height:40px}
+.plan-price b{font-size:1.85rem;font-weight:800;letter-spacing:-.015em;font-variant-numeric:tabular-nums;line-height:1.1}
+.plan-price span{font-size:.76rem;color:var(--text-3)}
+.plan-price.is-free b{color:var(--success);font-size:1.6rem}
+.plan-duration{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--text-3);margin-top:-8px}
+.plan-duration .ico{width:13px;height:13px}
+.plan-duration b{color:var(--text-2);font-weight:600}
+.plan-divider{height:1px;background:var(--border);margin:1px 0}
+.plan-benefits{display:grid;gap:9px}
+.plan-benefits li{display:flex;align-items:flex-start;gap:8px;font-size:.815rem;color:var(--text-2);line-height:1.65}
+.plan-benefits .tick{
+  width:17px;height:17px;border-radius:50%;flex:0 0 auto;margin-top:3px;
+  display:grid;place-items:center;
+  color:var(--accent-3);background:var(--accent-soft);
+}
+.plan-benefits .tick .ico{width:10px;height:10px}
+.plan-benefits li.is-extra{color:var(--text-3);font-size:.76rem}
+.plan-benefits li.is-extra .tick{background:var(--surface);color:var(--text-3)}
+.plan-missing{
+  display:flex;align-items:flex-start;gap:6px;
+  font-size:.71rem;color:var(--text-3);line-height:1.6;
+  padding-top:2px;
+}
+.plan-missing .ico{width:12px;height:12px;margin-top:3px;opacity:.8}
+.plan-actions{margin-top:auto;display:grid;gap:7px;padding-top:4px}
+.plan-note{font-size:.68rem;color:var(--text-3);text-align:center;line-height:1.6}
+.plan-appearance-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  background:none;border:0;cursor:pointer;
+  font-size:.7rem;color:var(--text-3);padding:2px;
+  border-radius:6px;transition:color .2s;
+}
+.plan-appearance-link:hover{color:var(--accent-2)}
+.plan-appearance-link .ico{width:12px;height:12px}
+.plans-empty{
+  display:grid;gap:12px;justify-items:center;text-align:center;
+  padding:44px 24px;border:1px dashed var(--border-strong);border-radius:var(--radius);
+  background:var(--surface);
+}
+.plans-empty .plan-orb{background:var(--card)}
+.plans-empty h3{font-size:1rem;font-weight:700}
+.plans-empty p{font-size:.82rem;color:var(--text-2);max-width:46ch}
+
+/* ============================================================
+   11. APPEARANCE PREVIEW
+   ============================================================ */
+.appearance-card{padding:22px;display:grid;gap:18px}
+.appearance-tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tab{
+  display:inline-flex;align-items:center;gap:7px;
+  height:34px;padding:0 13px;border-radius:10px;
+  background:var(--surface);border:1px solid var(--border);
+  font-size:.76rem;font-weight:600;color:var(--text-2);
+  cursor:pointer;transition:background .2s,color .2s,border-color .2s;
+}
+.tab:hover{color:var(--text);border-color:var(--border-strong)}
+.tab[aria-selected="true"]{
+  color:#fff;border-color:rgba(139,92,246,.5);
+  background:linear-gradient(180deg,rgba(139,92,246,.9),rgba(109,40,217,.9));
+  box-shadow:0 8px 18px -12px rgba(139,92,246,.9);
+}
+.tab .swatch{width:9px;height:9px;border-radius:3px;background:currentColor;opacity:.7}
+.appearance-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:stretch}
+.preview-stage{
+  position:relative;display:grid;place-items:center;gap:14px;
+  min-height:250px;padding:26px 20px;border-radius:18px;
+  background:
+    radial-gradient(320px 180px at 50% 12%,rgba(139,92,246,.16),transparent 70%),
+    var(--surface);
+  border:1px solid var(--border);
+  overflow:hidden;
+}
+.preview-stage::before{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:18px 18px;
+  mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 72%);
+  -webkit-mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 72%);
+  pointer-events:none;
+}
+[data-theme="light"] .preview-stage::before{background-image:radial-gradient(rgba(17,17,25,.09) 1px,transparent 1px)}
+.avatar-frame{
+  position:relative;width:104px;height:104px;border-radius:50%;
+  display:grid;place-items:center;
+  font-size:2rem;font-weight:700;color:#fff;
+  background:linear-gradient(155deg,#3A3A48,#1A1A22);
+  box-shadow:0 0 0 3px var(--ring-color,transparent),0 0 30px -8px var(--ring-color,transparent);
+}
+.avatar-frame.is-animated{animation:ringGlow 6s ease-in-out infinite}
+.avatar-frame.is-paused{animation-play-state:paused}
+@keyframes ringGlow{
+  0%,100%{box-shadow:0 0 0 3px var(--ring-color),0 0 26px -10px var(--ring-color)}
+  50%{box-shadow:0 0 0 3px var(--ring-color),0 0 38px -2px var(--ring-color)}
+}
+.avatar-frame .verify{
+  position:absolute;bottom:2px;inset-inline-end:2px;
+  width:26px;height:26px;border-radius:50%;
+  display:grid;place-items:center;
+  color:#fff;background:linear-gradient(160deg,#38BDF8,#2563EB);
+  border:2.5px solid var(--surface);
+}
+.avatar-frame .verify .ico{width:13px;height:13px;stroke-width:2.6}
+.profile-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 11px;border-radius:99px;
+  font-size:.7rem;font-weight:700;letter-spacing:.02em;
+  background:var(--badge-bg,#8B5CF6);color:var(--badge-fg,#fff);
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 8px 18px -12px var(--badge-bg,#8B5CF6);
+}
+.profile-badge .ico{width:11px;height:11px}
+.preview-name{font-size:.85rem;font-weight:600;color:var(--text-2)}
+.preview-empty-note{
+  font-size:.74rem;color:var(--text-3);text-align:center;max-width:34ch;line-height:1.7;
+}
+.appearance-meta{
+  display:grid;gap:10px;align-content:center;
+  padding:6px 2px;
+}
+.appearance-meta h3{font-size:.9rem;font-weight:700;display:flex;align-items:center;gap:7px}
+.appearance-meta h3 .ico{width:15px;height:15px;color:var(--accent-2)}
+.spec-list{display:grid;gap:1px;border-radius:13px;overflow:hidden;border:1px solid var(--border)}
+.spec-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:9px 12px;background:var(--surface);font-size:.76rem;
+}
+.spec-row span{color:var(--text-3)}
+.spec-row b{font-weight:600;display:flex;align-items:center;gap:6px;min-width:0}
+.spec-row .swatch{width:12px;height:12px;border-radius:4px;border:1px solid rgba(255,255,255,.25);flex:0 0 auto}
+.spec-row .badge-demo{font-size:.62rem;padding:1px 7px;border-radius:99px;font-weight:700}
+.appearance-note{
+  display:flex;align-items:flex-start;gap:7px;
+  font-size:.72rem;color:var(--text-3);line-height:1.7;
+  padding:9px 11px;border-radius:10px;
+  background:var(--surface);border:1px solid var(--border);
+}
+.appearance-note .ico{width:13px;height:13px;margin-top:3px;flex:0 0 auto}
+
+/* ============================================================
+   12. COMPARISON
+   ============================================================ */
+.compare-card{padding:0;overflow:hidden}
+.compare-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:14px 18px;border-bottom:1px solid var(--border);
+  background:var(--surface);
+}
+.switch{display:inline-flex;align-items:center;gap:9px;font-size:.78rem;color:var(--text-2);cursor:pointer;user-select:none}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.switch .track{
+  width:36px;height:20px;border-radius:99px;flex:0 0 auto;
+  background:var(--elevated);border:1px solid var(--border-strong);
+  position:relative;transition:background .22s,border-color .22s;
+  pointer-events:none;
+}
+.switch .track::after{
+  content:"";position:absolute;top:2px;inset-inline-end:2px;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--text-3);transition:transform .22s,background .22s;
+}
+.switch input:checked + .track{background:var(--accent-soft);border-color:var(--accent-line)}
+.switch input:checked + .track::after{transform:translateX(-16px);background:var(--accent-2)}
+.switch input:focus-visible + .track{outline:2px solid var(--accent-2);outline-offset:3px}
+.compare-hint{display:flex;align-items:center;gap:10px;font-size:.71rem;color:var(--text-3);flex-wrap:wrap}
+.legend{display:inline-flex;align-items:center;gap:5px}
+.legend .tick{width:15px;height:15px;border-radius:50%;display:grid;place-items:center;color:var(--accent-3);background:var(--accent-soft)}
+.legend .tick .ico{width:9px;height:9px}
+.compare-scroll{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.compare-table{width:100%;min-width:720px;border-collapse:separate;border-spacing:0;font-size:.8rem}
+.compare-table th,.compare-table td{padding:12px 16px;text-align:start;border-bottom:1px solid var(--border);vertical-align:middle}
+.compare-table thead th{
+  position:sticky;top:0;z-index:3;
+  background:var(--card);
+  font-size:.78rem;font-weight:700;
+  border-bottom:1px solid var(--border-strong);
+}
+.compare-table thead th:first-child{z-index:4}
+.compare-table thead th .head-plan{display:grid;gap:1px}
+.compare-table thead th .head-plan small{font-size:.65rem;font-weight:500;color:var(--text-3)}
+.compare-table thead th.is-featured{background:linear-gradient(180deg,rgba(139,92,246,.16),var(--card))}
+.compare-table thead th.is-featured .head-plan b{color:var(--accent-3)}
+.compare-table tbody tr:last-child td{border-bottom:0}
+.compare-table tbody tr:hover td{background:rgba(255,255,255,.022)}
+[data-theme="light"] .compare-table tbody tr:hover td{background:rgba(17,17,25,.022)}
+.compare-table td:first-child,.compare-table th:first-child{
+  position:sticky;inset-inline-start:0;z-index:2;
+  background:var(--card);
+  font-weight:600;color:var(--text);
+  box-shadow:1px 0 0 var(--border);
+  min-width:158px;
+}
+.compare-table td.is-featured{background:rgba(139,92,246,.045)}
+.compare-table tbody tr:hover td.is-featured{background:rgba(139,92,246,.07)}
+.cell-yes,.cell-no,.cell-text{display:inline-flex;align-items:center;gap:6px}
+.cell-yes{color:var(--accent-3)}
+.cell-yes .tick{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft)}
+.cell-yes .tick .ico{width:10px;height:10px}
+.cell-no{color:var(--text-3)}
+.cell-no .dash{width:14px;height:1.5px;background:currentColor;border-radius:2px;opacity:.6}
+.cell-text{color:var(--text-2);font-variant-numeric:tabular-nums}
+.cell-text b{font-weight:600;color:var(--text)}
+.cell-swatch{width:12px;height:12px;border-radius:4px;border:1px solid rgba(255,255,255,.22);flex:0 0 auto}
+.compare-table .row-note{font-size:.66rem;color:var(--text-3);display:block;margin-top:1px}
+.compare-foot{padding:11px 18px;font-size:.69rem;color:var(--text-3);border-top:1px solid var(--border);background:var(--surface);line-height:1.7}
+
+/* ============================================================
+   13. ORDER HISTORY
+   ============================================================ */
+.orders-card{padding:0;overflow:hidden}
+.orders-head,.order-row{
+  display:grid;
+  grid-template-columns:minmax(140px,1.35fr) minmax(96px,.8fr) minmax(110px,.95fr) minmax(104px,.85fr) minmax(112px,.95fr) minmax(104px,.85fr) minmax(148px,1.1fr);
+  gap:12px;align-items:center;
+}
+.orders-head{
+  padding:11px 18px;
+  font-size:.69rem;font-weight:600;color:var(--text-3);
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+}
+.order-row{
+  padding:14px 18px;
+  border-bottom:1px solid var(--border);
+  transition:background .18s;
+}
+.order-row:last-child{border-bottom:0}
+.order-row:hover{background:rgba(255,255,255,.022)}
+[data-theme="light"] .order-row:hover{background:rgba(17,17,25,.022)}
+.ocell{min-width:0;font-size:.78rem;color:var(--text-2)}
+.ocell .oc-label{display:none}
+.oc-plan{display:flex;align-items:center;gap:9px;min-width:0}
+.oc-plan .oc-icon{
+  width:32px;height:32px;border-radius:9px;flex:0 0 auto;
+  display:grid;place-items:center;
+  color:var(--accent-2);background:var(--accent-soft);border:1px solid rgba(139,92,246,.2);
+}
+.oc-plan .oc-icon .ico{width:15px;height:15px}
+.oc-plan div{display:grid;min-width:0;line-height:1.4}
+.oc-plan b{font-size:.8rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oc-plan small{font-size:.67rem;color:var(--text-3);font-family:var(--mono);direction:ltr;text-align:start}
+.oc-amount{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.oc-actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.order-status{display:grid;gap:3px;justify-items:start}
+.order-status small{font-size:.62rem;color:var(--text-3)}
+.orders-empty{display:grid;gap:10px;justify-items:center;text-align:center;padding:40px 24px}
+.orders-empty .oc-icon{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  color:var(--text-3);background:var(--surface);border:1px solid var(--border);
+}
+.orders-empty h3{font-size:.95rem;font-weight:700}
+.orders-empty p{font-size:.79rem;color:var(--text-2);max-width:44ch}
+
+/* ============================================================
+   14. TRUST STRIP
+   ============================================================ */
+.trust-strip{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+  padding:16px 18px;
+}
+.trust-item{display:flex;align-items:flex-start;gap:10px;font-size:.74rem;color:var(--text-3);line-height:1.7}
+.trust-item .ico{width:16px;height:16px;color:var(--accent-2);margin-top:2px;flex:0 0 auto}
+.trust-item b{display:block;color:var(--text-2);font-weight:600;font-size:.78rem}
+
+/* ============================================================
+   15. MODALS
+   ============================================================ */
+.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px}
+.modal-backdrop{
+  position:absolute;inset:0;
+  background:rgba(4,4,8,.62);
+  -webkit-backdrop-filter:blur(5px);
+  backdrop-filter:blur(5px);
+  opacity:0;transition:opacity .22s;
+}
+[data-theme="light"] .modal-backdrop{background:rgba(17,17,25,.32)}
+.modal.is-open .modal-backdrop{opacity:1}
+.modal-panel{
+  position:relative;
+  width:min(560px,100%);
+  max-height:calc(100dvh - 40px);
+  overflow-y:auto;
+  background:var(--card);
+  border:1px solid var(--border-strong);
+  border-radius:22px;
+  box-shadow:var(--shadow-lg);
+  opacity:0;transform:translateY(12px) scale(.985);
+  transition:opacity .22s,transform .28s var(--ease);
+}
+.modal.is-open .modal-panel{opacity:1;transform:none}
+.modal-panel.is-wide{width:min(620px,100%)}
+.modal-head{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:20px 22px 14px;
+}
+.modal-head .modal-title-wrap{display:grid;gap:3px;min-width:0;flex:1}
+.modal-eyebrow{font-size:.7rem;font-weight:600;color:var(--accent-2);letter-spacing:.01em}
+.modal-head h2{font-size:1.1rem;font-weight:700;line-height:1.5}
+.modal-head p{font-size:.78rem;color:var(--text-3);line-height:1.7}
+.modal-body{padding:0 22px 18px;display:grid;gap:14px}
+.modal-foot{
+  display:flex;gap:8px;justify-content:flex-start;
+  padding:14px 22px 20px;
+  border-top:1px solid var(--border);
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.015));
+  position:sticky;bottom:0;
+}
+.modal-foot .btn-primary{flex:1}
+.summary-box{
+  display:grid;gap:1px;border-radius:14px;overflow:hidden;
+  border:1px solid var(--border);
+}
+.summary-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 13px;background:var(--surface);font-size:.79rem;
+}
+.summary-row span{color:var(--text-3)}
+.summary-row b{font-weight:600;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px;min-width:0}
+.summary-row.is-total{background:rgba(139,92,246,.07)}
+.summary-row.is-total b{color:var(--accent-3);font-size:.95rem}
+.methods{display:grid;gap:8px;margin:0;padding:0;border:0}
+.methods legend{font-size:.75rem;font-weight:600;color:var(--text-2);margin-bottom:2px;padding:0}
+.method{
+  position:relative;display:flex;align-items:center;gap:11px;
+  padding:11px 13px;border-radius:13px;
+  background:var(--surface);border:1px solid var(--border);
+  cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s;
+}
+.method:hover{border-color:var(--border-strong)}
+.method input{position:absolute;opacity:0;width:0;height:0}
+.method .radio{
+  width:17px;height:17px;border-radius:50%;flex:0 0 auto;
+  border:1.5px solid var(--border-strong);
+  display:grid;place-items:center;transition:border-color .2s;
+}
+.method .radio::after{
+  content:"";width:8px;height:8px;border-radius:50%;
+  background:var(--accent-2);transform:scale(0);transition:transform .2s;
+}
+.method input:checked + .radio{border-color:var(--accent-2)}
+.method input:checked + .radio::after{transform:scale(1)}
+.method:has(input:checked){
+  border-color:rgba(139,92,246,.55);
+  background:linear-gradient(180deg,rgba(139,92,246,.13),rgba(139,92,246,.05));
+  box-shadow:inset 0 0 0 1px rgba(139,92,246,.16);
+}
+.method input:focus-visible + .radio{outline:2px solid var(--accent-2);outline-offset:3px}
+.method .m-icon{
+  width:32px;height:32px;border-radius:9px;flex:0 0 auto;
+  display:grid;place-items:center;
+  color:var(--accent-2);background:var(--card);border:1px solid var(--border);
+}
+.method .m-icon .ico{width:15px;height:15px}
+.method .m-text{display:grid;gap:1px;min-width:0;line-height:1.45}
+.method .m-text b{font-size:.8rem;font-weight:600}
+.method .m-text small{font-size:.69rem;color:var(--text-3)}
+.method .m-flag{margin-inline-start:auto;font-size:.63rem;font-weight:700;color:var(--gold);white-space:nowrap}
+.method.is-disabled{opacity:.5;cursor:not-allowed}
+.method.is-disabled:hover{border-color:var(--border)}
+.wallet-box{
+  display:grid;gap:1px;border-radius:13px;overflow:hidden;
+  border:1px solid rgba(139,92,246,.24);
+  background:rgba(139,92,246,.05);
+}
+.wallet-box .summary-row{background:transparent}
+.wallet-box .summary-row + .summary-row{border-top:1px dashed rgba(139,92,246,.2)}
+.wallet-box .is-negative{color:var(--error)}
+.alert{
+  display:flex;align-items:flex-start;gap:9px;
+  padding:11px 13px;border-radius:12px;
+  font-size:.77rem;line-height:1.7;
+  border:1px solid var(--border);
+  background:var(--surface);color:var(--text-2);
+}
+.alert .ico{width:15px;height:15px;margin-top:2px;flex:0 0 auto}
+.alert-error{color:var(--error);background:rgba(248,113,113,.09);border-color:rgba(248,113,113,.28)}
+.alert-success{color:var(--success);background:rgba(52,211,153,.09);border-color:rgba(52,211,153,.26)}
+.alert-warn{color:var(--warn);background:var(--gold-soft);border-color:var(--gold-line)}
+.alert-info{color:var(--accent-3);background:var(--accent-soft);border-color:rgba(139,92,246,.26)}
+.alert a{text-decoration:underline;text-underline-offset:2px}
+.fineprint{
+  display:flex;align-items:flex-start;gap:7px;
+  font-size:.7rem;color:var(--text-3);line-height:1.7;
+}
+.fineprint .ico{width:13px;height:13px;margin-top:3px;flex:0 0 auto}
+.modal-close{flex:0 0 auto}
+.order-detail-head{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:13px;border-radius:14px;
+  background:var(--surface);border:1px solid var(--border);
+}
+.order-detail-head .oc-icon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:var(--accent-2);background:var(--card);border:1px solid var(--border)}
+.order-detail-head .oc-icon .ico{width:18px;height:18px}
+.order-detail-head div{display:grid;line-height:1.5;min-width:0}
+.order-detail-head b{font-size:.9rem}
+.order-detail-head small{font-size:.7rem;color:var(--text-3);font-family:var(--mono);direction:ltr;text-align:start}
+.order-detail-head .order-status{margin-inline-start:auto;justify-items:end}
+.spinner{
+  width:15px;height:15px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.3);
+  border-top-color:#fff;
+  animation:spin .7s linear infinite;
+  display:inline-block;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============================================================
+   16. TOASTS
+   ============================================================ */
+.toast-region{
+  position:fixed;bottom:22px;inset-inline-start:22px;z-index:140;
+  display:grid;gap:9px;
+  width:min(370px,calc(100vw - 32px));
+  pointer-events:none;
+}
+.toast{
+  display:flex;align-items:flex-start;gap:9px;
+  padding:12px 14px;border-radius:13px;
+  background:var(--elevated);
+  border:1px solid var(--border-strong);
+  box-shadow:0 24px 50px -24px rgba(0,0,0,.8);
+  font-size:.79rem;color:var(--text-2);line-height:1.65;
+  pointer-events:auto;
+  animation:toastIn .32s var(--ease);
+}
+.toast .ico{width:16px;height:16px;margin-top:2px;flex:0 0 auto}
+.toast.is-success .ico{color:var(--success)}
+.toast.is-error .ico{color:var(--error)}
+.toast.is-info .ico{color:var(--accent-2)}
+.toast strong{display:block;font-size:.8rem;font-weight:600;color:var(--text)}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.toast.is-leaving{opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
+
+/* ============================================================
+   17. RESPONSIVE
+   ============================================================ */
+@media (max-width:1180px){
+  .app{grid-template-columns:240px minmax(0,1fr)}
+  .main{padding:22px 24px 64px}
+  .topbar{padding:0 24px}
+  .search{width:210px}
+  .hero{grid-template-columns:minmax(0,1fr) 200px;padding:26px}
+  .overview-grid{grid-template-columns:1fr}
+  .overview-side{grid-template-columns:1fr 1fr}
+  .plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1024px){
+  .app{grid-template-columns:1fr}
+  .sidebar{
+    position:fixed;inset-block:0;right:0;left:auto;
+    width:282px;height:100dvh;z-index:80;
+    transform:translateX(100%);
+    visibility:hidden;
+    transition:transform .3s var(--ease),visibility 0s linear .3s;
+    box-shadow:-24px 0 70px rgba(0,0,0,.55);
+  }
+  .sidebar.is-open{
+    transform:none;
+    visibility:visible;
+    transition:transform .3s var(--ease),visibility 0s;
+  }
+  .sidebar-close{display:grid}
+  .menu-btn{display:grid}
+  .topbar{padding:0 18px}
+  .main{padding:20px 18px 60px;gap:22px}
+  .search{display:none}
+  .appearance-body{grid-template-columns:1fr}
+  .preview-stage{min-height:220px}
+}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding:24px 22px}
+  .hero-art{display:none}
+  .hero-facts{gap:18px}
+  .overview-side{grid-template-columns:1fr}
+  .current-meta{grid-template-columns:1fr 1fr}
+  .meta-cell.is-remaining{grid-column:1 / -1}
+  .trust-strip{grid-template-columns:1fr}
+  .orders-head{display:none}
+  .order-row{
+    grid-template-columns:1fr 1fr;
+    gap:10px 14px;padding:14px 16px;
+  }
+  .ocell .oc-label{display:block;font-size:.64rem;color:var(--text-3);margin-bottom:1px}
+  .oc-plan{grid-column:1 / -1}
+  .oc-actions{grid-column:1 / -1;justify-content:flex-start;padding-top:2px}
+  .oc-actions .btn{flex:1}
+  .order-status small{display:none}
+}
+@media (max-width:640px){
+  .main{padding:16px 14px 52px;gap:18px}
+  .topbar{height:60px;padding:0 14px;gap:9px}
+  .crumbs span{display:none}
+  .crumbs .ico{display:none}
+  .plan-grid{grid-template-columns:1fr}
+  .plan-card{padding:20px}
+  .hero h1{font-size:1.5rem}
+  .hero-actions{width:100%}
+  .hero-actions .btn{flex:1}
+  .hero-facts{gap:14px;justify-content:space-between}
+  .current-card{padding:18px}
+  .current-cta{width:100%;margin-inline-start:0}
+  .current-cta .btn{flex:1}
+  .current-meta{grid-template-columns:1fr}
+  .meta-cell.is-remaining{grid-column:auto}
+  .current-actions{display:grid;grid-template-columns:1fr}
+  .appearance-card{padding:16px}
+  .appearance-tabs{gap:6px}
+  .tab{padding:0 10px;font-size:.72rem}
+  .compare-table{min-width:640px;font-size:.76rem}
+  .compare-table th,.compare-table td{padding:10px 12px}
+  .compare-table td:first-child,.compare-table th:first-child{min-width:128px}
+  .modal{padding:0;align-items:end}
+  .modal-panel{
+    width:100%;max-height:92dvh;
+    border-radius:22px 22px 0 0;
+    border-bottom:0;
+  }
+  .modal.is-open .modal-panel{transform:none}
+  .modal-head{padding:18px 18px 12px}
+  .modal-body{padding:0 18px 16px}
+  .modal-foot{padding:12px 18px calc(18px + env(safe-area-inset-bottom))}
+  .toast-region{inset-inline:14px;bottom:14px;width:auto}
+  .demo-panel{width:min(340px,calc(100vw - 28px));grid-template-columns:1fr}
+}
+@media (max-width:400px){
+  .hero{padding:20px 16px}
+  .hero-facts li{min-width:76px}
+  .plan-card{padding:17px}
+  .plan-price b{font-size:1.6rem}
+  .avatar-frame{width:88px;height:88px;font-size:1.7rem}
+}
+
+/* ============================================================
+   18. MOTION PREFERENCES
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .plan-card:hover{transform:none}
+  .avatar-frame.is-animated{animation:none}
+}
+@media (hover:none){
+  .plan-card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+
+<!-- ==================== SVG SPRITE ==================== -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/><path d="M16 13h.01"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 7.5 7.5 11 12 4l4.5 7L21 7.5 19 19H5L3 7.5Z"/><path d="M5 22h14"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><circle cx="4" cy="12" r="2"/><circle cx="12" cy="10" r="2"/><circle cx="20" cy="14" r="2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-drive" viewBox="0 0 24 24"><path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01M10 16h.01"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m2 2 20 20"/><path d="M6.7 6.7C4.4 8 3 10 3 12c0 4 4 7 9 7 1.7 0 3.2-.4 4.5-1.1"/><path d="M9.9 4.2A10 10 0 0 1 12 4c5 0 9 3 9 7 0 1.2-.4 2.3-1 3.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/><path d="M6 15h4"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 2v20l2.5-1.6L10 22l2-1.6L14 22l2.5-1.6L19 22V2l-2.5 1.6L14 2l-2 1.6L10 2 7.5 3.6 5 2Z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8L4 10.7l6.1 1.9L12 18.4l1.9-5.8L20 10.7l-6.1-1.9z"/><path d="M19 3v4M17 5h4"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18"/><path d="M12 8v13"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <!-- ==================== SIDEBAR ==================== -->
+  <aside class="sidebar" id="sidebar" aria-label="ناوبری اصلی">
+    <div class="brand">
+      <a class="brand-mark" href="#" aria-label="گاد آپلود — داشبورد">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#6D28D9"/>
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="10" fill="url(#logoGrad)"/>
+          <path d="M9.5 21.5v-6a6.5 6.5 0 0 1 13 0v6" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>
+          <path d="M16 13v8.5" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>
+          <path d="m12.6 16.2 3.4-3.4 3.4 3.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <div class="brand-text">
+        <strong>گاد آپلود</strong>
+        <span>فضای ابری و انتشار محتوا</span>
+      </div>
+      <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="بستن منو">
+        <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <nav class="nav" aria-label="بخش‌های حساب">
+      <p class="nav-label">فضای کاری</p>
+      <a class="nav-item" href="#"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>داشبورد</a>
+      <a class="nav-item" href="#"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg>فایل‌های من<span class="nav-badge">۱٬۲۴۰</span></a>
+      <a class="nav-item" href="#"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg>اشتراک‌گذاری</a>
+      <a class="nav-item" href="#"><svg class="ico" aria-hidden="true"><use href="#i-megaphone"/></svg>انتشار محتوا</a>
+
+      <p class="nav-label">کسب درآمد</p>
+      <a class="nav-item" href="#"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>درآمد</a>
+      <a class="nav-item" href="#"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg>کیف پول</a>
+      <a class="nav-item is-active" href="#" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-crown"/></svg>پرمیوم<span class="nav-dot" aria-hidden="true"></span></a>
+
+      <p class="nav-label">حساب</p>
+      <a class="nav-item" href="#"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>پروفایل</a>
+      <a class="nav-item" href="#"><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg>تنظیمات</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="storage-card">
+        <div class="storage-head"><span>فضای مصرف‌شده</span><span class="mono" id="storage-percent">۴۲٪</span></div>
+        <div class="meter" role="img" aria-label="۴۲ درصد از فضای ابری مصرف شده"><span id="storage-bar" style="width:42%"></span></div>
+        <p id="storage-caption">۲۱۰ از ۵۰۰ گیگابایت</p>
+      </div>
+      <div class="user-chip">
+        <span class="avatar-sm" aria-hidden="true">آ</span>
+        <div>
+          <strong>آرش مهدوی</strong>
+          <span id="user-plan-label">پرمیوم پلاس</span>
+        </div>
+        <button class="icon-btn" aria-label="گزینه‌های حساب" style="width:30px;height:30px;border-radius:9px">
+          <svg class="ico ico-sm" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+  <!-- ==================== SHELL ==================== -->
+  <div class="shell">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="باز کردن منو" aria-controls="sidebar" aria-expanded="false">
+        <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+      <div class="crumbs">
+        <span>حساب</span>
+        <svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+        <strong>پرمیوم</strong>
+      </div>
+      <div class="topbar-actions">
+        <label class="search">
+          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="search" placeholder="جست‌وجو در گاد آپلود…" aria-label="جست‌وجو در گاد آپلود">
+          <kbd>⌘K</kbd>
+        </label>
+        <button class="icon-btn" aria-label="اعلان‌ها">
+          <svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>
+          <span class="dot" aria-hidden="true"></span>
+        </button>
+        <button class="icon-btn theme-btn" id="theme-btn" aria-label="تغییر پوسته روشن و تاریک" aria-pressed="false">
+          <svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <button class="avatar-btn" aria-label="حساب کاربری آرش مهدوی">آ</button>
+      </div>
+    </header>
+
+    <main class="main" id="main">
+      <!-- ==================== DEMO NOTICE ==================== -->
+      <div class="demo-bar" id="demo-bar">
+        <span class="demo-chip"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>حالت نمایشی</span>
+        <p>پلن‌ها، قیمت‌ها و سفارش‌های این صفحه نمونه‌اند و هیچ پرداخت یا تغییر اشتراک واقعی انجام نمی‌شود.</p>
+        <div class="demo-controls">
+          <button class="btn btn-ghost btn-xs" id="demo-toggle" aria-expanded="false" aria-controls="demo-panel">سناریوها</button>
+          <div class="demo-panel" id="demo-panel" hidden>
+            <label>وضعیت اشتراک
+              <select id="sc-sub">
+                <option value="active">فعال</option>
+                <option value="expired">منقضی‌شده</option>
+                <option value="none">بدون اشتراک</option>
+                <option value="free">پلن رایگان فعال</option>
+              </select>
+            </label>
+            <label>موجودی کیف پول
+              <select id="sc-wallet">
+                <option value="enough">کافی</option>
+                <option value="low">ناکافی</option>
+              </select>
+            </label>
+            <label>درگاه پرداخت
+              <select id="sc-gateway">
+                <option value="on">در دسترس</option>
+                <option value="off">خارج از دسترس</option>
+              </select>
+            </label>
+            <label>پلن‌های موجود
+              <select id="sc-plans">
+                <option value="normal">عادی</option>
+                <option value="empty">بدون پلن</option>
+              </select>
+            </label>
+            <label>سابقه سفارش
+              <select id="sc-orders">
+                <option value="normal">عادی</option>
+                <option value="empty">بدون سفارش</option>
+              </select>
+            </label>
+            <label class="check is-wide"><input type="checkbox" id="sc-fail"> شبیه‌سازی خطای پرداخت</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== HERO ==================== -->
+      <section class="hero card" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <span class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-crown"/></svg>گاد آپلود پرمیوم</span>
+          <h1 id="hero-title">با <em>پرمیوم</em>، فراتر برو.</h1>
+          <p>امکانات حرفه‌ای‌تر، فضای بیشتر و تجربه‌ای متفاوت از GodUpload.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#plans">مشاهده پلن‌ها <svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg></a>
+            <a class="btn btn-ghost" href="#compare">مقایسه امکانات</a>
+          </div>
+          <ul class="hero-facts" id="hero-facts" aria-label="برترین امکانات پلن‌ها"></ul>
+        </div>
+        <div class="hero-art">
+          <svg class="crown-art" viewBox="0 0 240 240" role="img" aria-label="تاج پرمیوم گاد آپلود">
+            <defs>
+              <linearGradient id="crownGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#EDE9FE"/><stop offset=".5" stop-color="#C4B5FD"/><stop offset="1" stop-color="#7C3AED"/>
+              </linearGradient>
+              <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#F59E0B"/>
+              </linearGradient>
+              <radialGradient id="crownGlow">
+                <stop offset="0" stop-color="#8B5CF6" stop-opacity=".48"/>
+                <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="120" cy="120" r="98" fill="url(#crownGlow)"/>
+            <circle class="orbit" cx="120" cy="120" r="86" fill="none" stroke="rgba(167,139,250,.26)" stroke-dasharray="2 9" stroke-width="1.2"/>
+            <circle cx="120" cy="120" r="67" fill="none" stroke="rgba(167,139,250,.13)" stroke-width="1"/>
+            <circle class="star" cx="50" cy="76" r="2" fill="#C4B5FD"/>
+            <circle class="star" cx="192" cy="66" r="2.6" fill="#FBBF24" opacity=".75"/>
+            <circle class="star" cx="178" cy="172" r="1.8" fill="#A78BFA"/>
+            <circle class="star" cx="62" cy="176" r="2.2" fill="#A78BFA" opacity=".7"/>
+            <g transform="translate(74 82)">
+              <path d="M2 52 L0 12 L23 31 L46 2 L69 31 L92 12 L90 52 Z" fill="url(#crownGrad)" opacity=".97"/>
+              <path d="M2 52 L0 12 L23 31 L46 2 L69 31 L92 12 L90 52 Z" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="1.2" stroke-linejoin="round"/>
+              <rect x="0" y="54" width="92" height="9" rx="4.5" fill="url(#goldGrad)"/>
+              <circle cx="46" cy="2" r="5.5" fill="#FBBF24"/>
+              <circle cx="0" cy="12" r="3.6" fill="#C4B5FD"/>
+              <circle cx="92" cy="12" r="3.6" fill="#C4B5FD"/>
+              <circle cx="46" cy="35" r="3" fill="#FBBF24" opacity=".85"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- ==================== CURRENT SUBSCRIPTION ==================== -->
+      <section class="section" aria-labelledby="ov-title">
+        <div class="section-head">
+          <div>
+            <h2 id="ov-title"><svg class="ico" aria-hidden="true"><use href="#i-crown"/></svg>وضعیت اشتراک</h2>
+            <p>خلاصه پلن فعال، امکانات در دسترس و موجودی کیف پول</p>
+          </div>
+          <a class="link" href="#orders">سفارش‌های من <svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg></a>
+        </div>
+        <div class="overview-grid">
+          <article class="card current-card" id="current-card" aria-live="polite"></article>
+          <div class="overview-side">
+            <article class="card wallet-card" id="wallet-card"></article>
+            <article class="card active-benefits" id="active-benefits"></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PLANS ==================== -->
+      <section class="section" id="plans" aria-labelledby="plans-title">
+        <div class="section-head">
+          <div>
+            <h2 id="plans-title"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg>پلن‌های اشتراک</h2>
+            <p>پلن متناسب با نیازتان را انتخاب کنید؛ همه امکانات از تنظیمات پلن خوانده می‌شود.</p>
+          </div>
+          <a class="link" href="#compare">جدول مقایسه <svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg></a>
+        </div>
+        <div class="plan-grid" id="plan-grid"></div>
+        <div class="plans-empty" id="plans-empty" hidden>
+          <span class="plan-orb"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg></span>
+          <h3>در حال حاضر پلنی برای خرید موجود نیست</h3>
+          <p>پلن‌های جدید به‌زودی اضافه می‌شوند. می‌توانید از پلن فعلی خود استفاده کنید یا با پشتیبانی در تماس باشید.</p>
+          <a class="btn btn-ghost btn-sm" href="#">تماس با پشتیبانی</a>
+        </div>
+      </section>
+
+      <!-- ==================== APPEARANCE ==================== -->
+      <section class="section" id="appearance" aria-labelledby="ap-title">
+        <div class="section-head">
+          <div>
+            <h2 id="ap-title"><svg class="ico" aria-hidden="true"><use href="#i-badge-check"/></svg>ظاهر پروفایل پرمیوم</h2>
+            <p>قاب، نشان و تیک تأیید هر پلن را پیش از خرید ببینید.</p>
+          </div>
+        </div>
+        <div class="card appearance-card">
+          <div class="appearance-tabs" id="appearance-tabs" role="tablist" aria-label="انتخاب پلن برای پیش‌نمایش"></div>
+          <div class="appearance-body">
+            <div class="preview-stage" id="preview-stage"></div>
+            <div class="appearance-meta" id="appearance-meta"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== COMPARISON ==================== -->
+      <section class="section" id="compare" aria-labelledby="cmp-title">
+        <div class="section-head">
+          <div>
+            <h2 id="cmp-title"><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg>مقایسه پلن‌ها</h2>
+            <p>امکانات هر پلن را کنار هم ببینید؛ فقط مقادیر واقعی تنظیمات نمایش داده می‌شود.</p>
+          </div>
+        </div>
+        <div class="card compare-card">
+          <div class="compare-toolbar">
+            <label class="switch">
+              <input type="checkbox" id="diff-only">
+              <span class="track" aria-hidden="true"></span>
+              <span>فقط تفاوت‌ها</span>
+            </label>
+            <div class="compare-hint">
+              <span class="legend"><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>دارد</span>
+              <span class="legend"><span class="cell-no"><span class="dash"></span></span>ندارد</span>
+              <span>برای دیدن جزئیات، جدول را افقی بکشید.</span>
+            </div>
+          </div>
+          <div class="compare-scroll" id="compare-scroll">
+            <table class="compare-table" id="compare-table"></table>
+          </div>
+          <div class="compare-foot">مقادیر این جدول مستقیماً از تنظیمات پلن‌ها خوانده می‌شود؛ «—» یعنی آن امکان در پلن فعال نیست.</div>
+        </div>
+      </section>
+
+      <!-- ==================== ORDERS ==================== -->
+      <section class="section" id="orders" aria-labelledby="ord-title">
+        <div class="section-head">
+          <div>
+            <h2 id="ord-title"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg>سفارش‌های من</h2>
+            <p>تاریخچه خرید، وضعیت پرداخت و وضعیت فعال‌سازی اشتراک</p>
+          </div>
+          <span class="chip" id="orders-count">۰ سفارش</span>
+        </div>
+        <div class="card orders-card">
+          <div class="orders-head" role="row">
+            <span role="columnheader">پلن</span>
+            <span role="columnheader">مبلغ</span>
+            <span role="columnheader">روش پرداخت</span>
+            <span role="columnheader">تاریخ</span>
+            <span role="columnheader">وضعیت پرداخت</span>
+            <span role="columnheader">وضعیت اشتراک</span>
+            <span role="columnheader" style="text-align:end">عملیات</span>
+          </div>
+          <div id="orders-body"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TRUST ==================== -->
+      <section class="card trust-strip" aria-label="اطلاعات امنیت پرداخت">
+        <div class="trust-item">
+          <svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>
+          <div><b>پرداخت امن</b>تراکنش در محیط امن درگاه بانکی انجام می‌شود.</div>
+        </div>
+        <div class="trust-item">
+          <svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
+          <div><b>بدون ذخیره اطلاعات کارت</b>گاد آپلود شماره کارت، رمز دوم یا CVV را دریافت نمی‌کند.</div>
+        </div>
+        <div class="trust-item">
+          <svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg>
+          <div><b>سابقه شفاف</b>هر خرید و تمدید با رسید و وضعیت مشخص ثبت می‌شود.</div>
+        </div>
+      </section>
+      <p class="fineprint" style="justify-content:center;text-align:center">
+        <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        قیمت‌ها به تومان است. فعال‌سازی اشتراک فقط پس از تأیید سرور انجام می‌شود.
+      </p>
+    </main>
+  </div>
+</div>
+
+<!-- ==================== PURCHASE MODAL ==================== -->
+<div class="modal" id="purchase-modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="pm-title" aria-describedby="pm-desc" tabindex="-1">
+    <div class="modal-head">
+      <div class="modal-title-wrap">
+        <span class="modal-eyebrow" id="pm-eyebrow">تأیید خرید</span>
+        <h2 id="pm-title">خرید اشتراک</h2>
+        <p id="pm-desc">پیش از ادامه، خلاصه سفارش و روش پرداخت را بررسی کنید.</p>
+      </div>
+      <button class="icon-btn modal-close" type="button" data-close aria-label="بستن پنجره">
+        <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="summary-box" id="pm-summary"></div>
+      <fieldset class="methods" id="pm-methods">
+        <legend>روش پرداخت</legend>
+      </fieldset>
+      <div class="wallet-box" id="pm-wallet" hidden></div>
+      <div class="alert alert-error" id="pm-error" hidden>
+        <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>
+        <span id="pm-error-text"></span>
+      </div>
+      <p class="fineprint">
+        <svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>
+        مبلغ نهایی، موجودی کیف پول و فعال‌سازی اشتراک فقط توسط سرور گاد آپلود بررسی و تأیید می‌شود.
+      </p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" type="button" data-close>انصراف</button>
+      <button class="btn btn-primary" type="button" id="pm-confirm">تأیید و ادامه</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CONFIRM MODAL ==================== -->
+<div class="modal" id="confirm-modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="cf-title" aria-describedby="cf-desc" tabindex="-1">
+    <div class="modal-head">
+      <div class="modal-title-wrap">
+        <span class="modal-eyebrow" id="cf-eyebrow">تأیید عملیات</span>
+        <h2 id="cf-title">لغو سفارش</h2>
+        <p id="cf-desc"></p>
+      </div>
+      <button class="icon-btn modal-close" type="button" data-close aria-label="بستن پنجره">
+        <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="summary-box" id="cf-summary"></div>
+      <div class="alert alert-warn" id="cf-warn">
+        <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        <span>پس از لغو، این سفارش قابل بازیابی نیست و باید سفارش جدیدی ثبت کنید.</span>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" type="button" data-close>انصراف</button>
+      <button class="btn btn-danger" type="button" id="cf-confirm">لغو سفارش</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ORDER DETAILS MODAL ==================== -->
+<div class="modal" id="order-modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel is-wide" role="dialog" aria-modal="true" aria-labelledby="om-title" tabindex="-1">
+    <div class="modal-head">
+      <div class="modal-title-wrap">
+        <span class="modal-eyebrow">سفارش</span>
+        <h2 id="om-title">جزئیات سفارش</h2>
+        <p>وضعیت پرداخت و فعال‌سازی اشتراک به‌صورت جداگانه نمایش داده می‌شود.</p>
+      </div>
+      <button class="icon-btn modal-close" type="button" data-close aria-label="بستن پنجره">
+        <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="om-body"></div>
+    <div class="modal-foot">
+      <div class="oc-actions" id="om-actions" style="flex:1;justify-content:flex-start"></div>
+      <button class="btn btn-ghost" type="button" data-close>بستن</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== BACKEND FORMS (production wiring) ====================
+     These forms mirror the existing premium.php POST actions.
+     In demo mode they are never submitted. Keep csrf / purchase_token
+     values injected by the server, never generated on the client.
+============================================================================= -->
+<form id="purchase-form" method="post" action="premium.php" hidden>
+  <input type="hidden" name="csrf" value="">
+  <input type="hidden" name="action" value="purchase">
+  <input type="hidden" name="purchase_token" value="">
+  <input type="hidden" name="plan_id" value="">
+  <input type="hidden" name="payment_method" value="">
+</form>
+<form id="recheck-form" method="post" action="premium.php" hidden>
+  <input type="hidden" name="csrf" value="">
+  <input type="hidden" name="action" value="recheck_payment">
+  <input type="hidden" name="order_id" value="">
+  <input type="hidden" name="transaction_id" value="">
+</form>
+<form id="cancel-form" method="post" action="premium.php" hidden>
+  <input type="hidden" name="csrf" value="">
+  <input type="hidden" name="action" value="cancel_order">
+  <input type="hidden" name="order_id" value="">
+</form>
+<div class="toast-region" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script>
+'use strict';
+/* ============================================================
+   INTEGRATION NOTES
+   ------------------------------------------------------------
+   DEMO_MODE = true  →  nothing leaves this page.
+   To connect the real premium.php:
+     1) Replace PLANS / DEMO_ORDERS / subscription / wallet with the
+        values PHP prints server-side (escaped JSON).
+     2) Inject the real csrf token and purchase_token into the hidden
+        forms at the bottom of the document.
+     3) Set DEMO_MODE = false. The confirm handlers then submit the
+        existing forms with action=purchase | recheck_payment | cancel_order.
+     4) Delete the demo bar and the scenario panel.
+   Every money value is an integer amount in TOMAN.
+   ============================================================ */
+const DEMO_MODE = true;
+
+/* ---------- helpers ---------- */
+const $  = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const faNum = n => Number(n || 0).toLocaleString('fa-IR');
+const faDate = iso => {
+  if (!iso) return '—';
+  try {
+    return new Intl.DateTimeFormat('fa-IR', { calendar:'persian', year:'numeric', month:'long', day:'numeric' }).format(new Date(iso));
+  } catch (_) { return '—'; }
+};
+const dayISO = offset => {
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() + offset);
+  return d.toISOString();
+};
+const daysLeft = iso => Math.max(0, Math.ceil((new Date(iso) - Date.now()) / 86400000));
+const formatSize = mb => {
+  if (!mb && mb !== 0) return '—';
+  if (mb >= 1024) {
+    const gb = Math.round((mb / 1024) * 10) / 10;
+    return `${faNum(gb)} گیگابایت`;
+  }
+  return `${faNum(mb)} مگابایت`;
+};
+const icon = (name, cls = 'ico') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+
+/* ---------- labels ---------- */
+const SUPPORT_LABEL = { normal:'عادی', high:'اولویت بالا', vip:'ویژه' };
+const METHOD_LABEL = {
+  free:   'فعال‌سازی رایگان',
+  wallet: 'کیف پول',
+  zibal:  'پرداخت آنلاین (زیبال)',
+  manual: 'درخواست دستی'
+};
+const PAY_STATUS = {
+  pending:          { label:'در انتظار',        cls:'pill-warn' },
+  awaiting_payment: { label:'در انتظار پرداخت', cls:'pill-warn' },
+  processing:       { label:'در حال بررسی',     cls:'pill-info' },
+  paid:             { label:'پرداخت‌شده',       cls:'pill-success' },
+  approved:         { label:'تأییدشده',         cls:'pill-success' },
+  failed:           { label:'ناموفق',           cls:'pill-error' },
+  cancelled:        { label:'لغوشده',           cls:'' }
+};
+const SUB_STATUS = {
+  active:  { label:'فعال',                cls:'pill-success' },
+  pending: { label:'در انتظار فعال‌سازی', cls:'pill-warn' },
+  expired: { label:'منقضی',              cls:'pill-error' },
+  none:    { label:'—',                  cls:'' }
+};
+
+/* ---------- demo catalogue (replace with server data) ---------- */
+const DEMO_PLANS = [
+  {
+    id:'free', name:'رایگان', level:0,
+    description:'برای شروع و آشنایی با گاد آپلود',
+    price:0, durationDays:null, tag:null, featured:false, color:'#A5A5B5',
+    benefits:{
+      storageGb:5, maxFileMb:64, retentionDays:30, permanentRetention:false,
+      directDownload:false, supportPriority:'normal',
+      avatarRing:false, ringColor:null, badgeText:null, badgeBg:null, badgeFg:null,
+      verifiedTick:false, monetization:false, earningMultiplier:1, hideAds:false,
+      extras:['اشتراک‌گذاری لینک فایل‌ها','پنل مدیریت فایل']
+    }
+  },
+  {
+    id:'base', name:'پرمیوم پایه', level:1,
+    description:'فضای بیشتر برای استفاده روزمره',
+    price:149000, durationDays:30, tag:'شروع پرمیوم', featured:false, color:'#A78BFA',
+    benefits:{
+      storageGb:100, maxFileMb:512, retentionDays:180, permanentRetention:false,
+      directDownload:true, supportPriority:'normal',
+      avatarRing:true, ringColor:'#A78BFA', badgeText:'BASE', badgeBg:'#7C3AED', badgeFg:'#FFFFFF',
+      verifiedTick:false, monetization:true, earningMultiplier:1.2, hideAds:false,
+      extras:['آمار بازدید فایل‌ها']
+    }
+  },
+  {
+    id:'plus', name:'پرمیوم پلاس', level:2,
+    description:'انتخاب متعادل برای تولیدکنندگان محتوا',
+    price:389000, durationDays:90, tag:'پیشنهاد ویژه', featured:true, color:'#8B5CF6',
+    benefits:{
+      storageGb:500, maxFileMb:2048, retentionDays:365, permanentRetention:false,
+      directDownload:true, supportPriority:'high',
+      avatarRing:true, ringColor:'#C4B5FD', badgeText:'PLUS', badgeBg:'#8B5CF6', badgeFg:'#FFFFFF',
+      verifiedTick:true, monetization:true, earningMultiplier:1.5, hideAds:true,
+      extras:['دسترسی زودهنگام به قابلیت‌های جدید']
+    }
+  },
+  {
+    id:'pro', name:'پرمیوم پرو', level:3,
+    description:'برای تیم‌ها و انتشار حرفه‌ای محتوا',
+    price:690000, durationDays:180, tag:'محبوب حرفه‌ای‌ها', featured:false, color:'#FBBF24',
+    benefits:{
+      storageGb:1024, maxFileMb:5120, retentionDays:730, permanentRetention:false,
+      directDownload:true, supportPriority:'high',
+      avatarRing:true, ringColor:'#FBBF24', badgeText:'PRO', badgeBg:'#B45309', badgeFg:'#FFF7E6',
+      verifiedTick:true, monetization:true, earningMultiplier:2, hideAds:true,
+      extras:['دامنه اختصاصی دانلود']
+    }
+  },
+  {
+    id:'studio', name:'پرمیوم استودیو', level:4,
+    description:'حداکثر ظرفیت برای کسب‌وکارهای محتوایی',
+    price:1290000, durationDays:365, tag:null, featured:false, color:'#34D399',
+    benefits:{
+      storageGb:2048, maxFileMb:10240, retentionDays:null, permanentRetention:true,
+      directDownload:true, supportPriority:'vip',
+      avatarRing:true, ringColor:'#34D399', badgeText:'STUDIO', badgeBg:'#065F46', badgeFg:'#ECFDF5',
+      verifiedTick:true, monetization:true, earningMultiplier:2.5, hideAds:true,
+      extras:['مدیریت چند کاربره','گزارش درآمد تفصیلی']
+    }
+  }
+];
+
+const DEMO_ORDERS = [
+  { id:'GU-2412-8841', planName:'پرمیوم پلاس',   amount:389000,  method:'zibal',  createdAt:dayISO(-2),   paymentStatus:'awaiting_payment', subscriptionStatus:'pending', transactionId:'ZBL-99312047' },
+  { id:'GU-2412-9102', planName:'پرمیوم استودیو', amount:1290000, method:'manual', createdAt:dayISO(-1),   paymentStatus:'processing',       subscriptionStatus:'pending', transactionId:'' },
+  { id:'GU-2411-7712', planName:'پرمیوم پایه',   amount:149000,  method:'wallet', createdAt:dayISO(-34),  paymentStatus:'paid',             subscriptionStatus:'active',  transactionId:'WLT-4401882' },
+  { id:'GU-2410-6650', planName:'پرمیوم پرو',    amount:690000,  method:'manual', createdAt:dayISO(-61),  paymentStatus:'approved',         subscriptionStatus:'active',  transactionId:'' },
+  { id:'GU-2409-5521', planName:'پرمیوم پلاس',   amount:389000,  method:'zibal',  createdAt:dayISO(-95),  paymentStatus:'failed',           subscriptionStatus:'none',    transactionId:'ZBL-98117730' },
+  { id:'GU-2409-4410', planName:'پرمیوم پایه',   amount:149000,  method:'wallet', createdAt:dayISO(-120), paymentStatus:'cancelled',        subscriptionStatus:'none',    transactionId:'' }
+];
+
+/* ---------- runtime state ---------- */
+const state = {
+  scenario: { sub:'active', wallet:'enough', gateway:'on', plans:'normal', orders:'normal', fail:false },
+  orders: DEMO_ORDERS.map(o => ({ ...o })),
+  appearancePlanId: null,
+  purchase: null,
+  cancelTarget: null,
+  diffOnly: false
+};
+/* ============================================================
+   DERIVED DATA
+   ============================================================ */
+const allPlans = () => DEMO_PLANS;
+const availablePlans = () => (state.scenario.plans === 'empty' ? [] : DEMO_PLANS);
+const getWalletBalance = () => (state.scenario.wallet === 'low' ? 95000 : 486000);
+const isGatewayEnabled = () => state.scenario.gateway === 'on';
+const getOrders = () => (state.scenario.orders === 'empty' ? [] : state.orders);
+
+function getSubscription() {
+  switch (state.scenario.sub) {
+    case 'active':  return { planId:'plus', status:'active',  startedAt:dayISO(-97),  endsAt:dayISO(128) };
+    case 'expired': return { planId:'base', status:'expired', startedAt:dayISO(-210), endsAt:dayISO(-25) };
+    case 'free':    return { planId:'free', status:'active',  startedAt:dayISO(-40),  endsAt:null };
+    default:        return null;
+  }
+}
+const findPlan = id => allPlans().find(p => p.id === id) || null;
+
+/* ============================================================
+   SHARED PIECES
+   ============================================================ */
+function keyBenefits(b) {
+  const out = [];
+  out.push({ icon:'drive', text:`${faNum(b.storageGb)} گیگابایت فضای ابری` });
+  out.push({
+    icon:'clock',
+    text: b.permanentRetention ? 'نگهداری دائمی فایل‌ها' : `نگهداری فایل تا ${faNum(b.retentionDays)} روز`
+  });
+  if (b.directDownload) out.push({ icon:'download', text:'دانلود مستقیم فایل‌ها' });
+  if (b.supportPriority !== 'normal') out.push({ icon:'zap', text:`پشتیبانی ${SUPPORT_LABEL[b.supportPriority]}` });
+  if (b.avatarRing) out.push({ icon:'badge-check', text:'قاب و نشان پروفایل اختصاصی' });
+  if (b.verifiedTick) out.push({ icon:'badge-check', text:'تیک آبی تأیید' });
+  if (b.monetization && b.earningMultiplier > 1) out.push({ icon:'chart', text:`درآمدزایی با ضریب ×${faNum(b.earningMultiplier)}` });
+  if (b.hideAds) out.push({ icon:'eye-off', text:'بدون نمایش تبلیغات' });
+  (b.extras || []).forEach(t => out.push({ icon:'sparkles', text:t }));
+  return out;
+}
+
+/* ============================================================
+   RENDER — SIDEBAR & HERO
+   ============================================================ */
+function renderSidebar() {
+  const sub = getSubscription();
+  const plan = sub ? findPlan(sub.planId) : null;
+  const base = plan || findPlan('free');
+  const total = base ? base.benefits.storageGb : 0;
+  const used = total ? Math.round(total * 0.42) : 0;
+  const pct = total ? Math.round((used / total) * 100) : 0;
+
+  $('#storage-percent').textContent = `${faNum(pct)}٪`;
+  $('#storage-bar').style.width = `${pct}%`;
+  $('#storage-caption').textContent = total ? `${faNum(used)} از ${faNum(total)} گیگابایت` : 'بدون فضای اختصاصی';
+  const meter = $('.meter');
+  if (meter) meter.setAttribute('aria-label', `${faNum(pct)} درصد از فضای ابری مصرف شده`);
+  $('#user-plan-label').textContent = plan ? plan.name : 'بدون اشتراک';
+}
+
+function renderHeroFacts() {
+  const host = $('#hero-facts');
+  const paid = availablePlans().filter(p => p.price > 0);
+  if (!paid.length) { host.innerHTML = ''; return; }
+  const top = [...paid].sort((a, b) => b.level - a.level)[0];
+  host.innerHTML = `
+    <li><strong>${faNum(top.benefits.storageGb)} گیگ</strong><span>فضای ابری</span></li>
+    <li><strong>×${faNum(top.benefits.earningMultiplier)}</strong><span>ضریب درآمد</span></li>
+    <li><strong>${SUPPORT_LABEL[top.benefits.supportPriority] || '—'}</strong><span>پشتیبانی</span></li>`;
+}
+
+/* ============================================================
+   RENDER — CURRENT SUBSCRIPTION
+   ============================================================ */
+function renderCurrent() {
+  const host = $('#current-card');
+  const sub = getSubscription();
+  const plan = sub ? findPlan(sub.planId) : null;
+
+  if (!sub || !plan) {
+    host.className = 'card current-card';
+    host.innerHTML = `
+      <div class="current-top">
+        <span class="plan-orb">${icon('crown')}</span>
+        <div class="current-title">
+          <div class="row"><span class="pill">بدون اشتراک</span></div>
+          <h3>اشتراک فعالی ندارید</h3>
+          <p>با فعال‌سازی پرمیوم، فضای بیشتر، دانلود مستقیم و امکانات حرفه‌ای در اختیار شما قرار می‌گیرد.</p>
+        </div>
+      </div>
+      <div class="benefit-chips">
+        ${keyBenefits((findPlan('free') || { benefits:{} }).benefits).slice(0, 4)
+          .map(x => `<span class="chip">${icon(x.icon)}${x.text}</span>`).join('')}
+      </div>
+      <div class="current-actions">
+        <a class="btn btn-primary btn-sm" href="#plans">${icon('sparkles')}مشاهده پلن‌ها</a>
+        <a class="btn btn-ghost btn-sm" href="#wallet-card">کیف پول</a>
+      </div>`;
+    return;
+  }
+
+  const b = plan.benefits;
+  const expired = sub.status === 'expired' || (sub.endsAt && new Date(sub.endsAt) < new Date());
+  const remaining = sub.endsAt ? daysLeft(sub.endsAt) : null;
+  const totalDays = sub.endsAt ? Math.max(1, Math.round((new Date(sub.endsAt) - new Date(sub.startedAt)) / 86400000)) : null;
+  const elapsedPct = totalDays ? Math.min(100, Math.max(0, Math.round(((totalDays - remaining) / totalDays) * 100))) : 0;
+  const renewMethod = isGatewayEnabled() ? 'zibal' : 'manual';
+
+  host.className = `card current-card${expired ? ' is-expired' : ''}`;
+  host.innerHTML = `
+    <div class="current-top">
+      <span class="plan-orb ${plan.featured ? 'is-gold' : ''}">${icon('crown')}</span>
+      <div class="current-title">
+        <div class="row">
+          <span class="level-chip">سطح ${faNum(plan.level)}</span>
+          <span class="pill ${expired ? 'pill-error' : 'pill-success'}"><span class="dot"></span>${expired ? 'منقضی‌شده' : 'فعال'}</span>
+          ${sub.endsAt ? '' : '<span class="pill pill-accent">دائمی</span>'}
+        </div>
+        <h3>${esc(plan.name)}</h3>
+        <p>${expired
+          ? 'اشتراک شما به پایان رسیده است؛ برای ادامه، پلن خود را تمدید کنید.'
+          : (sub.endsAt ? `اشتراک فعال شما تا ${faDate(sub.endsAt)}` : 'اشتراک رایگان شما بدون محدودیت زمانی فعال است.')}</p>
+      </div>
+      <div class="current-cta">
+        ${expired
+          ? `<button class="btn btn-primary btn-sm" type="button" data-buy="${plan.id}" data-method="${renewMethod}">${icon('refresh')}تمدید اشتراک</button>`
+          : (plan.price > 0
+              ? `<button class="btn btn-ghost btn-sm" type="button" data-buy="${plan.id}" data-method="${renewMethod}">${icon('refresh')}تمدید اشتراک</button>`
+              : `<a class="btn btn-primary btn-sm" href="#plans">${icon('sparkles')}ارتقا به پرمیوم</a>`)}
+      </div>
+    </div>
+
+    <div class="current-meta">
+      <div class="meta-cell">
+        <dt>${icon('clock')}تاریخ فعال‌سازی</dt>
+        <dd>${faDate(sub.startedAt)}</dd>
+      </div>
+      <div class="meta-cell">
+        <dt>${icon('clock')}تاریخ انقضا</dt>
+        <dd>${sub.endsAt ? faDate(sub.endsAt) : 'بدون انقضا'}</dd>
+      </div>
+      <div class="meta-cell is-remaining">
+        <dt>${icon('zap')}مدت باقیمانده</dt>
+        <dd>${remaining === null ? 'دائمی' : (expired ? 'به پایان رسیده' : `${faNum(remaining)} روز`)}</dd>
+      </div>
+    </div>
+
+    ${sub.endsAt ? `
+    <div class="plan-progress ${expired ? 'is-expired' : ''}">
+      <div class="bar"><span style="width:${elapsedPct}%"></span></div>
+      <div class="caption">
+        <span>${faNum(elapsedPct)}٪ از دوره سپری شده</span>
+        <span>${faNum(totalDays)} روز اعتبار</span>
+      </div>
+    </div>` : ''}
+
+    <div class="benefit-chips">
+      ${keyBenefits(b).slice(0, 5).map(x => `<span class="chip">${icon(x.icon)}${x.text}</span>`).join('')}
+    </div>
+
+    <div class="current-actions">
+      <a class="btn btn-quiet btn-sm" href="#plans">مشاهده پلن‌ها</a>
+      <a class="btn btn-quiet btn-sm" href="#wallet-card">مشاهده کیف پول</a>
+      <a class="btn btn-quiet btn-sm" href="#orders">سفارش‌های من</a>
+    </div>`;
+}
+
+function renderWallet() {
+  const host = $('#wallet-card');
+  const balance = getWalletBalance();
+  const paid = availablePlans().filter(p => p.price > 0).sort((a, b) => a.price - b.price);
+  const cheapest = paid[0];
+  let note = 'برای خرید اشتراک می‌توانید از موجودی کیف پول استفاده کنید.';
+  if (cheapest) {
+    note = balance >= cheapest.price
+      ? `موجودی شما برای خرید ${esc(cheapest.name)} کافی است.`
+      : `برای خرید ${esc(cheapest.name)} به ${faNum(cheapest.price - balance)} تومان بیشتر نیاز دارید.`;
+  }
+  host.innerHTML = `
+    <div class="wallet-head">
+      <span class="wallet-icon">${icon('wallet')}</span>
+      <p>موجودی کیف پول</p>
+    </div>
+    <p class="wallet-amount"><b>${faNum(balance)}</b><small>تومان</small></p>
+    <p>${note}</p>
+    <div class="wallet-actions">
+      <a class="btn btn-primary btn-sm" href="#">${icon('plus')}افزایش موجودی</a>
+      <a class="btn btn-ghost btn-sm" href="#">مشاهده کیف پول</a>
+    </div>`;
+}
+
+function renderActiveBenefits() {
+  const host = $('#active-benefits');
+  const sub = getSubscription();
+  const plan = sub ? findPlan(sub.planId) : null;
+  const base = plan || findPlan('free');
+  if (!base) { host.innerHTML = ''; return; }
+  const list = keyBenefits(base.benefits).slice(0, 5);
+  host.innerHTML = `
+    <h3>${icon(sub ? 'zap' : 'gift')}${sub ? 'امکانات فعال شما' : 'امکانات پلن رایگان'}</h3>
+    <ul class="active-list">
+      ${list.map(x => `<li><span class="tick">${icon('check')}</span><span>${x.text}</span></li>`).join('')}
+    </ul>`;
+}
+
+/* ============================================================
+   RENDER — PLAN CARDS
+   ============================================================ */
+function planCardHTML(plan) {
+  const sub = getSubscription();
+  const b = plan.benefits;
+  const balance = getWalletBalance();
+  const gateway = isGatewayEnabled();
+  const paid = plan.price > 0;
+  const featured = !!plan.featured;
+  const isCurrent = !!sub && sub.planId === plan.id && sub.status === 'active';
+  const renew = !!sub && sub.planId === plan.id;
+  const hasAppearance = b.avatarRing || b.badgeText || b.verifiedTick;
+
+  const badgePreview = (b.avatarRing || b.badgeText) ? `
+    <div class="plan-mini-badge" aria-hidden="true">
+      <span class="mini-avatar" style="--mini-ring:${b.ringColor || 'transparent'}">آ</span>
+      ${b.badgeText ? `<span class="mini-badge" style="--mini-bg:${b.badgeBg || '#8B5CF6'};--mini-fg:${b.badgeFg || '#fff'}">${esc(b.badgeText)}</span>` : ''}
+    </div>` : '';
+
+  const tagHTML = plan.tag
+    ? `<span class="plan-tag ${featured ? '' : 'is-muted'}">${icon('sparkles')}${esc(plan.tag)}</span>`
+    : '';
+
+  const included = keyBenefits(b);
+  const shown = included.slice(0, 5);
+  const more = included.length - shown.length;
+
+  const missing = [];
+  if (!b.directDownload) missing.push('دانلود مستقیم');
+  if (!b.monetization) missing.push('درآمدزایی');
+  if (!b.verifiedTick) missing.push('تیک تأیید');
+  if (!b.hideAds) missing.push('حذف تبلیغات');
+
+  let actions;
+  if (!paid) {
+    actions = isCurrent
+      ? `<button class="btn btn-ghost btn-block" type="button" disabled>${icon('check')}پلن فعال شما</button>`
+      : `<button class="btn btn-primary btn-block" type="button" data-buy="${plan.id}" data-method="free">${icon('gift')}فعال‌سازی رایگان</button>`;
+  } else {
+    const onlineMethod = gateway ? 'zibal' : 'manual';
+    const primaryLabel = renew ? 'تمدید اشتراک' : (gateway ? 'پرداخت آنلاین مستقیم' : 'درخواست خرید دستی');
+    const walletOK = balance >= plan.price;
+    actions = `
+      <button class="btn btn-primary btn-block" type="button" data-buy="${plan.id}" data-method="${onlineMethod}">${icon(gateway ? 'card' : 'file')}${primaryLabel}</button>
+      <button class="btn btn-ghost btn-block" type="button" data-buy="${plan.id}" data-method="wallet" ${walletOK ? '' : 'disabled'}>${icon('wallet')}${renew ? 'تمدید با کیف پول' : 'خرید با کیف پول'}</button>
+      ${!gateway ? '<p class="plan-note">درگاه پرداخت موقتاً در دسترس نیست؛ درخواست شما به‌صورت دستی بررسی می‌شود.</p>' : ''}
+      ${!walletOK ? '<p class="plan-note">موجودی کیف پول برای این پلن کافی نیست.</p>' : ''}`;
+  }
+
+  return `
+  <article class="plan-card${featured ? ' is-featured' : ''}${isCurrent ? ' is-current' : ''}" data-plan="${plan.id}" aria-labelledby="plan-title-${plan.id}">
+    <div class="plan-top">
+      <span class="level-chip">سطح ${faNum(plan.level)}</span>
+      ${tagHTML}
+    </div>
+    <div class="plan-identity">
+      ${badgePreview}
+      <div>
+        <h3 id="plan-title-${plan.id}">${esc(plan.name)}${isCurrent ? ' <span class="pill pill-accent" style="font-size:.6rem;padding:1px 7px">پلن فعلی</span>' : ''}</h3>
+        <p>${esc(plan.description || '')}</p>
+      </div>
+    </div>
+    <div class="plan-price${paid ? '' : ' is-free'}">
+      <b>${paid ? faNum(plan.price) : 'رایگان'}</b>
+      ${paid ? '<span>تومان</span>' : ''}
+    </div>
+    <p class="plan-duration">
+      ${icon('clock')}
+      ${plan.durationDays ? `اعتبار <b>${faNum(plan.durationDays)} روزه</b>` : '<b>بدون محدودیت زمانی</b>'}
+    </p>
+    <div class="plan-divider"></div>
+    <ul class="plan-benefits">
+      ${shown.map(x => `<li><span class="tick">${icon('check')}</span><span>${x.text}</span></li>`).join('')}
+      ${more > 0 ? `<li class="is-extra"><span class="tick">${icon('plus')}</span><span>و ${faNum(more)} امکان دیگر در جدول مقایسه</span></li>` : ''}
+    </ul>
+    ${missing.length ? `<p class="plan-missing">${icon('info')}<span>در این پلن: بدون ${missing.slice(0, 3).join('، بدون ')}.</span></p>` : ''}
+    <div class="plan-actions">${actions}</div>
+    ${hasAppearance ? `<button class="plan-appearance-link" type="button" data-appearance="${plan.id}">${icon('badge-check')}پیش‌نمایش قاب و نشان</button>` : ''}
+  </article>`;
+}
+
+function renderPlans() {
+  const plans = availablePlans();
+  const grid = $('#plan-grid');
+  const empty = $('#plans-empty');
+  if (!plans.length) {
+    grid.innerHTML = '';
+    grid.hidden = true;
+    empty.hidden = false;
+    return;
+  }
+  grid.hidden = false;
+  empty.hidden = true;
+  grid.innerHTML = plans.map(planCardHTML).join('');
+}
+
+/* ============================================================
+   RENDER — APPEARANCE PREVIEW
+   ============================================================ */
+let previewObserver = null;
+
+function appearancePlans() {
+  return availablePlans().filter(p => p.benefits.avatarRing || p.benefits.badgeText || p.benefits.verifiedTick);
+}
+
+function observePreview() {
+  const frame = $('#preview-stage .avatar-frame.is-animated');
+  if (!frame || !('IntersectionObserver' in window)) return;
+  if (previewObserver) previewObserver.disconnect();
+  previewObserver = new IntersectionObserver(entries => {
+    entries.forEach(en => frame.classList.toggle('is-paused', !en.isIntersecting));
+  }, { threshold: 0 });
+  previewObserver.observe(frame);
+}
+
+function renderAppearance() {
+  const list = appearancePlans();
+  const tabs = $('#appearance-tabs');
+  const stage = $('#preview-stage');
+  const meta = $('#appearance-meta');
+
+  if (!list.length) {
+    tabs.innerHTML = '';
+    stage.innerHTML = '<p class="preview-empty-note">هیچ پلنی قاب یا نشان پروفایل ندارد.</p>';
+    meta.innerHTML = '';
+    return;
+  }
+  if (!list.some(p => p.id === state.appearancePlanId)) state.appearancePlanId = list[0].id;
+  const plan = list.find(p => p.id === state.appearancePlanId);
+  const b = plan.benefits;
+
+  tabs.innerHTML = list.map(p => `
+    <button class="tab" type="button" role="tab" id="tab-${p.id}"
+      aria-selected="${p.id === plan.id}" aria-controls="preview-stage"
+      data-appearance-tab="${p.id}" tabindex="${p.id === plan.id ? 0 : -1}">
+      <span class="swatch" style="background:${p.benefits.ringColor || p.color}"></span>${esc(p.name)}
+    </button>`).join('');
+
+  stage.innerHTML = `
+    <div class="avatar-frame${b.avatarRing ? ' is-animated' : ''}" style="--ring-color:${b.ringColor || 'transparent'}">
+      آ
+      ${b.verifiedTick ? `<span class="verify">${icon('check')}</span>` : ''}
+    </div>
+    ${b.badgeText ? `<span class="profile-badge" style="--badge-bg:${b.badgeBg || '#8B5CF6'};--badge-fg:${b.badgeFg || '#fff'}">${icon('sparkles')}${esc(b.badgeText)}</span>` : ''}
+    <span class="preview-name">${esc(plan.name)} — سطح ${faNum(plan.level)}</span>
+    ${!b.avatarRing ? '<p class="preview-empty-note">این پلن قاب پروفایل ندارد؛ نشان و تیک تأیید در صورت فعال بودن نمایش داده می‌شود.</p>' : ''}`;
+
+  meta.innerHTML = `
+    <h3>${icon('badge-check')}تنظیمات ظاهر این پلن</h3>
+    <div class="spec-list">
+      <div class="spec-row"><span>قاب پروفایل</span><b>${b.avatarRing
+        ? `<span class="swatch" style="background:${b.ringColor}"></span><span class="mono" dir="ltr">${esc(b.ringColor)}</span>`
+        : 'ندارد'}</b></div>
+      <div class="spec-row"><span>نشان پرمیوم</span><b>${b.badgeText
+        ? `<span class="badge-demo" style="background:${b.badgeBg};color:${b.badgeFg}">${esc(b.badgeText)}</span>`
+        : 'ندارد'}</b></div>
+      <div class="spec-row"><span>رنگ نشان</span><b>${b.badgeBg
+        ? `<span class="swatch" style="background:${b.badgeBg}"></span><span class="mono" dir="ltr">${esc(b.badgeBg)}</span>`
+        : '—'}</b></div>
+      <div class="spec-row"><span>تیک تأیید</span><b>${b.verifiedTick ? 'دارد' : 'ندارد'}</b></div>
+      <div class="spec-row"><span>سطح پلن</span><b>${faNum(plan.level)}</b></div>
+    </div>
+    <p class="appearance-note">${icon('info')}<span>این پیش‌نمایش فقط ظاهری است و هیچ تیک تأیید، نشان یا دسترسی واقعی اعطا نمی‌کند.</span></p>`;
+
+  observePreview();
+}
+
+/* ============================================================
+   RENDER — COMPARISON
+   ============================================================ */
+const COMPARE_ROWS = [
+  { key:'price', label:'قیمت', get:p => p.price === 0
+      ? { type:'text', text:'رایگان' }
+      : { type:'text', text:faNum(p.price), note:'تومان' } },
+  { key:'duration', label:'مدت اعتبار', get:p => p.durationDays
+      ? { type:'text', text:`${faNum(p.durationDays)} روز` }
+      : { type:'text', text:'بدون انقضا' } },
+  { key:'storage', label:'فضای ابری', get:p => ({ type:'text', text:`${faNum(p.benefits.storageGb)} گیگابایت` }) },
+  { key:'maxFile', label:'حداکثر حجم فایل', get:p => ({ type:'text', text:formatSize(p.benefits.maxFileMb) }) },
+  { key:'retention', label:'نگهداری فایل', get:p => p.benefits.permanentRetention
+      ? { type:'text', text:'دائمی' }
+      : { type:'text', text:`${faNum(p.benefits.retentionDays)} روز` } },
+  { key:'direct', label:'دانلود مستقیم', get:p => p.benefits.directDownload ? { type:'yes' } : { type:'no' } },
+  { key:'support', label:'اولویت پشتیبانی', get:p => p.benefits.supportPriority === 'normal'
+      ? { type:'no', label:'عادی' }
+      : { type:'text', text:SUPPORT_LABEL[p.benefits.supportPriority] } },
+  { key:'ring', label:'قاب پروفایل', get:p => p.benefits.avatarRing
+      ? { type:'swatch', color:p.benefits.ringColor, label:'دارد' }
+      : { type:'no' } },
+  { key:'badge', label:'نشان پرمیوم', get:p => p.benefits.badgeText
+      ? { type:'badge', text:p.benefits.badgeText, bg:p.benefits.badgeBg, fg:p.benefits.badgeFg }
+      : { type:'no' } },
+  { key:'tick', label:'تیک آبی تأیید', get:p => p.benefits.verifiedTick ? { type:'yes' } : { type:'no' } },
+  { key:'monetize', label:'درآمدزایی از محتوا', get:p => p.benefits.monetization ? { type:'yes' } : { type:'no' } },
+  { key:'multiplier', label:'ضریب درآمد', get:p => p.benefits.earningMultiplier > 1
+      ? { type:'text', text:`×${faNum(p.benefits.earningMultiplier)}` }
+      : { type:'no' } },
+  { key:'ads', label:'نمایش تبلیغات', get:p => p.benefits.hideAds
+      ? { type:'yes', label:'بدون تبلیغ' }
+      : { type:'text', text:'نمایش تبلیغات' } },
+  /* Baseline capabilities shared by every account — not plan advantages.
+     They keep the "only differences" filter meaningful. */
+  { key:'share', label:'اشتراک‌گذاری لینک فایل', get:() => ({ type:'yes' }) },
+  { key:'panel', label:'پنل مدیریت فایل', get:() => ({ type:'yes' }) }
+];
+
+function compareCellHTML(cell, featured) {
+  const cls = featured ? ' class="is-featured"' : '';
+  if (cell.type === 'yes') {
+    return `<td${cls}><span class="cell-yes"><span class="tick">${icon('check')}</span>${cell.label ? esc(cell.label) : ''}</span></td>`;
+  }
+  if (cell.type === 'no') {
+    return `<td${cls}><span class="cell-no"><span class="dash"></span>${cell.label ? esc(cell.label) : ''}</span></td>`;
+  }
+  if (cell.type === 'swatch') {
+    return `<td${cls}><span class="cell-text"><span class="cell-swatch" style="background:${cell.color}"></span>${esc(cell.label || '')}</span></td>`;
+  }
+  if (cell.type === 'badge') {
+    return `<td${cls}><span class="cell-text"><span class="badge-demo" style="background:${cell.bg};color:${cell.fg};font-size:.62rem;padding:1px 7px;border-radius:99px;font-weight:700">${esc(cell.text)}</span></span></td>`;
+  }
+  return `<td${cls}><span class="cell-text">${esc(cell.text)}${cell.note ? ` <span class="dim" style="font-size:.68rem">${esc(cell.note)}</span>` : ''}</span></td>`;
+}
+
+function renderCompare() {
+  const table = $('#compare-table');
+  const plans = availablePlans();
+  if (!plans.length) {
+    table.removeAttribute('style');
+    table.innerHTML = '<tbody><tr><td style="padding:28px;text-align:center;color:var(--text-3)">پلنی برای مقایسه موجود نیست.</td></tr></tbody>';
+    return;
+  }
+  const width = Math.max(660, 168 + plans.length * 132);
+  const head = plans.map(p => `
+    <th scope="col" class="${p.featured ? 'is-featured' : ''}">
+      <span class="head-plan"><b>${esc(p.name)}</b><small>سطح ${faNum(p.level)}</small></span>
+    </th>`).join('');
+
+  const body = COMPARE_ROWS.map(row => {
+    const cells = plans.map(p => row.get(p));
+    const first = JSON.stringify(cells[0]);
+    if (state.diffOnly && cells.every(c => JSON.stringify(c) === first)) return '';
+    return `<tr><th scope="row">${row.label}</th>${cells.map((c, i) => compareCellHTML(c, plans[i].featured)).join('')}</tr>`;
+  }).join('');
+
+  table.setAttribute('style', `min-width:${width}px`);
+  table.innerHTML = `
+    <thead><tr><th scope="col">امکانات</th>${head}</tr></thead>
+    <tbody>${body || '<tr><td colspan="' + (plans.length + 1) + '" style="padding:22px;text-align:center;color:var(--text-3)">همه پلن‌ها در امکانات نمایش‌داده‌شده یکسان هستند.</td></tr>'}</tbody>`;
+}
+
+/* ============================================================
+   RENDER — ORDERS
+   ============================================================ */
+function orderActionsHTML(order, size) {
+  const canRecheck = ['pending', 'awaiting_payment', 'processing'].includes(order.paymentStatus);
+  const canCancel = ['pending', 'awaiting_payment', 'failed'].includes(order.paymentStatus);
+  return `
+    ${canRecheck ? `<button class="btn btn-ghost ${size}" type="button" data-order-action="recheck" data-id="${esc(order.id)}">${icon('refresh', 'ico ico-xs')}بررسی مجدد پرداخت</button>` : ''}
+    ${canCancel ? `<button class="btn btn-quiet ${size} is-danger" type="button" data-order-action="cancel" data-id="${esc(order.id)}">${icon('trash', 'ico ico-xs')}لغو سفارش</button>` : ''}
+    <button class="btn btn-quiet ${size}" type="button" data-order-details="${esc(order.id)}">جزئیات</button>`;
+}
+
+function orderRowHTML(order) {
+  const pay = PAY_STATUS[order.paymentStatus] || { label:order.paymentStatus, cls:'' };
+  const sub = SUB_STATUS[order.subscriptionStatus] || SUB_STATUS.none;
+  return `
+  <div class="order-row" role="row">
+    <div class="ocell oc-plan" role="cell">
+      <span class="oc-icon">${icon('receipt')}</span>
+      <div><b>${esc(order.planName)}</b><small dir="ltr">${esc(order.id)}</small></div>
+    </div>
+    <div class="ocell" role="cell">
+      <span class="oc-label">مبلغ</span>
+      <span class="oc-amount">${faNum(order.amount)} <span class="dim" style="font-size:.68rem">تومان</span></span>
+    </div>
+    <div class="ocell" role="cell">
+      <span class="oc-label">روش پرداخت</span>
+      ${METHOD_LABEL[order.method] || esc(order.method)}
+    </div>
+    <div class="ocell" role="cell">
+      <span class="oc-label">تاریخ</span>
+      ${faDate(order.createdAt)}
+    </div>
+    <div class="ocell" role="cell">
+      <span class="oc-label">وضعیت پرداخت</span>
+      <span class="pill ${pay.cls}"><span class="dot"></span>${pay.label}</span>
+    </div>
+    <div class="ocell" role="cell">
+      <span class="oc-label">وضعیت اشتراک</span>
+      ${order.subscriptionStatus === 'none'
+        ? '<span class="dim">—</span>'
+        : `<span class="pill ${sub.cls}">${sub.label}</span>`}
+    </div>
+    <div class="ocell oc-actions" role="cell">
+      ${orderActionsHTML(order, 'btn-xs')}
+    </div>
+  </div>`;
+}
+
+function renderOrders() {
+  const list = getOrders();
+  const body = $('#orders-body');
+  $('#orders-count').textContent = `${faNum(list.length)} سفارش`;
+
+  if (!list.length) {
+    body.innerHTML = `
+      <div class="orders-empty">
+        <span class="oc-icon">${icon('receipt')}</span>
+        <h3>هنوز سفارشی ثبت نکرده‌اید</h3>
+        <p>پس از خرید یا تمدید اشتراک، سفارش‌ها با وضعیت پرداخت و فعال‌سازی در همین بخش نمایش داده می‌شوند.</p>
+        <a class="btn btn-ghost btn-sm" href="#plans">مشاهده پلن‌ها</a>
+      </div>`;
+    return;
+  }
+  body.innerHTML = list.map(orderRowHTML).join('');
+}
+
+/* ============================================================
+   RENDER ALL
+   ============================================================ */
+function renderAll() {
+  renderSidebar();
+  renderHeroFacts();
+  renderCurrent();
+  renderWallet();
+  renderActiveBenefits();
+  renderPlans();
+  renderAppearance();
+  renderCompare();
+  renderOrders();
+}
+/* ============================================================
+   PREFERENCES & THEME
+   ============================================================ */
+const prefersReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function applyTheme(theme, persist = true) {
+  document.documentElement.dataset.theme = theme;
+  const btn = $('#theme-btn');
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(theme === 'light'));
+    btn.setAttribute('aria-label', theme === 'light' ? 'تغییر به پوسته تاریک' : 'تغییر به پوسته روشن');
+  }
+  if (persist) { try { localStorage.setItem('gu-theme', theme); } catch (_) {} }
+}
+
+/* ============================================================
+   MODAL MANAGER (focus trap, inert background, restore focus)
+   ============================================================ */
+const closeTimers = new WeakMap();
+let lastFocus = null;
+
+function openModal(modal, opener) {
+  if (!modal || !modal.hidden) return;
+  const pending = closeTimers.get(modal);
+  if (pending) clearTimeout(pending);
+  lastFocus = opener || document.activeElement;
+  modal.hidden = false;
+  modal.style.pointerEvents = '';
+  document.body.classList.add('modal-open');
+  const app = $('#app');
+  if (app) app.setAttribute('inert', '');
+  requestAnimationFrame(() => {
+    modal.classList.add('is-open');
+    const panel = $('.modal-panel', modal);
+    const target = panel.querySelector('[data-autofocus]') || panel;
+    target.focus({ preventScroll: true });
+  });
+}
+
+function closeModal(modal) {
+  if (!modal || modal.hidden) return;
+  modal.classList.remove('is-open');
+  modal.style.pointerEvents = 'none';
+  const t = setTimeout(() => {
+    modal.hidden = true;
+    modal.style.pointerEvents = '';
+    if (!document.querySelector('.modal:not([hidden])')) {
+      document.body.classList.remove('modal-open');
+      const app = $('#app');
+      if (app) app.removeAttribute('inert');
+      if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+    }
+  }, 180);
+  closeTimers.set(modal, t);
+}
+
+function trapFocus(event, modal) {
+  const panel = $('.modal-panel', modal);
+  if (!panel) return;
+  const items = $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', panel)
+    .filter(el => el.offsetParent !== null);
+  if (!items.length) { event.preventDefault(); panel.focus(); return; }
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+}
+
+document.addEventListener('keydown', event => {
+  const open = $$('.modal.is-open');
+  if (open.length) {
+    const modal = open[open.length - 1];
+    if (event.key === 'Escape') { event.preventDefault(); closeModal(modal); return; }
+    if (event.key === 'Tab') { trapFocus(event, modal); return; }
+    return;
+  }
+  if (event.key === 'Escape') { closeSidebar(); closeDemoPanel(); }
+});
+
+$$('.modal').forEach(modal => {
+  modal.addEventListener('click', event => {
+    if (event.target.closest('[data-close]')) closeModal(modal);
+  });
+});
+
+/* ============================================================
+   TOASTS
+   ============================================================ */
+function toast(title, message, type = 'info') {
+  const region = $('#toasts');
+  if (!region) return;
+  const el = document.createElement('div');
+  el.className = `toast is-${type}`;
+  el.innerHTML = `${icon(type === 'success' ? 'check' : type === 'error' ? 'alert' : 'info')}
+    <div><strong>${esc(title)}</strong>${esc(message)}</div>`;
+  region.appendChild(el);
+  setTimeout(() => {
+    el.classList.add('is-leaving');
+    setTimeout(() => el.remove(), 220);
+  }, 4600);
+}
+
+/* ============================================================
+   SIDEBAR / MOBILE NAV
+   ============================================================ */
+const sidebar = $('#sidebar');
+const scrim = $('#scrim');
+const menuBtn = $('#menu-btn');
+
+function openSidebar() {
+  sidebar.classList.add('is-open');
+  scrim.classList.add('is-open');
+  menuBtn.setAttribute('aria-expanded', 'true');
+  const firstNav = $('.nav-item', sidebar);
+  if (firstNav) firstNav.focus({ preventScroll: true });
+}
+
+function closeSidebar() {
+  if (!sidebar || !sidebar.classList.contains('is-open')) return;
+  sidebar.classList.remove('is-open');
+  scrim.classList.remove('is-open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+  if (menuBtn.offsetParent !== null) menuBtn.focus({ preventScroll: true });
+}
+
+/* ============================================================
+   DEMO SCENARIO PANEL
+   ============================================================ */
+const demoPanel = $('#demo-panel');
+const demoBtn = $('#demo-toggle');
+
+function toggleDemoPanel(force) {
+  const open = force !== undefined ? force : demoPanel.hidden;
+  demoPanel.hidden = !open;
+  demoBtn.setAttribute('aria-expanded', String(open));
+}
+function closeDemoPanel() {
+  if (demoPanel && !demoPanel.hidden) toggleDemoPanel(false);
+}
+
+/* ============================================================
+   PURCHASE FLOW
+   ============================================================ */
+const METHOD_TITLES = {
+  free: 'فعال‌سازی رایگان',
+  wallet: 'پرداخت با کیف پول',
+  zibal: 'پرداخت آنلاین',
+  manual: 'ثبت درخواست خرید'
+};
+
+function setField(form, name, value) {
+  const el = form.querySelector(`[name="${name}"]`);
+  if (el) el.value = value;
+}
+
+function openPurchase(planId, method, opener) {
+  const plan = findPlan(planId);
+  if (!plan) return;
+
+  const sub = getSubscription();
+  const isRenew = !!sub && sub.planId === plan.id;
+  const balance = getWalletBalance();
+  const gateway = isGatewayEnabled();
+  const pendingOrder = getOrders().find(o =>
+    o.planName === plan.name && ['pending', 'awaiting_payment', 'processing'].includes(o.paymentStatus)
+  );
+
+  const methods = [];
+  if (plan.price === 0) {
+    methods.push({ id:'free', enabled:true, icon:'gift', title:'فعال‌سازی رایگان', desc:'بدون پرداخت؛ پلن رایگان بلافاصله فعال می‌شود.', flag:'' });
+  } else {
+    methods.push({
+      id:'zibal', enabled:gateway, icon:'card', title:'پرداخت آنلاین مستقیم',
+      desc: gateway ? 'انتقال به درگاه بانکی زیبال' : 'درگاه پرداخت موقتاً در دسترس نیست.',
+      flag: gateway ? 'امن' : ''
+    });
+    methods.push({
+      id:'wallet', enabled:balance >= plan.price, icon:'wallet', title:'خرید با کیف پول',
+      desc: balance >= plan.price ? `کسر از موجودی ${faNum(balance)} تومانی` : `موجودی کافی نیست (${faNum(balance)} تومان)`,
+      flag:''
+    });
+    if (!gateway) {
+      methods.push({ id:'manual', enabled:true, icon:'file', title:'درخواست خرید دستی', desc:'ثبت درخواست برای بررسی توسط پشتیبانی', flag:'' });
+    }
+  }
+
+  const selected = methods.find(m => m.id === method && m.enabled) || methods.find(m => m.enabled) || methods[0];
+  state.purchase = { plan, methods, selectedId:selected ? selected.id : null, isRenew, pendingOrder, blocked:!!pendingOrder };
+
+  $('#pm-eyebrow').textContent = isRenew ? 'تمدید اشتراک' : (plan.price === 0 ? 'فعال‌سازی پلن' : 'تأیید خرید');
+  $('#pm-title').textContent = `${isRenew ? 'تمدید' : (plan.price === 0 ? 'فعال‌سازی' : 'خرید')} ${plan.name}`;
+  $('#pm-desc').textContent = isRenew
+    ? 'پس از تأیید، اشتراک شما توسط سرور گاد آپلود تمدید می‌شود.'
+    : 'پیش از ادامه، خلاصه سفارش و روش پرداخت را بررسی کنید.';
+
+  $('#pm-summary').innerHTML = `
+    <div class="summary-row"><span>پلن</span><b>${esc(plan.name)} <span class="level-chip" style="font-size:.62rem">سطح ${faNum(plan.level)}</span></b></div>
+    <div class="summary-row"><span>مدت اعتبار</span><b>${plan.durationDays ? `${faNum(plan.durationDays)} روز` : 'بدون محدودیت زمانی'}</b></div>
+    <div class="summary-row"><span>روش پرداخت</span><b id="pm-method-label">—</b></div>
+    <div class="summary-row is-total"><span>مبلغ قابل پرداخت</span><b>${plan.price > 0 ? `${faNum(plan.price)} تومان` : 'رایگان'}</b></div>`;
+
+  $('#pm-methods').innerHTML = `<legend>روش پرداخت</legend>` + methods.map(m => `
+    <label class="method${m.enabled ? '' : ' is-disabled'}">
+      <input type="radio" name="pm-method" value="${m.id}" ${m.id === (selected && selected.id) ? 'checked' : ''} ${m.enabled ? '' : 'disabled'}>
+      <span class="radio" aria-hidden="true"></span>
+      <span class="m-icon">${icon(m.icon)}</span>
+      <span class="m-text"><b>${m.title}</b><small>${m.desc}</small></span>
+      ${m.flag ? `<span class="m-flag">${m.flag}</span>` : ''}
+    </label>`).join('');
+
+  const err = $('#pm-error');
+  err.hidden = !pendingOrder;
+  if (pendingOrder) {
+    $('#pm-error-text').textContent = `برای این پلن یک سفارش ${PAY_STATUS[pendingOrder.paymentStatus].label} با شناسه ${pendingOrder.id} وجود دارد. ابتدا وضعیت آن را در بخش سفارش‌ها بررسی کنید.`;
+  }
+
+  const btn = $('#pm-confirm');
+  btn.disabled = false;
+  btn.classList.remove('is-busy');
+  delete btn.dataset.busy;
+
+  updatePurchaseView();
+  openModal($('#purchase-modal'), opener);
+}
+
+function updatePurchaseView() {
+  const p = state.purchase;
+  if (!p) return;
+  const method = p.methods.find(m => m.id === p.selectedId);
+  const labelEl = $('#pm-method-label');
+  if (labelEl) labelEl.textContent = method ? method.title : '—';
+
+  const box = $('#pm-wallet');
+  if (p.selectedId === 'wallet') {
+    const balance = getWalletBalance();
+    const remain = balance - p.plan.price;
+    box.hidden = false;
+    box.innerHTML = `
+      <div class="summary-row"><span>موجودی کیف پول</span><b>${faNum(balance)} تومان</b></div>
+      <div class="summary-row"><span>مبلغ اشتراک</span><b>${faNum(p.plan.price)} تومان</b></div>
+      <div class="summary-row"><span>مانده پس از خرید</span><b class="${remain < 0 ? 'is-negative' : ''}">${remain < 0 ? `${faNum(Math.abs(remain))} تومان کسری` : `${faNum(remain)} تومان`}</b></div>`;
+  } else {
+    box.hidden = true;
+    box.innerHTML = '';
+  }
+
+  const btn = $('#pm-confirm');
+  btn.textContent = METHOD_TITLES[p.selectedId] || 'تأیید و ادامه';
+  btn.disabled = !!p.blocked;
+}
+
+function showPurchaseError(message) {
+  const box = $('#pm-error');
+  $('#pm-error-text').textContent = message;
+  box.hidden = false;
+}
+
+$('#pm-methods').addEventListener('change', event => {
+  const input = event.target.closest('input[name="pm-method"]');
+  if (!input || !state.purchase) return;
+  state.purchase.selectedId = input.value;
+  $('#pm-error').hidden = true;
+  updatePurchaseView();
+});
+
+$('#pm-confirm').addEventListener('click', async () => {
+  const p = state.purchase;
+  if (!p || p.blocked) return;
+  const btn = $('#pm-confirm');
+  if (btn.dataset.busy) return;
+  const method = p.methods.find(m => m.id === p.selectedId);
+  if (!method || !method.enabled) return;
+
+  const original = METHOD_TITLES[p.selectedId] || 'تأیید و ادامه';
+  btn.dataset.busy = '1';
+  btn.classList.add('is-busy');
+  btn.innerHTML = '<span class="spinner"></span> در حال ارسال…';
+
+  await wait(900);
+
+  if (state.scenario.fail) {
+    showPurchaseError('پرداخت ناموفق بود. مبلغی کسر نشد؛ می‌توانید دوباره تلاش کنید یا روش پرداخت دیگری انتخاب کنید.');
+    btn.innerHTML = original;
+    btn.classList.remove('is-busy');
+    delete btn.dataset.busy;
+    return;
+  }
+
+  if (DEMO_MODE) {
+    toast('حالت نمایشی', 'درخواست خرید به سرور ارسال نشد؛ هیچ مبلغی کسر یا اشتراکی فعال نشد.', 'info');
+    closeModal($('#purchase-modal'));
+    btn.innerHTML = original;
+    btn.classList.remove('is-busy');
+    delete btn.dataset.busy;
+    return;
+  }
+
+  const form = $('#purchase-form');
+  setField(form, 'plan_id', p.plan.id);
+  setField(form, 'payment_method', method.id);
+  setField(form, 'purchase_token', form.dataset.token || '');
+  form.submit();
+});
+
+/* ============================================================
+   ORDER DETAILS & RECOVERY ACTIONS
+   ============================================================ */
+function renderOrderModal(order) {
+  const pay = PAY_STATUS[order.paymentStatus] || { label:order.paymentStatus, cls:'' };
+  const sub = SUB_STATUS[order.subscriptionStatus] || SUB_STATUS.none;
+
+  let note = '';
+  if (order.paymentStatus === 'paid' || order.paymentStatus === 'approved') {
+    note = `<div class="alert alert-success">${icon('check')}<span>پرداخت این سفارش تأیید شده است؛ لغو سفارش برای این وضعیت امکان‌پذیر نیست.</span></div>`;
+  } else if (order.paymentStatus === 'processing') {
+    note = `<div class="alert alert-info">${icon('info')}<span>پرداخت در حال بررسی است؛ تا پایان بررسی، سفارش قابل لغو نیست.</span></div>`;
+  } else if (order.paymentStatus === 'cancelled') {
+    note = `<div class="alert">${icon('info')}<span>این سفارش لغو شده است.</span></div>`;
+  } else if (order.paymentStatus === 'failed') {
+    note = `<div class="alert alert-error">${icon('alert')}<span>پرداخت این سفارش ناموفق بوده است. می‌توانید سفارش را لغو کنید یا سفارش جدیدی ثبت کنید.</span></div>`;
+  } else if (order.paymentStatus === 'awaiting_payment' || order.paymentStatus === 'pending') {
+    note = `<div class="alert alert-warn">${icon('info')}<span>پرداخت این سفارش تکمیل نشده است. با «بررسی مجدد پرداخت» وضعیت از درگاه خوانده می‌شود؛ پرداخت تکراری انجام نمی‌شود.</span></div>`;
+  }
+
+  $('#om-body').innerHTML = `
+    <div class="order-detail-head">
+      <span class="oc-icon">${icon('receipt')}</span>
+      <div><b>${esc(order.planName)}</b><small dir="ltr">${esc(order.id)}</small></div>
+      <div class="order-status"><span class="pill ${pay.cls}"><span class="dot"></span>${pay.label}</span></div>
+    </div>
+    <div class="summary-box">
+      <div class="summary-row"><span>مبلغ سفارش</span><b>${faNum(order.amount)} تومان</b></div>
+      <div class="summary-row"><span>روش پرداخت</span><b>${METHOD_LABEL[order.method] || esc(order.method)}</b></div>
+      <div class="summary-row"><span>تاریخ ثبت</span><b>${faDate(order.createdAt)}</b></div>
+      <div class="summary-row"><span>وضعیت پرداخت</span><b><span class="pill ${pay.cls}"><span class="dot"></span>${pay.label}</span></b></div>
+      <div class="summary-row"><span>وضعیت اشتراک</span><b>${order.subscriptionStatus === 'none' ? '<span class="dim">—</span>' : `<span class="pill ${sub.cls}">${sub.label}</span>`}</b></div>
+      <div class="summary-row"><span>شناسه تراکنش</span><b class="mono" dir="ltr">${order.transactionId ? esc(order.transactionId) : '—'}</b></div>
+    </div>
+    ${note}`;
+
+  $('#om-actions').innerHTML = orderActionsHTML(order, 'btn-sm');
+}
+
+function openOrderDetails(orderId, opener) {
+  const order = state.orders.find(o => o.id === orderId);
+  if (!order) return;
+  renderOrderModal(order);
+  openModal($('#order-modal'), opener);
+}
+
+function openCancelConfirm(orderId, opener) {
+  const order = state.orders.find(o => o.id === orderId);
+  if (!order) return;
+  if (['paid', 'approved', 'processing'].includes(order.paymentStatus)) return;
+  state.cancelTarget = order;
+  $('#cf-desc').textContent = 'این سفارش لغو می‌شود و دیگر قابل پیگیری نخواهد بود.';
+  $('#cf-summary').innerHTML = `
+    <div class="summary-row"><span>پلن</span><b>${esc(order.planName)}</b></div>
+    <div class="summary-row"><span>مبلغ</span><b>${faNum(order.amount)} تومان</b></div>
+    <div class="summary-row"><span>شناسه سفارش</span><b class="mono" dir="ltr">${esc(order.id)}</b></div>`;
+  const btn = $('#cf-confirm');
+  btn.disabled = false;
+  btn.classList.remove('is-busy');
+  delete btn.dataset.busy;
+  openModal($('#confirm-modal'), opener);
+}
+
+$('#cf-confirm').addEventListener('click', async () => {
+  const order = state.cancelTarget;
+  if (!order) return;
+  const btn = $('#cf-confirm');
+  if (btn.dataset.busy) return;
+  btn.dataset.busy = '1';
+  btn.classList.add('is-busy');
+  btn.innerHTML = '<span class="spinner"></span> در حال لغو…';
+
+  await wait(800);
+
+  if (DEMO_MODE) {
+    order.paymentStatus = 'cancelled';
+    order.subscriptionStatus = 'none';
+    const orderModal = $('#order-modal');
+    if (!orderModal.hidden) closeModal(orderModal);
+    closeModal($('#confirm-modal'));
+    renderOrders();
+    toast('سفارش لغو شد', 'این تغییر فقط در حالت نمایشی اعمال شد.', 'success');
+  } else {
+    const form = $('#cancel-form');
+    setField(form, 'order_id', order.id);
+    form.submit();
+  }
+
+  btn.innerHTML = 'لغو سفارش';
+  btn.classList.remove('is-busy');
+  delete btn.dataset.busy;
+  state.cancelTarget = null;
+});
+
+async function recheckPayment(orderId, trigger) {
+  const order = state.orders.find(o => o.id === orderId);
+  if (!order) return;
+  const original = trigger.innerHTML;
+  trigger.classList.add('is-busy');
+  trigger.disabled = true;
+  trigger.innerHTML = '<span class="spinner"></span> در حال بررسی…';
+
+  await wait(1100);
+
+  trigger.classList.remove('is-busy');
+  trigger.disabled = false;
+  trigger.innerHTML = original;
+
+  if (DEMO_MODE) {
+    toast('حالت نمایشی', `وضعیت پرداخت سفارش ${order.id} بررسی نشد؛ در نسخه واقعی نتیجه از درگاه خوانده می‌شود.`, 'info');
+    return;
+  }
+  const form = $('#recheck-form');
+  setField(form, 'order_id', order.id);
+  setField(form, 'transaction_id', order.transactionId || '');
+  form.submit();
+}
+
+/* ============================================================
+   GLOBAL CLICK DELEGATION
+   ============================================================ */
+document.addEventListener('click', event => {
+  const tab = event.target.closest('[data-appearance-tab]');
+  if (tab) {
+    state.appearancePlanId = tab.dataset.appearanceTab;
+    renderAppearance();
+    const next = document.getElementById(`tab-${state.appearancePlanId}`);
+    if (next) next.focus({ preventScroll: true });
+    return;
+  }
+
+  const appearance = event.target.closest('[data-appearance]');
+  if (appearance) {
+    state.appearancePlanId = appearance.dataset.appearance;
+    renderAppearance();
+    const section = document.getElementById('appearance');
+    if (section) section.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block:'start' });
+    const next = document.getElementById(`tab-${state.appearancePlanId}`);
+    if (next) setTimeout(() => next.focus({ preventScroll: true }), 320);
+    return;
+  }
+
+  const buy = event.target.closest('[data-buy]');
+  if (buy) {
+    openPurchase(buy.dataset.buy, buy.dataset.method, buy);
+    return;
+  }
+
+  const details = event.target.closest('[data-order-details]');
+  if (details) {
+    openOrderDetails(details.dataset.orderDetails, details);
+    return;
+  }
+
+  const action = event.target.closest('[data-order-action]');
+  if (action) {
+    const id = action.dataset.id;
+    if (action.dataset.orderAction === 'cancel') openCancelConfirm(id, action);
+    else recheckPayment(id, action);
+    return;
+  }
+
+  if (!demoPanel.hidden && !event.target.closest('#demo-panel') && !event.target.closest('#demo-toggle')) {
+    closeDemoPanel();
+  }
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function init() {
+  let saved = 'dark';
+  try { saved = localStorage.getItem('gu-theme') || 'dark'; } catch (_) {}
+  applyTheme(saved, false);
+
+  $('#theme-btn').addEventListener('click', () => {
+    applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+  });
+
+  menuBtn.addEventListener('click', openSidebar);
+  $('#sidebar-close').addEventListener('click', closeSidebar);
+  scrim.addEventListener('click', closeSidebar);
+  $$('.nav-item').forEach(item => item.addEventListener('click', () => {
+    if (window.innerWidth <= 1024) closeSidebar();
+  }));
+  window.addEventListener('resize', () => { if (window.innerWidth > 1024) closeSidebar(); });
+
+  demoBtn.addEventListener('click', () => toggleDemoPanel());
+
+  const scenarioSelects = [
+    ['sc-sub', 'sub'],
+    ['sc-wallet', 'wallet'],
+    ['sc-gateway', 'gateway'],
+    ['sc-plans', 'plans'],
+    ['sc-orders', 'orders']
+  ];
+  scenarioSelects.forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    el.value = state.scenario[key];
+    el.addEventListener('change', () => {
+      state.scenario[key] = el.value;
+      if (key === 'plans' && el.value === 'empty') state.appearancePlanId = null;
+      renderAll();
+    });
+  });
+
+  const fail = $('#sc-fail');
+  fail.checked = state.scenario.fail;
+  fail.addEventListener('change', () => { state.scenario.fail = fail.checked; });
+
+  const diff = $('#diff-only');
+  diff.checked = state.diffOnly;
+  diff.addEventListener('change', () => { state.diffOnly = diff.checked; renderCompare(); });
+
+  renderAll();
+}
+
+init();
+</script>
+</body>
+</html>

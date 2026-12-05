@@ -1,0 +1,19 @@
+# Base44 dev environment for the GodUpload premium page.
+# The deliverable is a single static, self-contained HTML file, so the source
+# directory is bind-mounted into nginx and served directly (no build step, no
+# stale prebuilt bundle): edits show up on refresh.
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "3000:80"
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+      - ./docker/nginx.conf:/etc/nginx/nginx.conf:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/GodUpload-Premium.html"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: on-failure
