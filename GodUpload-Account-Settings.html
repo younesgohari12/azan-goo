@@ -1,0 +1,3208 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#09090D" id="themeColorMeta">
+<title>تنظیمات حساب — GodUpload</title>
+<meta name="description" content="تنظیمات حساب و شخصی‌سازی پروفایل GodUpload — نسخه نمایشی">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23A78BFA'/%3E%3Cstop offset='1' stop-color='%236D28D9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23121218'/%3E%3Cpath d='M32 14v22m0 0 9-9m-9 9-9-9M18 42v4a4 4 0 0 0 4 4h20a4 4 0 0 0 4-4v-4' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   GodUpload — Account Settings
+   Tokens
+   ============================================================ */
+:root{
+  --sidebar-w: 264px;
+  --topbar-h: 64px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --font: "Vazirmatn", "Segoe UI", Tahoma, system-ui, sans-serif;
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+:root[data-theme="dark"]{
+  --bg: #09090D;
+  --bg-soft: #0C0C11;
+  --card: #121218;
+  --surface-2: #191920;
+  --surface-3: #22222C;
+  --input: #0E0E14;
+  --accent: #8B5CF6;
+  --accent-2: #A78BFA;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(139,92,246,.14);
+  --accent-ring: rgba(139,92,246,.28);
+  --text: #F1F1F5;
+  --text-2: #A5A5B5;
+  --text-3: #858596;
+  --border: rgba(255,255,255,.07);
+  --border-strong: rgba(255,255,255,.12);
+  --shadow-card: 0 1px 0 rgba(255,255,255,.03) inset, 0 24px 48px -32px rgba(0,0,0,.9);
+  --shadow-pop: 0 28px 70px -24px rgba(0,0,0,.85);
+  --success: #34D399;
+  --success-soft: rgba(52,211,153,.12);
+  --warning: #FBBF24;
+  --danger: #F87171;
+  --danger-soft: rgba(248,113,113,.12);
+  --info: #60A5FA;
+  --sidebar-bg: rgba(15,15,21,.82);
+  --topbar-bg: rgba(9,9,13,.72);
+  --glow-a: rgba(139,92,246,.20);
+  --glow-b: rgba(96,165,250,.10);
+  --noise-opacity: .035;
+}
+
+:root[data-theme="light"]{
+  --bg: #F5F5F8;
+  --bg-soft: #EFEFF4;
+  --card: #FFFFFF;
+  --surface-2: #F2F2F7;
+  --surface-3: #E9E9F1;
+  --input: #F7F7FA;
+  --accent: #7C3AED;
+  --accent-2: #8B5CF6;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(124,58,237,.09);
+  --accent-ring: rgba(124,58,237,.22);
+  --text: #111119;
+  --text-2: #5B5B6B;
+  --text-3: #75758A;
+  --border: rgba(17,17,25,.08);
+  --border-strong: rgba(17,17,25,.14);
+  --shadow-card: 0 1px 0 rgba(255,255,255,.9) inset, 0 18px 40px -30px rgba(24,24,40,.28);
+  --shadow-pop: 0 30px 70px -30px rgba(24,24,40,.35);
+  --success: #059669;
+  --success-soft: rgba(5,150,105,.10);
+  --warning: #B45309;
+  --danger: #DC2626;
+  --danger-soft: rgba(220,38,38,.08);
+  --info: #2563EB;
+  --sidebar-bg: rgba(255,255,255,.86);
+  --topbar-bg: rgba(245,245,248,.8);
+  --glow-a: rgba(124,58,237,.12);
+  --glow-b: rgba(37,99,235,.07);
+  --noise-opacity: .02;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{height:100%}
+body{
+  margin:0;
+  min-height:100%;
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  font-size:14px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  transition:background-color .25s var(--ease), color .25s var(--ease);
+  overflow-x:hidden;
+}
+body.modal-open{overflow:hidden}
+h1,h2,h3,h4,p{margin:0}
+button{font-family:inherit;color:inherit}
+input,textarea,button{font-family:inherit}
+a{color:var(--accent-2);text-decoration:none}
+img{max-width:100%}
+::selection{background:var(--accent);color:#fff}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:var(--noise-opacity);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.icon{
+  width:18px;height:18px;flex:none;
+  fill:none;stroke:currentColor;stroke-width:1.75;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.icon--sm{width:15px;height:15px}
+.icon--lg{width:22px;height:22px}
+
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px;border-radius:6px}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:none}
+
+/* Scrollbars */
+*{scrollbar-width:thin;scrollbar-color:var(--surface-3) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--surface-3);border-radius:99px;border:3px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ============================================================
+   Ambient glow
+   ============================================================ */
+.bg-glow{
+  position:fixed;z-index:0;pointer-events:none;
+  filter:blur(80px);
+  border-radius:50%;
+}
+.bg-glow--a{
+  width:620px;height:620px;top:-280px;inset-inline-start:18%;
+  background:radial-gradient(circle, var(--glow-a), transparent 68%);
+}
+.bg-glow--b{
+  width:520px;height:520px;bottom:-260px;inset-inline-end:-120px;
+  background:radial-gradient(circle, var(--glow-b), transparent 68%);
+}
+
+/* ============================================================
+   Shell
+   ============================================================ */
+.app{position:relative;z-index:1;min-height:100vh}
+
+/* ---------- Sidebar ---------- */
+.sidebar{
+  position:fixed;
+  inset-block:0;
+  inset-inline-start:0;
+  width:var(--sidebar-w);
+  display:flex;
+  flex-direction:column;
+  padding:20px 14px;
+  background:var(--sidebar-bg);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  border-inline-end:1px solid var(--border);
+  z-index:70;
+  transition:transform .3s var(--ease), background-color .25s var(--ease);
+}
+.brand{
+  display:flex;align-items:center;gap:11px;
+  padding:6px 10px 18px;
+}
+.brand-mark{
+  width:38px;height:38px;border-radius:12px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#A78BFA,#6D28D9);
+  box-shadow:0 8px 24px -8px rgba(139,92,246,.7), inset 0 1px 0 rgba(255,255,255,.35);
+  color:#fff;
+}
+.brand-mark .icon{width:20px;height:20px;stroke-width:2}
+.brand-name{font-weight:800;font-size:15.5px;letter-spacing:-.2px;line-height:1.2;direction:ltr;text-align:start}
+.brand-sub{font-size:10.5px;color:var(--text-3);margin-top:3px}
+
+.side-nav{display:flex;flex-direction:column;gap:3px;flex:1;overflow-y:auto;padding-bottom:10px}
+.nav-label{
+  font-size:10.5px;font-weight:600;color:var(--text-3);
+  padding:16px 12px 7px;letter-spacing:.2px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:11px;
+  height:42px;padding:0 12px;border-radius:11px;
+  color:var(--text-2);font-size:13px;font-weight:500;
+  border:1px solid transparent;
+  background:transparent;cursor:pointer;
+  text-align:start;width:100%;
+  transition:background-color .18s, color .18s, border-color .18s;
+  position:relative;
+}
+.nav-item .icon{opacity:.85}
+.nav-item:hover{background:var(--surface-2);color:var(--text)}
+.nav-item.is-active{
+  background:var(--accent-soft);
+  border-color:rgba(139,92,246,.18);
+  color:var(--text);
+}
+.nav-item.is-active .icon{color:var(--accent-2);opacity:1}
+.nav-item.is-active::before{
+  content:"";position:absolute;inset-inline-start:-14px;top:11px;bottom:11px;
+  width:3px;border-radius:0 4px 4px 0;background:var(--accent);
+}
+:root[dir="rtl"] .nav-item.is-active::before{border-radius:4px 0 0 4px}
+.nav-item .nav-badge{
+  margin-inline-start:auto;font-size:10px;font-weight:700;
+  padding:2px 7px;border-radius:99px;
+  background:var(--accent);color:#fff;
+}
+
+.sidebar-foot{padding-top:10px;border-top:1px solid var(--border)}
+.user-card{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 10px;border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--surface-2);
+  cursor:pointer;width:100%;text-align:start;
+  transition:border-color .18s, background-color .18s;
+}
+.user-card:hover{border-color:var(--border-strong)}
+.user-card-copy{min-width:0;flex:1}
+.user-card-name{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-card-plan{font-size:10.5px;color:var(--text-3);display:flex;align-items:center;gap:4px;margin-top:1px}
+.user-card-plan .icon{width:11px;height:11px;color:var(--accent-2)}
+
+/* ---------- Main / topbar ---------- */
+.main{margin-inline-start:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:50;
+  height:var(--topbar-h);
+  display:flex;align-items:center;gap:14px;
+  padding:0 24px;
+  background:var(--topbar-bg);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.icon-btn{
+  width:38px;height:38px;border-radius:10px;
+  display:inline-grid;place-items:center;
+  background:transparent;border:1px solid transparent;
+  color:var(--text-2);cursor:pointer;
+  transition:background-color .18s,color .18s,border-color .18s;
+  position:relative;
+}
+.icon-btn:hover{background:var(--surface-2);color:var(--text);border-color:var(--border)}
+.icon-btn .dot{
+  position:absolute;top:8px;inset-inline-end:9px;
+  width:7px;height:7px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--bg);
+}
+.menu-btn{display:none}
+.crumbs{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-3);min-width:0}
+.crumbs .sep{opacity:.5}
+.crumbs strong{color:var(--text);font-weight:600}
+.topbar-spacer{flex:1}
+.topbar-actions{display:flex;align-items:center;gap:6px}
+.topbar-divider{width:1px;height:22px;background:var(--border);margin:0 6px}
+.topbar-user{display:flex;align-items:center;gap:9px;padding:4px 6px 4px 4px;border-radius:99px;border:1px solid var(--border);background:var(--surface-2);cursor:pointer}
+.topbar-user-name{font-size:12px;font-weight:600;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- Workspace ---------- */
+.workspace{
+  flex:1;
+  width:100%;
+  max-width:1240px;
+  margin-inline:auto;
+  padding:24px;
+  padding-bottom:48px;
+  transition:padding-bottom .25s var(--ease);
+}
+body.has-changes .workspace{padding-bottom:112px}
+
+.page-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.page-eyebrow{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:600;color:var(--text-3);
+  margin-bottom:6px;
+}
+.eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.page-head h1{font-size:24px;font-weight:800;letter-spacing:-.4px;line-height:1.3}
+.page-head p{color:var(--text-2);font-size:13px;margin-top:5px}
+.page-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:3px}
+
+.demo-note{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:12px 16px;margin-bottom:20px;
+  border:1px dashed var(--border-strong);
+  border-radius:14px;
+  background:linear-gradient(180deg, var(--accent-soft), transparent 140%);
+  color:var(--text-2);font-size:12px;line-height:1.8;
+}
+.demo-note .icon{color:var(--accent-2);margin-top:3px}
+.demo-note strong{color:var(--text);font-weight:600}
+
+/* ============================================================
+   Pills / buttons / misc
+   ============================================================ */
+.pill{
+  display:inline-flex;align-items:center;gap:5px;
+  height:24px;padding:0 10px;border-radius:99px;
+  font-size:11px;font-weight:600;white-space:nowrap;
+  border:1px solid transparent;
+  line-height:1;
+}
+.pill .icon{width:12px;height:12px}
+.pill-muted{background:var(--surface-2);color:var(--text-2);border-color:var(--border)}
+.pill-public{background:rgba(96,165,250,.10);color:var(--info);border-color:rgba(96,165,250,.22)}
+.pill-private{background:var(--surface-2);color:var(--text-3);border-color:var(--border)}
+.pill-demo{background:var(--accent-soft);color:var(--accent-2);border-color:rgba(139,92,246,.24)}
+.pill-dirty{background:rgba(251,191,36,.10);color:var(--warning);border-color:rgba(251,191,36,.24)}
+.pill-dirty .dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+.pill-pro{background:linear-gradient(135deg, rgba(139,92,246,.22), rgba(167,139,250,.12));color:var(--accent-2);border-color:rgba(139,92,246,.3)}
+.pill-verified{background:rgba(96,165,250,.10);color:var(--info);border-color:rgba(96,165,250,.24)}
+.pill-success{background:var(--success-soft);color:var(--success);border-color:rgba(52,211,153,.24)}
+.pill-lock{background:var(--surface-2);color:var(--text-3);border-color:var(--border)}
+.pill-plus{background:var(--surface-3);color:var(--text-2);border-color:var(--border-strong);height:18px;font-size:9.5px;padding:0 6px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:42px;padding:0 18px;border-radius:12px;
+  font-size:13px;font-weight:600;
+  border:1px solid transparent;cursor:pointer;
+  transition:transform .15s var(--ease), background-color .18s, border-color .18s, color .18s, box-shadow .18s;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-primary{
+  background:linear-gradient(180deg, var(--accent-2), var(--accent));
+  color:var(--accent-ink);
+  box-shadow:0 10px 24px -12px rgba(139,92,246,.75), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.btn-primary:hover:not(:disabled){box-shadow:0 14px 30px -12px rgba(139,92,246,.9), inset 0 1px 0 rgba(255,255,255,.22)}
+.btn-ghost{
+  background:var(--surface-2);color:var(--text);
+  border-color:var(--border);
+}
+.btn-ghost:hover:not(:disabled){border-color:var(--border-strong);background:var(--surface-3)}
+.btn-subtle{background:transparent;color:var(--text-2);border-color:transparent}
+.btn-subtle:hover:not(:disabled){background:var(--surface-2);color:var(--text)}
+.btn-danger{background:transparent;color:var(--danger);border-color:rgba(248,113,113,.28)}
+.btn-danger:hover:not(:disabled){background:var(--danger-soft)}
+.btn-sm{height:34px;padding:0 13px;font-size:12px;border-radius:10px;gap:6px}
+.btn-block{width:100%}
+.btn.is-loading{pointer-events:none}
+.btn.is-loading .btn-label{opacity:.85}
+
+.spinner{
+  width:15px;height:15px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.3);
+  border-top-color:#fff;
+  animation:spin .7s linear infinite;
+  display:none;
+}
+.btn.is-loading .spinner{display:inline-block}
+.btn.is-loading .btn-icon{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============================================================
+   Cards
+   ============================================================ */
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-card);
+  padding:22px;
+  transition:background-color .25s var(--ease), border-color .2s var(--ease);
+}
+.card-head{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:14px;margin-bottom:18px;
+}
+.card-title{
+  font-size:15px;font-weight:700;letter-spacing:-.15px;
+  display:flex;align-items:center;gap:8px;
+}
+.card-title .icon{color:var(--accent-2);width:17px;height:17px}
+.card-sub{font-size:12px;color:var(--text-2);margin-top:4px;line-height:1.7}
+.card-sub--tight{margin-top:0}
+
+/* ============================================================
+   Settings layout & nav
+   ============================================================ */
+.settings-layout{
+  display:grid;
+  grid-template-columns:224px minmax(0,1fr);
+  gap:22px;
+  align-items:start;
+}
+.settings-nav{
+  position:sticky;top:calc(var(--topbar-h) + 20px);
+  padding:8px;
+  display:flex;flex-direction:column;gap:2px;
+  border-radius:18px;
+}
+.settings-nav-label{
+  font-size:10px;font-weight:600;color:var(--text-3);
+  padding:8px 10px 4px;
+}
+.settings-link{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 10px;border-radius:11px;
+  background:transparent;border:1px solid transparent;
+  color:var(--text-2);cursor:pointer;text-align:start;
+  transition:background-color .18s,color .18s,border-color .18s;
+  width:100%;
+}
+.settings-link:hover{background:var(--surface-2);color:var(--text)}
+.settings-link .link-icon{
+  width:32px;height:32px;border-radius:9px;
+  display:grid;place-items:center;flex:none;
+  background:var(--surface-2);
+  color:var(--text-3);
+  border:1px solid var(--border);
+  transition:all .18s;
+}
+.settings-link .link-icon .icon{width:16px;height:16px}
+.settings-link-copy{min-width:0}
+.settings-link-title{display:block;font-size:12.5px;font-weight:600;line-height:1.4}
+.settings-link-sub{display:block;font-size:10.5px;color:var(--text-3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.settings-link.is-active{
+  background:var(--accent-soft);
+  border-color:rgba(139,92,246,.16);
+  color:var(--text);
+}
+.settings-link.is-active .link-icon{
+  background:linear-gradient(180deg, var(--accent-2), var(--accent));
+  border-color:transparent;color:#fff;
+  box-shadow:0 6px 14px -6px rgba(139,92,246,.8);
+}
+.settings-link.is-active .settings-link-sub{color:var(--text-2)}
+
+.panels{min-width:0}
+.panel{animation:panelIn .32s var(--ease)}
+@keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel-head{margin-bottom:18px}
+.panel-head h2{font-size:18px;font-weight:700;letter-spacing:-.25px}
+.panel-head p{color:var(--text-2);font-size:12.5px;margin-top:4px}
+
+/* ============================================================
+   Profile layout
+   ============================================================ */
+.profile-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 312px;
+  gap:18px;
+  align-items:start;
+}
+.stack{display:flex;flex-direction:column;gap:18px;min-width:0}
+.preview-col{min-width:0;display:flex;flex-direction:column;gap:12px}
+
+/* ---------- Avatar editor ---------- */
+.avatar-card{position:relative;transition:border-color .2s, box-shadow .2s}
+.avatar-card.is-dragging{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--accent-ring), var(--shadow-card);
+}
+.avatar-card.is-dragging::after{
+  content:"تصویر را رها کنید";
+  position:absolute;inset:8px;
+  border:1.5px dashed var(--accent);
+  border-radius:14px;
+  display:grid;place-items:center;
+  background:rgba(139,92,246,.08);
+  color:var(--accent-2);font-size:12.5px;font-weight:600;
+  pointer-events:none;
+}
+.avatar-editor{display:flex;align-items:center;gap:18px}
+.avatar-frame{
+  display:inline-grid;place-items:center;flex:none;
+  padding:3px;border-radius:50%;
+  border:1px solid var(--border-strong);
+  background:transparent;
+  transition:background .25s, border-color .25s, box-shadow .25s;
+}
+.avatar-frame--lg{padding:4px}
+.avatar-frame.is-glow{box-shadow:0 0 22px -2px var(--frame-glow, transparent)}
+.avatar{
+  border-radius:50%;overflow:hidden;position:relative;
+  display:grid;place-items:center;
+  background:linear-gradient(140deg,#A78BFA 0%,#7C3AED 55%,#4C1D95 100%);
+  color:#fff;font-weight:700;
+  border:2px solid var(--card);
+  user-select:none;
+}
+.avatar--lg{width:100px;height:100px;font-size:29px}
+.avatar--md{width:78px;height:78px;font-size:22px}
+.avatar--sm{width:34px;height:34px;font-size:12px}
+.avatar--xs{width:28px;height:28px;font-size:10px}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.avatar-copy{min-width:0;flex:1}
+.avatar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.avatar-meta{
+  font-size:11.5px;color:var(--text-3);margin-top:9px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.avatar-hint{font-size:11px;color:var(--text-3);margin-top:3px;line-height:1.7}
+.demo-hint{
+  display:flex;align-items:center;gap:6px;
+  font-size:10.5px;color:var(--text-3);
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--border);
+}
+.demo-hint .icon{width:12px;height:12px;flex:none}
+
+.progress{margin-top:12px;display:flex;align-items:center;gap:10px}
+.progress-track{
+  flex:1;height:6px;border-radius:99px;
+  background:var(--surface-3);overflow:hidden;
+}
+.progress-bar{
+  height:100%;width:0%;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  transition:width .16s linear;
+}
+.progress-text{font-size:10.5px;color:var(--text-2);min-width:96px;text-align:end}
+
+/* ============================================================
+   Forms
+   ============================================================ */
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{min-width:0}
+.field--full{grid-column:1 / -1}
+.field-label{
+  display:flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:600;color:var(--text-2);
+  margin-bottom:7px;
+}
+.field-label .icon{width:13px;height:13px;color:var(--text-3)}
+.req{color:var(--accent-2);font-weight:700}
+.input-wrap{position:relative;display:flex;align-items:center}
+.input-wrap > .icon{
+  position:absolute;inset-inline-start:13px;
+  width:16px;height:16px;color:var(--text-3);
+  pointer-events:none;
+}
+.input,.textarea{
+  width:100%;
+  background:var(--input);
+  border:1px solid var(--border);
+  border-radius:12px;
+  color:var(--text);
+  font-size:13px;
+  padding:0 14px;
+  height:44px;
+  transition:border-color .18s, box-shadow .18s, background-color .18s;
+}
+.input-wrap .input{padding-inline-start:40px}
+.textarea{
+  height:auto;min-height:112px;padding:12px 14px;
+  resize:vertical;line-height:1.9;
+}
+.input::placeholder,.textarea::placeholder{color:var(--text-3);opacity:.85}
+.input:hover,.textarea:hover{border-color:var(--border-strong)}
+.input:focus,.textarea:focus{
+  outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--accent-ring);
+  background:var(--card);
+}
+.input:disabled,.input[readonly]{
+  background:var(--surface-2);
+  color:var(--text-2);
+  cursor:not-allowed;
+}
+.input[readonly]{cursor:default}
+.input.is-invalid,.textarea.is-invalid{
+  border-color:var(--danger);
+  box-shadow:0 0 0 3px var(--danger-soft);
+}
+.field-meta{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:10px;margin-top:6px;
+}
+.field-hint{font-size:10.5px;color:var(--text-3);line-height:1.7}
+.counter{
+  font-size:10.5px;color:var(--text-3);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+  transition:color .18s;
+}
+.counter.is-near{color:var(--warning)}
+.counter.is-max{color:var(--danger)}
+.field-error{
+  display:flex;align-items:center;gap:5px;
+  font-size:11px;color:var(--danger);margin-top:6px;
+  line-height:1.6;
+}
+.field-error .icon{width:12px;height:12px;flex:none}
+.lock-hint{
+  display:flex;align-items:center;gap:5px;
+  font-size:10.5px;color:var(--text-3);
+}
+.lock-hint .icon{width:11px;height:11px}
+
+/* ============================================================
+   Live preview
+   ============================================================ */
+.preview-card{
+  position:sticky;top:calc(var(--topbar-h) + 20px);
+  padding:0;overflow:hidden;
+  border-radius:22px;
+  --pv-accent:#8B5CF6;
+}
+.preview-cover{
+  height:96px;position:relative;overflow:hidden;
+  background:var(--surface-2);
+}
+.preview-cover::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(130% 190% at 82% -10%, color-mix(in srgb, var(--pv-accent) 52%, transparent), transparent 62%),
+    linear-gradient(115deg, color-mix(in srgb, var(--pv-accent) 24%, transparent), transparent 70%);
+  transition:background .3s var(--ease);
+}
+.preview-cover::after{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px);
+  background-size:14px 14px;
+  mask-image:linear-gradient(180deg,#000 10%,transparent 88%);
+  -webkit-mask-image:linear-gradient(180deg,#000 10%,transparent 88%);
+  opacity:.45;
+  transition:opacity .25s;
+}
+.preview-cover.is-plain::before{background:linear-gradient(180deg, rgba(255,255,255,.05), transparent)}
+.preview-cover.is-plain::after{opacity:.2}
+.preview-live{
+  position:absolute;top:12px;inset-inline-start:12px;z-index:2;
+  display:inline-flex;align-items:center;gap:6px;
+  height:24px;padding:0 9px;border-radius:99px;
+  background:rgba(9,9,13,.42);
+  border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(8px);
+  color:#fff;font-size:10px;font-weight:600;
+}
+.live-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:#4ADE80;
+  box-shadow:0 0 0 3px rgba(74,222,128,.18);
+}
+.preview-body{padding:0 18px 18px;margin-top:-40px;position:relative}
+.preview-avatar-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.preview-visibility{background:var(--surface-2);border-color:var(--border);color:var(--text-2);margin-bottom:5px}
+.preview-name{
+  font-size:17px;font-weight:700;letter-spacing:-.2px;
+  margin-top:13px;line-height:1.4;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.preview-username{
+  font-size:12px;color:var(--accent-2);margin-top:1px;
+  direction:ltr;text-align:start;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.preview-bio{
+  font-size:12.5px;line-height:2;color:var(--text-2);
+  margin-top:11px;min-height:50px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;
+  overflow:hidden;word-break:break-word;
+}
+.preview-bio.is-empty{color:var(--text-3);font-style:italic}
+.preview-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.preview-meta{
+  display:flex;align-items:center;gap:6px;
+  font-size:10.5px;color:var(--text-3);
+  margin-top:14px;padding-top:13px;
+  border-top:1px solid var(--border);
+}
+.preview-meta .icon{width:12px;height:12px}
+.preview-card .btn-block{margin-top:14px;height:38px;font-size:12px}
+.preview-note{
+  display:flex;align-items:flex-start;gap:7px;
+  font-size:10.5px;color:var(--text-3);line-height:1.8;
+  padding:0 4px;
+}
+.preview-note .icon{width:12px;height:12px;margin-top:3px;flex:none;color:var(--text-3)}
+
+/* ============================================================
+   Appearance controls
+   ============================================================ */
+.appearance-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 312px;
+  gap:18px;align-items:start;
+}
+.frame-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:9px;
+}
+.frame-option{
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  padding:11px 4px 9px;border-radius:13px;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  cursor:pointer;position:relative;
+  transition:border-color .18s, background-color .18s, transform .15s;
+}
+.frame-option:hover{border-color:var(--border-strong);transform:translateY(-1px)}
+.frame-option.is-selected{
+  border-color:var(--accent);
+  background:var(--accent-soft);
+  box-shadow:0 0 0 2px var(--accent-ring);
+}
+.frame-option.is-locked{opacity:.72}
+.frame-option-label{font-size:10px;font-weight:600;color:var(--text-2);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.frame-option.is-selected .frame-option-label{color:var(--text)}
+.frame-swatch{
+  width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--border-strong);
+  display:grid;place-items:center;position:relative;
+  background:var(--surface-3);
+}
+.frame-swatch::after{
+  content:"";width:30px;height:30px;border-radius:50%;
+  background:var(--card);
+  border:2px solid var(--card);
+  box-shadow:0 0 0 1px var(--border);
+}
+.frame-swatch.frame-none{background:transparent}
+.frame-swatch.frame-soft{background:linear-gradient(135deg,#8B5CF6,#8B5CF6)}
+.frame-swatch.frame-gradient{background:linear-gradient(135deg,#8B5CF6,#A78BFA 60%,#38BDF8)}
+.frame-swatch.frame-gold{background:linear-gradient(135deg,#FDE68A,#F59E0B 55%,#B45309)}
+.frame-swatch.frame-galaxy{background:conic-gradient(from 210deg,#22D3EE,#8B5CF6,#F472B6,#22D3EE)}
+.frame-swatch .icon{
+  position:absolute;z-index:2;width:13px;height:13px;color:#fff;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));
+}
+.frame-swatch.frame-none::after{background:var(--card)}
+.frame-swatch.frame-none .icon{color:var(--text-2);filter:none}
+
+.swatch-group{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.swatch-group.is-disabled{opacity:.42;pointer-events:none}
+.swatch{
+  width:32px;height:32px;border-radius:50%;
+  border:2px solid transparent;
+  cursor:pointer;position:relative;
+  display:grid;place-items:center;
+  transition:transform .15s var(--ease), box-shadow .18s;
+  box-shadow:0 0 0 1px var(--border-strong) inset;
+  padding:0;
+}
+.swatch:hover{transform:scale(1.08)}
+.swatch .icon{width:14px;height:14px;color:#fff;opacity:0;transition:opacity .15s;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--card), 0 0 0 4px var(--accent)}
+.swatch[aria-pressed="true"] .icon{opacity:1}
+.swatch:disabled{cursor:not-allowed}
+
+.setting-block + .setting-block{
+  margin-top:18px;padding-top:18px;border-top:1px solid var(--border);
+}
+.setting-title{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-size:12px;font-weight:600;color:var(--text-2);
+  margin-bottom:10px;
+}
+.setting-title small{font-size:10px;color:var(--text-3);font-weight:400}
+
+.switch-row{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:11px 0;cursor:pointer;
+}
+.switch-row + .switch-row{border-top:1px solid var(--border)}
+.switch-copy{min-width:0}
+.switch-copy strong{display:block;font-size:12.5px;font-weight:600}
+.switch-copy small{display:block;font-size:10.5px;color:var(--text-3);margin-top:2px;line-height:1.6}
+.switch{position:relative;flex:none;display:inline-flex}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.switch-ui{
+  width:42px;height:24px;border-radius:99px;
+  background:var(--surface-3);
+  border:1px solid var(--border-strong);
+  position:relative;transition:background-color .2s, border-color .2s;
+  display:block;
+}
+.switch-ui::after{
+  content:"";position:absolute;top:2px;inset-inline-start:2px;
+  width:18px;height:18px;border-radius:50%;
+  background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);
+  transition:transform .2s var(--ease);
+}
+.switch input:checked + .switch-ui{
+  background:linear-gradient(180deg,var(--accent-2),var(--accent));
+  border-color:transparent;
+}
+.switch input:checked + .switch-ui::after{transform:translateX(-18px)}
+:root[dir="rtl"] .switch input:checked + .switch-ui::after{transform:translateX(-18px)}
+.switch input:focus-visible + .switch-ui{outline:2px solid var(--accent-2);outline-offset:2px}
+.switch input:disabled + .switch-ui{opacity:.5}
+
+.locked-row{
+  display:flex;align-items:center;gap:12px;
+  padding:12px;border-radius:12px;
+  background:var(--surface-2);
+  border:1px dashed var(--border-strong);
+}
+.locked-icon{
+  width:34px;height:34px;border-radius:9px;flex:none;
+  display:grid;place-items:center;
+  background:var(--surface-3);color:var(--text-3);
+}
+.locked-copy{flex:1;min-width:0}
+.locked-copy strong{display:block;font-size:12px;font-weight:600;color:var(--text-2)}
+.locked-copy small{display:block;font-size:10.5px;color:var(--text-3);margin-top:2px;line-height:1.6}
+.link-btn{
+  background:none;border:none;padding:0;cursor:pointer;
+  color:var(--accent-2);font-size:11px;font-weight:600;
+  display:inline-flex;align-items:center;gap:3px;
+  white-space:nowrap;
+}
+.link-btn:hover{text-decoration:underline}
+.link-btn .icon{width:12px;height:12px}
+
+/* ============================================================
+   Account bento
+   ============================================================ */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.span-3{grid-column:span 3}
+.span-4{grid-column:span 4}
+.span-6{grid-column:span 6}
+.span-8{grid-column:span 8}
+.span-12{grid-column:span 12}
+.info-card{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:18px;position:relative;
+  transition:border-color .18s;
+}
+.info-card:hover{border-color:var(--border-strong)}
+.info-icon{
+  width:38px;height:38px;border-radius:11px;flex:none;
+  display:grid;place-items:center;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  color:var(--accent-2);
+}
+.info-icon .icon{width:17px;height:17px}
+.info-body{min-width:0;flex:1}
+.info-label{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+  font-size:10.5px;font-weight:600;color:var(--text-3);
+}
+.info-value{
+  display:block;font-size:14px;font-weight:600;margin-top:5px;
+  line-height:1.5;word-break:break-word;
+}
+.info-value--mono{font-size:13px;letter-spacing:.2px}
+.info-hint{display:block;font-size:10.5px;color:var(--text-3);margin-top:4px;line-height:1.7}
+.info-card .icon-btn{
+  width:30px;height:30px;flex:none;margin-top:-2px;
+}
+.info-card .icon-btn .icon{width:14px;height:14px}
+.status-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--success);
+  box-shadow:0 0 0 3px var(--success-soft);
+  display:inline-block;flex:none;
+}
+.status-line{display:flex;align-items:center;gap:7px;margin-top:5px;font-size:14px;font-weight:600}
+.privacy-note{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:11px;color:var(--text-3);line-height:1.8;
+  padding:14px 16px;
+}
+.privacy-note .icon{width:14px;height:14px;margin-top:3px;flex:none;color:var(--text-3)}
+.privacy-note strong{color:var(--text-2);font-weight:600}
+
+/* ============================================================
+   Security
+   ============================================================ */
+.security-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:18px;align-items:start;
+}
+.pw-field{position:relative}
+.pw-field .input{padding-inline-start:40px;padding-inline-end:44px}
+.pw-toggle{
+  position:absolute;inset-inline-end:6px;
+  width:32px;height:32px;border-radius:8px;
+  display:grid;place-items:center;
+  background:transparent;border:none;color:var(--text-3);
+  cursor:pointer;
+}
+.pw-toggle:hover{background:var(--surface-2);color:var(--text)}
+.pw-toggle .icon{width:15px;height:15px}
+
+.strength{margin-top:10px}
+.strength-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.strength-label{font-size:10.5px;color:var(--text-3)}
+.strength-label strong{font-weight:600}
+.strength-track{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.strength-seg{height:4px;border-radius:99px;background:var(--surface-3);transition:background-color .2s}
+.strength[data-level="1"] .strength-seg:nth-child(-n+1){background:var(--danger)}
+.strength[data-level="2"] .strength-seg:nth-child(-n+2){background:var(--warning)}
+.strength[data-level="3"] .strength-seg:nth-child(-n+3){background:#84CC16}
+.strength[data-level="4"] .strength-seg{background:var(--success)}
+.strength[data-level="1"] .strength-label strong{color:var(--danger)}
+.strength[data-level="2"] .strength-label strong{color:var(--warning)}
+.strength[data-level="3"] .strength-label strong{color:#84CC16}
+.strength[data-level="4"] .strength-label strong{color:var(--success)}
+
+.req-list{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:7px 14px}
+.req-item{
+  display:flex;align-items:center;gap:6px;
+  font-size:10.5px;color:var(--text-3);
+  transition:color .18s;
+}
+.req-item .req-mark{
+  width:14px;height:14px;border-radius:50%;flex:none;
+  border:1px solid var(--border-strong);
+  display:grid;place-items:center;
+  transition:all .18s;
+}
+.req-item .req-mark .icon{width:9px;height:9px;opacity:0;transition:opacity .18s}
+.req-item.is-ok{color:var(--success)}
+.req-item.is-ok .req-mark{background:var(--success-soft);border-color:rgba(52,211,153,.4);color:var(--success)}
+.req-item.is-ok .req-mark .icon{opacity:1}
+
+.match-hint{display:flex;align-items:center;gap:5px;font-size:10.5px;margin-top:6px;color:var(--text-3)}
+.match-hint .icon{width:12px;height:12px}
+.match-hint.is-ok{color:var(--success)}
+.match-hint.is-bad{color:var(--danger)}
+
+.advice-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+.advice-item{display:flex;align-items:flex-start;gap:10px}
+.advice-item .advice-icon{
+  width:30px;height:30px;border-radius:8px;flex:none;
+  display:grid;place-items:center;
+  background:var(--surface-2);border:1px solid var(--border);
+  color:var(--accent-2);
+}
+.advice-item .advice-icon .icon{width:14px;height:14px}
+.advice-item strong{display:block;font-size:12px;font-weight:600}
+.advice-item span{display:block;font-size:10.5px;color:var(--text-3);margin-top:2px;line-height:1.7}
+.security-note{
+  display:flex;align-items:flex-start;gap:8px;
+  margin-top:16px;padding:11px 12px;border-radius:10px;
+  background:var(--surface-2);border:1px solid var(--border);
+  font-size:10.5px;color:var(--text-3);line-height:1.8;
+}
+.security-note .icon{width:13px;height:13px;flex:none;margin-top:3px}
+.pw-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+.pw-actions .field-hint{max-width:240px}
+
+/* ============================================================
+   Subscription
+   ============================================================ */
+.subscription-layout{
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+  gap:18px;align-items:start;
+}
+.plan-card{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(120% 140% at 85% -10%, rgba(139,92,246,.18), transparent 60%),
+    var(--card);
+  border-color:rgba(139,92,246,.24);
+}
+.plan-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.plan-name{display:flex;align-items:center;gap:10px}
+.plan-crown{
+  width:42px;height:42px;border-radius:12px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#A78BFA,#7C3AED);
+  color:#fff;box-shadow:0 10px 22px -10px rgba(139,92,246,.8);
+}
+.plan-crown .icon{width:20px;height:20px}
+.plan-title{font-size:16px;font-weight:800;letter-spacing:-.2px;line-height:1.3}
+.plan-sub{font-size:10.5px;color:var(--text-3);margin-top:2px}
+.plan-price{margin-top:18px;display:flex;align-items:flex-end;gap:6px}
+.plan-price strong{font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1}
+.plan-price span{font-size:11px;color:var(--text-3);padding-bottom:3px}
+.plan-renewal{
+  display:flex;align-items:center;gap:6px;
+  font-size:11px;color:var(--text-2);margin-top:12px;
+}
+.plan-renewal .icon{width:13px;height:13px;color:var(--text-3)}
+.plan-features{
+  list-style:none;padding:16px 0 0;margin:16px 0 0;
+  border-top:1px solid var(--border);
+  display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;
+}
+.plan-features li{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text-2)}
+.plan-features .icon{width:13px;height:13px;color:var(--success);flex:none}
+.plan-actions{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}
+
+.usage-list{display:flex;flex-direction:column;gap:18px;margin-top:4px}
+.usage-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:7px}
+.usage-head span{font-size:11.5px;color:var(--text-2);font-weight:500}
+.usage-head strong{font-size:11px;font-weight:600;color:var(--text-2);font-variant-numeric:tabular-nums}
+.usage-track{height:7px;border-radius:99px;background:var(--surface-3);overflow:hidden}
+.usage-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0;transition:width .5s var(--ease)}
+.usage-fill.is-warn{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.usage-hint{font-size:10px;color:var(--text-3);margin-top:6px}
+.plan-note{
+  display:flex;align-items:flex-start;gap:8px;
+  font-size:10.5px;color:var(--text-3);line-height:1.8;
+  margin-top:16px;padding-top:14px;border-top:1px solid var(--border);
+}
+.plan-note .icon{width:13px;height:13px;flex:none;margin-top:3px}
+
+/* ============================================================
+   Save bar
+   ============================================================ */
+.savebar{
+  position:fixed;z-index:65;
+  inset-inline-start:calc(var(--sidebar-w) + 24px);
+  inset-inline-end:24px;
+  bottom:20px;
+  display:flex;justify-content:center;
+  pointer-events:none;
+  opacity:0;transform:translateY(18px);
+  transition:opacity .24s var(--ease), transform .24s var(--ease);
+}
+.savebar.is-visible{opacity:1;transform:none;pointer-events:auto}
+.savebar-inner{
+  width:100%;max-width:660px;
+  display:flex;align-items:center;gap:14px;
+  padding:10px 12px 10px 16px;
+  border-radius:16px;
+  background:color-mix(in srgb, var(--card) 88%, transparent);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--border-strong);
+  box-shadow:var(--shadow-pop);
+}
+.savebar-icon{
+  width:34px;height:34px;border-radius:10px;flex:none;
+  display:grid;place-items:center;
+  background:rgba(251,191,36,.10);
+  color:var(--warning);
+  border:1px solid rgba(251,191,36,.22);
+}
+.savebar-icon .icon{width:16px;height:16px}
+.savebar-check{display:none;width:20px;height:20px;color:var(--success)}
+.savebar-copy{flex:1;min-width:0}
+.savebar-title{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.savebar-sub{font-size:10px;color:var(--text-3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.savebar-actions{display:flex;align-items:center;gap:7px;flex:none}
+.savebar-actions .btn{height:36px;font-size:12px;padding:0 14px;border-radius:10px}
+
+.savebar.is-success .savebar-icon{
+  background:var(--success-soft);color:var(--success);
+  border-color:rgba(52,211,153,.28);
+}
+.savebar.is-success .savebar-icon .icon{display:none}
+.savebar.is-success .savebar-check{display:block;animation:drawCheck .5s var(--ease) forwards}
+.savebar.is-success .savebar-title{color:var(--success)}
+@keyframes drawCheck{
+  from{stroke-dashoffset:26}
+  to{stroke-dashoffset:0}
+}
+.savebar-check path{stroke-dasharray:26;stroke-dashoffset:26;stroke-width:2.4}
+
+/* ============================================================
+   Toasts
+   ============================================================ */
+.toast-stack{
+  position:fixed;z-index:120;
+  inset-inline-start:calc(var(--sidebar-w) + 24px);
+  bottom:92px;
+  display:flex;flex-direction:column-reverse;gap:8px;
+  pointer-events:none;
+  width:min(360px, calc(100vw - 48px));
+}
+.toast{
+  pointer-events:auto;
+  display:flex;align-items:flex-start;gap:10px;
+  padding:12px 14px;border-radius:13px;
+  background:color-mix(in srgb, var(--surface-3) 92%, transparent);
+  border:1px solid var(--border-strong);
+  box-shadow:0 20px 40px -20px rgba(0,0,0,.6);
+  backdrop-filter:blur(14px);
+  animation:toastIn .28s var(--ease);
+  font-size:12px;color:var(--text);
+}
+.toast.is-leaving{animation:toastOut .22s var(--ease) forwards}
+.toast-icon{
+  width:22px;height:22px;border-radius:7px;flex:none;
+  display:grid;place-items:center;margin-top:1px;
+}
+.toast-icon .icon{width:13px;height:13px}
+.toast--success .toast-icon{background:var(--success-soft);color:var(--success)}
+.toast--error .toast-icon{background:var(--danger-soft);color:var(--danger)}
+.toast--info .toast-icon{background:var(--accent-soft);color:var(--accent-2)}
+.toast-copy{flex:1;min-width:0;line-height:1.8}
+.toast-action{
+  background:none;border:none;padding:0;cursor:pointer;
+  color:var(--accent-2);font-size:11px;font-weight:600;
+  white-space:nowrap;margin-top:2px;
+}
+.toast-action:hover{text-decoration:underline}
+.toast-close{
+  background:none;border:none;padding:2px;cursor:pointer;
+  color:var(--text-3);flex:none;line-height:0;
+}
+.toast-close:hover{color:var(--text)}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(6px) scale(.98)}}
+
+/* ============================================================
+   Modal
+   ============================================================ */
+.modal{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:24px}
+.modal-backdrop{position:absolute;inset:0;background:rgba(5,5,10,.6);backdrop-filter:blur(6px)}
+.modal-card{
+  position:relative;width:min(440px,100%);
+  background:var(--card);
+  border:1px solid var(--border-strong);
+  border-radius:20px;
+  padding:22px;
+  box-shadow:var(--shadow-pop);
+  animation:modalIn .22s var(--ease);
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.modal-icon{
+  width:42px;height:42px;border-radius:12px;
+  display:grid;place-items:center;
+  background:rgba(251,191,36,.1);color:var(--warning);
+  border:1px solid rgba(251,191,36,.2);
+  margin-bottom:14px;
+}
+.modal-card h3{font-size:16px;font-weight:700}
+.modal-card p{font-size:12px;color:var(--text-2);margin-top:7px;line-height:1.9}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.workspace-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:28px;padding-top:16px;border-top:1px solid var(--border);
+  font-size:10.5px;color:var(--text-3);flex-wrap:wrap;
+}
+.workspace-foot .brand-mini{display:inline-flex;align-items:center;gap:6px;direction:ltr;font-weight:600;color:var(--text-2)}
+.workspace-foot .icon{width:12px;height:12px;color:var(--accent-2)}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 1180px){
+  .profile-layout,.appearance-layout{grid-template-columns:1fr}
+  .preview-card{position:static}
+  .preview-col{order:-1}
+  .preview-body{margin-top:-34px}
+}
+@media (max-width: 1080px){
+  .settings-layout{grid-template-columns:1fr}
+  .settings-nav{
+    position:sticky;top:var(--topbar-h);
+    z-index:20;
+    flex-direction:row;overflow-x:auto;
+    padding:7px;gap:6px;
+    background:color-mix(in srgb, var(--card) 92%, transparent);
+    backdrop-filter:blur(14px);
+    border-radius:14px;
+    scrollbar-width:none;
+  }
+  .settings-nav::-webkit-scrollbar{display:none}
+  .settings-nav-label{display:none}
+  .settings-link{flex:none;width:auto;padding:6px 10px;gap:7px;border-radius:9px}
+  .settings-link .link-icon{width:26px;height:26px;border-radius:7px}
+  .settings-link .link-icon .icon{width:14px;height:14px}
+  .settings-link-sub{display:none}
+  .settings-link-title{font-size:12px;white-space:nowrap}
+  .security-layout,.subscription-layout{grid-template-columns:1fr}
+}
+@media (max-width: 900px){
+  .sidebar{
+    transform:translateX(100%);
+    box-shadow:-24px 0 60px rgba(0,0,0,.35);
+  }
+  .sidebar.is-open{transform:none}
+  .main{margin-inline-start:0}
+  .menu-btn{display:inline-grid}
+  .sidebar-backdrop{
+    position:fixed;inset:0;z-index:65;
+    background:rgba(5,5,10,.55);
+    backdrop-filter:blur(4px);
+  }
+  .savebar{inset-inline:16px;bottom:14px}
+  .toast-stack{inset-inline-start:16px;bottom:84px}
+  .workspace{padding:20px 16px;padding-bottom:40px}
+  body.has-changes .workspace{padding-bottom:104px}
+  .topbar{padding:0 16px}
+}
+@media (max-width: 720px){
+  .page-head h1{font-size:21px}
+  .page-meta{width:100%}
+  .field-grid{grid-template-columns:1fr}
+  .span-3,.span-4,.span-6,.span-8{grid-column:span 12}
+  .frame-grid{grid-template-columns:repeat(3,1fr)}
+  .plan-features{grid-template-columns:1fr}
+  .req-list{grid-template-columns:1fr}
+  .card{padding:18px;border-radius:18px}
+  .avatar-editor{gap:14px}
+  .avatar--lg{width:82px;height:82px;font-size:24px}
+  .preview-col{order:-1}
+  .savebar-inner{padding:9px 10px}
+  .savebar-sub{display:none}
+  .savebar-icon{width:30px;height:30px}
+  .topbar-user-name{display:none}
+  .crumbs{font-size:11.5px}
+  .toast-stack{width:calc(100vw - 32px)}
+  .modal{padding:16px}
+  .pw-actions{flex-direction:column;align-items:stretch}
+  .pw-actions .field-hint{max-width:none}
+  .pw-actions .btn{width:100%}
+}
+@media (max-width: 480px){
+  .avatar-editor{flex-direction:column;align-items:flex-start}
+  .frame-grid{grid-template-columns:repeat(2,1fr)}
+  .preview-visibility{display:none}
+  .topbar-divider{display:none}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- SVG sprite -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11"/><path d="M10 20V5"/><path d="M16 20v-6"/><path d="M22 20H2"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 7 4.6 3.8L12 4l4.4 6.8L21 7l-1.8 11H4.8Z"/><path d="M5.5 21h13"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 1-1 1.7v.4"/><circle cx="12" cy="17" r=".6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.7-3.5 3.7-5.5 7.5-5.5s6.8 2 7.5 5.5"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.4a2.1 2.1 0 0 0 1.5-3.6 2.1 2.1 0 0 1 1.5-3.6H18a3 3 0 0 0 3-3A8.7 8.7 0 0 0 12 3Z"/><circle cx="7.6" cy="10.6" r=".9"/><circle cx="10.6" cy="7" r=".9"/><circle cx="15" cy="8" r=".9"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.6"/><circle cx="8.5" cy="11" r="2"/><path d="M5.6 16c.6-1.6 1.7-2.3 2.9-2.3s2.3.7 2.9 2.3"/><path d="M14 10h4M14 13.5h4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 7 3v5.4c0 4.2-2.9 7.5-7 9.6-4.1-2.1-7-5.4-7-9.6V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6.5 15h3"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h2.5l1.3-2.2h8.4L17.5 8H20a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13" r="3.3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9.5 7V5h5v2"/><path d="m6.5 7 .9 12.2A1.8 1.8 0 0 0 9.2 21h5.6a1.8 1.8 0 0 0 1.8-1.8L17.5 7"/><path d="M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.4"/><path d="m3.8 7 8.2 6 8.2-6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.4"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.5" r=".6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M4 4l16 16"/><path d="M9.9 6.2A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-2.6 3.2"/><path d="M6.4 7.8A16.5 16.5 0 0 0 2.5 12S6 18 12 18a9.3 9.3 0 0 0 4-.9"/><path d="M10.1 10.2a2.8 2.8 0 0 0 3.9 3.9"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.2 9h17.6M3.2 15h17.6"/><path d="M12 3c2.4 2.5 3.7 5.6 3.7 9S14.4 18.5 12 21c-2.4-2.5-3.7-5.6-3.7-9S9.6 5.5 12 3Z"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3.5 13.5 8 18 9.5 13.5 11 12 15.5 10.5 11 6 9.5 10.5 8Z"/><path d="m18.5 14 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/></symbol>
+  <symbol id="i-badge-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.4"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17 4.4-4.4a1.6 1.6 0 0 1 2.2 0l5.4 5.4"/><path d="m14 15 1.8-1.8a1.6 1.6 0 0 1 2.2 0l2.5 2.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6.5L14 18l2.5-6H21"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M9.5 7H17v7.5"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14.5 4H18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3.5"/><path d="m9 16 4-4-4-4"/><path d="M13 12H3"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12Z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 4v5h-5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1.4 1.4"/><path d="M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1.4-1.4"/></symbol>
+</svg>
+
+<div class="bg-glow bg-glow--a"></div>
+<div class="bg-glow bg-glow--b"></div>
+
+<div class="app">
+  <!-- ============ Sidebar ============ -->
+  <aside class="sidebar" id="sidebar" aria-label="ناوبری اصلی">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="icon"><use href="#i-upload"></use></svg>
+      </span>
+      <div>
+        <div class="brand-name">GodUpload</div>
+        <div class="brand-sub">پنل مدیریت حساب</div>
+      </div>
+    </div>
+
+    <nav class="side-nav">
+      <span class="nav-label">عمومی</span>
+      <button type="button" class="nav-item"><svg class="icon"><use href="#i-grid"></use></svg> داشبورد</button>
+      <button type="button" class="nav-item"><svg class="icon"><use href="#i-upload"></use></svg> آپلودها</button>
+      <button type="button" class="nav-item"><svg class="icon"><use href="#i-folder"></use></svg> فایل‌های من</button>
+      <button type="button" class="nav-item"><svg class="icon"><use href="#i-chart"></use></svg> آمار و تحلیل</button>
+
+      <span class="nav-label">حساب</span>
+      <button type="button" class="nav-item" data-go-subscription>
+        <svg class="icon"><use href="#i-crown"></use></svg> اشتراک من
+        <span class="nav-badge">Pro</span>
+      </button>
+      <button type="button" class="nav-item is-active" aria-current="page">
+        <svg class="icon"><use href="#i-settings"></use></svg> تنظیمات حساب
+      </button>
+      <button type="button" class="nav-item"><svg class="icon"><use href="#i-help"></use></svg> پشتیبانی</button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button type="button" class="user-card" data-toast-demo>
+        <span class="avatar avatar--sm" aria-hidden="true">آر</span>
+        <span class="user-card-copy">
+          <span class="user-card-name">آرمین رضایی</span>
+          <span class="user-card-plan"><svg class="icon"><use href="#i-crown"></use></svg> اشتراک Pro</span>
+        </span>
+        <svg class="icon icon--sm" style="color:var(--text-3)"><use href="#i-chevron"></use></svg>
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <!-- ============ Main ============ -->
+  <div class="main">
+    <header class="topbar">
+      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="sidebar">
+        <svg class="icon"><use href="#i-menu"></use></svg>
+      </button>
+
+      <nav class="crumbs" aria-label="مسیر صفحه">
+        <span>حساب کاربری</span>
+        <span class="sep">/</span>
+        <strong>تنظیمات</strong>
+      </nav>
+
+      <div class="topbar-spacer"></div>
+
+      <div class="topbar-actions">
+        <span class="pill pill-demo" title="این صفحه یک نسخه نمایشی است">
+          <svg class="icon"><use href="#i-info"></use></svg> حالت نمایشی
+        </span>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="تغییر پوسته" title="تغییر پوسته">
+          <svg class="icon" id="themeIconSun"><use href="#i-sun"></use></svg>
+          <svg class="icon" id="themeIconMoon" hidden><use href="#i-moon"></use></svg>
+        </button>
+        <button type="button" class="icon-btn" aria-label="اعلان‌ها" data-toast-demo>
+          <svg class="icon"><use href="#i-bell"></use></svg>
+          <span class="dot"></span>
+        </button>
+        <span class="topbar-divider"></span>
+        <button type="button" class="topbar-user" data-toast-demo aria-label="حساب کاربری آرمین رضایی">
+          <span class="avatar avatar--xs" aria-hidden="true">آر</span>
+          <span class="topbar-user-name">آرمین رضایی</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace" id="workspace">
+      <div class="page-head">
+        <div>
+          <div class="page-eyebrow"><span class="eyebrow-dot"></span> حساب کاربری</div>
+          <h1>تنظیمات حساب</h1>
+          <p>پروفایل عمومی، ظاهر پروفایل و امنیت حساب خود را مدیریت کنید.</p>
+        </div>
+        <div class="page-meta">
+          <span class="pill pill-demo"><svg class="icon"><use href="#i-sparkles"></use></svg> داده‌های نمونه</span>
+          <span class="pill pill-dirty" id="dirtyPill" hidden><span class="dot"></span> تغییرات ذخیره‌نشده</span>
+        </div>
+      </div>
+
+      <div class="demo-note" role="note">
+        <svg class="icon"><use href="#i-info"></use></svg>
+        <p>این صفحه در <strong>حالت نمایشی</strong> اجرا می‌شود؛ داده‌ها فقط در همین مرورگر نگه داشته می‌شوند، هیچ درخواستی به سرور ارسال نمی‌شود و رمزهای عبور جایی ذخیره نمی‌شوند.</p>
+      </div>
+
+      <div class="settings-layout">
+        <!-- ============ Settings nav ============ -->
+        <nav class="settings-nav card" role="tablist" aria-label="بخش‌های تنظیمات" aria-orientation="vertical">
+          <span class="settings-nav-label">تنظیمات حساب</span>
+
+          <button type="button" class="settings-link is-active" role="tab" id="tab-profile" aria-selected="true" aria-controls="panel-profile" data-tab="profile">
+            <span class="link-icon"><svg class="icon"><use href="#i-user"></use></svg></span>
+            <span class="settings-link-copy">
+              <span class="settings-link-title">اطلاعات پروفایل</span>
+              <span class="settings-link-sub">نام، بیو و آواتار</span>
+            </span>
+          </button>
+
+          <button type="button" class="settings-link" role="tab" id="tab-appearance" aria-selected="false" aria-controls="panel-appearance" data-tab="appearance" tabindex="-1">
+            <span class="link-icon"><svg class="icon"><use href="#i-palette"></use></svg></span>
+            <span class="settings-link-copy">
+              <span class="settings-link-title">ظاهر پروفایل</span>
+              <span class="settings-link-sub">قاب، رنگ و نشان‌ها</span>
+            </span>
+          </button>
+
+          <button type="button" class="settings-link" role="tab" id="tab-account" aria-selected="false" aria-controls="panel-account" data-tab="account" tabindex="-1">
+            <span class="link-icon"><svg class="icon"><use href="#i-id"></use></svg></span>
+            <span class="settings-link-copy">
+              <span class="settings-link-title">اطلاعات حساب</span>
+              <span class="settings-link-sub">ایمیل و نوع حساب</span>
+            </span>
+          </button>
+
+          <button type="button" class="settings-link" role="tab" id="tab-security" aria-selected="false" aria-controls="panel-security" data-tab="security" tabindex="-1">
+            <span class="link-icon"><svg class="icon"><use href="#i-shield"></use></svg></span>
+            <span class="settings-link-copy">
+              <span class="settings-link-title">امنیت حساب</span>
+              <span class="settings-link-sub">رمز عبور</span>
+            </span>
+          </button>
+
+          <button type="button" class="settings-link" role="tab" id="tab-subscription" aria-selected="false" aria-controls="panel-subscription" data-tab="subscription" tabindex="-1">
+            <span class="link-icon"><svg class="icon"><use href="#i-card"></use></svg></span>
+            <span class="settings-link-copy">
+              <span class="settings-link-title">اشتراک من</span>
+              <span class="settings-link-sub">پلن و مصرف</span>
+            </span>
+          </button>
+        </nav>
+
+        <!-- ============ Panels ============ -->
+        <div class="panels">
+
+          <!-- =====================================================
+               PROFILE
+               ===================================================== -->
+          <section class="panel" id="panel-profile" data-panel="profile" role="tabpanel" aria-labelledby="tab-profile">
+            <div class="panel-head">
+              <h2>اطلاعات پروفایل</h2>
+              <p>نام نمایشی، نام کاربری، بیوگرافی و آواتار خود را مدیریت کنید.</p>
+            </div>
+
+            <div class="profile-layout">
+              <div class="stack">
+                <!-- Avatar -->
+                <section class="card avatar-card" id="avatarCard">
+                  <div class="card-head">
+                    <div>
+                      <h2 class="card-title">آواتار شما</h2>
+                      <p class="card-sub">تصویری که در پروفایل عمومی نمایش داده می‌شود.</p>
+                    </div>
+                    <span class="pill pill-muted"><svg class="icon"><use href="#i-image"></use></svg> PNG · JPG · WebP</span>
+                  </div>
+
+                  <div class="avatar-editor">
+                    <div class="avatar-frame avatar-frame--lg" data-frame>
+                      <div class="avatar avatar--lg" data-avatar>
+                        <img data-avatar-img alt="پیش‌نمایش آواتار" hidden>
+                        <span data-avatar-initials>آر</span>
+                      </div>
+                    </div>
+                    <div class="avatar-copy">
+                      <div class="avatar-actions">
+                        <button type="button" class="btn btn-ghost btn-sm" id="avatarPick">
+                          <svg class="icon icon--sm"><use href="#i-upload"></use></svg> انتخاب تصویر
+                        </button>
+                        <button type="button" class="btn btn-subtle btn-sm" id="avatarRemove" disabled>
+                          <svg class="icon icon--sm"><use href="#i-trash"></use></svg> حذف
+                        </button>
+                      </div>
+                      <p class="avatar-meta" id="avatarFileMeta">بدون تصویر سفارشی</p>
+                      <p class="avatar-hint">تصویر را اینجا رها کنید یا انتخاب کنید. حداکثر ۲ مگابایت.</p>
+                      <p class="field-error" id="avatarError" role="alert" hidden>
+                        <svg class="icon"><use href="#i-alert"></use></svg>
+                        <span id="avatarErrorText"></span>
+                      </p>
+                      <div class="progress" id="avatarProgress" hidden>
+                        <div class="progress-track"><div class="progress-bar" id="avatarProgressBar"></div></div>
+                        <span class="progress-text" id="avatarProgressText">در حال بارگذاری…</span>
+                      </div>
+                    </div>
+                  </div>
+                  <input type="file" id="avatarInput" accept="image/jpeg,image/png,image/webp" hidden>
+                  <p class="demo-hint"><svg class="icon"><use href="#i-info"></use></svg> بارگذاری تصویر در حالت نمایشی شبیه‌سازی می‌شود و فایلی ارسال نمی‌شود.</p>
+                </section>
+
+                <!-- Public info -->
+                <section class="card">
+                  <div class="card-head">
+                    <div>
+                      <h2 class="card-title"><svg class="icon"><use href="#i-globe"></use></svg> اطلاعات عمومی</h2>
+                      <p class="card-sub">این اطلاعات در پروفایل عمومی شما قابل مشاهده است.</p>
+                    </div>
+                    <span class="pill pill-public">عمومی</span>
+                  </div>
+
+                  <div class="field-grid">
+                    <div class="field" data-field="displayName">
+                      <label class="field-label" for="displayName">نام نمایشی <span class="req">*</span></label>
+                      <div class="input-wrap">
+                        <svg class="icon"><use href="#i-user"></use></svg>
+                        <input class="input" id="displayName" type="text" maxlength="40" autocomplete="name"
+                               value="آرمین رضایی" aria-describedby="displayNameHint displayNameCount displayNameError">
+                      </div>
+                      <div class="field-meta">
+                        <span class="field-hint" id="displayNameHint">در پروفایل عمومی نمایش داده می‌شود.</span>
+                        <span class="counter" id="displayNameCount" aria-live="polite">۶ / ۴۰</span>
+                      </div>
+                      <p class="field-error" id="displayNameError" role="alert" hidden>
+                        <svg class="icon"><use href="#i-alert"></use></svg>
+                        <span></span>
+                      </p>
+                    </div>
+
+                    <div class="field">
+                      <label class="field-label" for="username">نام کاربری <svg class="icon"><use href="#i-lock"></use></svg></label>
+                      <div class="input-wrap">
+                        <svg class="icon"><use href="#i-link"></use></svg>
+                        <input class="input" id="username" type="text" value="armin_dev" dir="ltr" readonly
+                               aria-describedby="usernameHint" style="text-align:left">
+                      </div>
+                      <div class="field-meta">
+                        <span class="field-hint" id="usernameHint">نام کاربری قابل تغییر نیست.</span>
+                      </div>
+                    </div>
+
+                    <div class="field field--full" data-field="bio">
+                      <label class="field-label" for="bio">بیوگرافی</label>
+                      <textarea class="textarea" id="bio" maxlength="160" aria-describedby="bioHint bioCount bioError">طراح محصول و عاشق ساخت رابط‌های کاربری مینیمال. سازندهٔ GodUpload.</textarea>
+                      <div class="field-meta">
+                        <span class="field-hint" id="bioHint">یک توضیح کوتاه درباره خودتان؛ حداکثر ۱۶۰ نویسه.</span>
+                        <span class="counter" id="bioCount" aria-live="polite">۰ / ۱۶۰</span>
+                      </div>
+                      <p class="field-error" id="bioError" role="alert" hidden>
+                        <svg class="icon"><use href="#i-alert"></use></svg>
+                        <span></span>
+                      </p>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Private info -->
+                <section class="card">
+                  <div class="card-head">
+                    <div>
+                      <h2 class="card-title"><svg class="icon"><use href="#i-lock"></use></svg> اطلاعات خصوصی</h2>
+                      <p class="card-sub">این اطلاعات فقط برای شما قابل مشاهده است.</p>
+                    </div>
+                    <span class="pill pill-private">خصوصی</span>
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="email">ایمیل حساب <svg class="icon"><use href="#i-lock"></use></svg></label>
+                    <div class="input-wrap">
+                      <svg class="icon"><use href="#i-mail"></use></svg>
+                      <input class="input" id="email" type="email" value="armin@example.com" dir="ltr" readonly
+                             aria-describedby="emailHint" style="text-align:left">
+                    </div>
+                    <div class="field-meta">
+                      <span class="field-hint" id="emailHint">ایمیل فقط از طریق پشتیبانی قابل تغییر است و هرگز در پروفایل عمومی نمایش داده نمی‌شود.</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <!-- Live preview -->
+              <aside class="preview-col" aria-label="پیش‌نمایش پروفایل">
+                <div class="card preview-card" data-preview-card>
+                  <div class="preview-cover" data-preview="cover">
+                    <span class="preview-live"><span class="live-dot"></span> پیش‌نمایش زنده</span>
+                  </div>
+                  <div class="preview-body">
+                    <div class="preview-avatar-row">
+                      <div class="avatar-frame" data-frame>
+                        <div class="avatar avatar--md" data-avatar>
+                          <img data-avatar-img alt="آواتار در پروفایل عمومی" hidden>
+                          <span data-avatar-initials>آر</span>
+                        </div>
+                      </div>
+                      <span class="pill preview-visibility"><svg class="icon"><use href="#i-globe"></use></svg> عمومی</span>
+                    </div>
+                    <h3 class="preview-name" data-preview="name">آرمین رضایی</h3>
+                    <p class="preview-username" dir="ltr" data-preview="username">@armin_dev</p>
+                    <p class="preview-bio" data-preview="bio">طراح محصول و عاشق ساخت رابط‌های کاربری مینیمال. سازندهٔ GodUpload.</p>
+                    <div class="preview-badges">
+                      <span class="pill pill-pro" data-preview="proBadge"><svg class="icon"><use href="#i-crown"></use></svg> Pro</span>
+                      <span class="pill pill-verified" data-preview="verified"><svg class="icon"><use href="#i-badge-check"></use></svg> تأیید شده</span>
+                    </div>
+                    <div class="preview-meta"><svg class="icon"><use href="#i-calendar"></use></svg> عضو از اردیبهشت ۱۴۰۳</div>
+                    <button type="button" class="btn btn-ghost btn-block" data-toast-demo>
+                      <svg class="icon icon--sm"><use href="#i-arrow-up-right"></use></svg> مشاهده پروفایل عمومی
+                    </button>
+                  </div>
+                </div>
+                <p class="preview-note">
+                  <svg class="icon"><use href="#i-info"></use></svg>
+                  پیش‌نمایش فقط در مرورگر شما به‌روزرسانی می‌شود و تا زمان ذخیره، پروفایل عمومی تغییری نمی‌کند.
+                </p>
+              </aside>
+            </div>
+          </section>
+
+          <!-- =====================================================
+               APPEARANCE
+               ===================================================== -->
+          <section class="panel" id="panel-appearance" data-panel="appearance" role="tabpanel" aria-labelledby="tab-appearance" hidden>
+            <div class="panel-head">
+              <h2>ظاهر پروفایل</h2>
+              <p>قاب آواتار، رنگ لهجه و نشان‌های پروفایل خود را شخصی‌سازی کنید.</p>
+            </div>
+
+            <div class="appearance-layout">
+              <div class="stack">
+                <section class="card">
+                  <div class="card-head">
+                    <div>
+                      <h2 class="card-title"><svg class="icon"><use href="#i-sparkles"></use></svg> قاب آواتار</h2>
+                      <p class="card-sub">قاب دور آواتار شما در پروفایل عمومی.</p>
+                    </div>
+                    <span class="pill pill-pro"><svg class="icon"><use href="#i-crown"></use></svg> Pro</span>
+                  </div>
+
+                  <div class="frame-grid" id="frameGrid" role="group" aria-label="انتخاب قاب آواتار">
+                    <button type="button" class="frame-option" data-frame-option="none" aria-pressed="false">
+                      <span class="frame-swatch frame-none"><svg class="icon"><use href="#i-x"></use></svg></span>
+                      <span class="frame-option-label">بدون قاب</span>
+                    </button>
+                    <button type="button" class="frame-option" data-frame-option="soft" aria-pressed="false">
+                      <span class="frame-swatch frame-soft"></span>
+                      <span class="frame-option-label">ساده</span>
+                    </button>
+                    <button type="button" class="frame-option is-selected" data-frame-option="gradient" aria-pressed="true">
+                      <span class="frame-swatch frame-gradient"></span>
+                      <span class="frame-option-label">گرادیانی</span>
+                    </button>
+                    <button type="button" class="frame-option" data-frame-option="gold" aria-pressed="false">
+                      <span class="frame-swatch frame-gold"></span>
+                      <span class="frame-option-label">طلایی</span>
+                    </button>
+                    <button type="button" class="frame-option is-locked" data-frame-option="galaxy" aria-pressed="false" data-locked="true">
+                      <span class="frame-swatch frame-galaxy"><svg class="icon"><use href="#i-lock"></use></svg></span>
+                      <span class="frame-option-label">کهکشانی <span class="pill pill-plus">Pro+</span></span>
+                    </button>
+                  </div>
+
+                  <div class="setting-block">
+                    <div class="setting-title">
+                      <span>رنگ قاب</span>
+                      <small id="frameColorHint">فقط برای قاب ساده و گرادیانی</small>
+                    </div>
+                    <div class="swatch-group" id="frameColorGroup" role="group" aria-label="رنگ قاب">
+                      <button type="button" class="swatch" data-frame-color="#8B5CF6" style="background:#8B5CF6" aria-label="بنفش" aria-pressed="true"><svg class="icon"><use href="#i-check"></use></svg></button>
+                      <button type="button" class="swatch" data-frame-color="#38BDF8" style="background:#38BDF8" aria-label="آبی" aria-pressed="false"><svg class="icon"><use href="#i-check"></use></svg></button>
+                      <button type="button" class="swatch" data-frame-color="#34D399" style="background:#34D399" aria-label="سبز" aria-pressed="false"><svg class="icon"><use href="#i-check"></use></svg></button>
+                      <button type="button" class="swatch" data-frame-color="#F472B6" style="background:#F472B6" aria-label="صورتی" aria-pressed="false"><svg class="icon"><use href="#i-check"></use></svg></button>
+                      <button type="button" class="swatch" data-frame-color="#FB923C" style="background:#FB923C" aria-label="نارنجی" aria-pressed="false"><svg class="icon"><use href="#i-check"></use></svg></button>
+                      <button type="button" class="swatch" data-frame-color="#E5E7EB" style="background:#E5E7EB" aria-label="نقره‌ای" aria-pressed="false"><svg class="icon" style="color:#111"><use href="#i-check"></use></svg></button>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="card">
+                  <div class="card-head">
+                    <div>
+                      <h2 class="card-title"><svg class="icon"><use href="#i-palette"></use></svg> رنگ لهجه پروفایل</h2>
+                      <p class="card-sub">این رنگ در عناصر پروفایل عمومی شما استفاده می‌شود.</p>
+                    </div>
+                  </div>
+                  <div class="swatch-group" id="accentGroup" role="group" aria-label="رنگ لهجه پروفایل">
+                    <button type="button" class="swatch" data-accent="#8B5CF6" style="background:#8B5CF6" aria-label="بنفش" aria-pressed="true"><svg class="icon"><use href="#i-check"></use></svg></button>
+                    <button type="button" class="swatch" data-accent="#38BDF8" style="background:#38BDF8" aria-label="آبی" aria-pressed="false"><svg class="icon"><use href="#i-check"></use></svg></button>
+                    <button type="button" class="swatch" data-accent="#34D399" style="background:#34D399" aria-label="سبز" aria-pressed="false"><svg class="icon"><use href="#i-check"></use></svg></button>
+                    <button type="button" class="swatch" data-accent="#F472B6" style="background:#F472B6" aria-label="صورتی" aria-pressed="false"><svg class="icon"><use href="#i-check"></use></svg></button>
+                    <button type="button" class="swatch" data-accent="#FB923C" style="background:#FB923C" aria-label="نارنجی" aria-pressed="false"><svg class="icon"><use href="#i-check"></use></svg></button>
+                    <button type="button" class="swatch" data-accent="#F87171" style="background:#F87171" aria-label="قرمز" aria-pressed="false"><svg class="icon"><use href="#i-check"></use></svg></button>
+                  </div>
+                </section>
+
+                <section class="card">
+                  <div class="card-head">
+                    <div>
+                      <h2 class="card-title"><svg class="icon"><use href="#i-badge-check"></use></svg> نشان‌ها</h2>
+                      <p class="card-sub">نشان‌های نمایش‌داده‌شده در پروفایل عمومی.</p>
+                    </div>
+                  </div>
+
+                  <label class="switch-row">
+                    <span class="switch-copy">
+                      <strong>نشان Pro</strong>
+                      <small>نمایش نشان اشتراک Pro در کنار نام شما.</small>
+                    </span>
+                    <span class="switch">
+                      <input type="checkbox" id="togglePro" checked aria-label="نمایش نشان Pro">
+                      <span class="switch-ui"></span>
+                    </span>
+                  </label>
+
+                  <div class="setting-block">
+                    <div class="locked-row">
+                      <span class="locked-icon"><svg class="icon"><use href="#i-badge-check"></use></svg></span>
+                      <span class="locked-copy">
+                        <strong>نشان تأیید شده</strong>
+                        <small>نشان تأیید فقط توسط تیم GodUpload اعطا می‌شود و قابل ویرایش نیست.</small>
+                      </span>
+                      <button type="button" class="link-btn" data-go-subscription>اطلاعات بیشتر <svg class="icon"><use href="#i-arrow-up-right"></use></svg></button>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="card">
+                  <div class="card-head">
+                    <div>
+                      <h2 class="card-title"><svg class="icon"><use href="#i-zap"></use></svg> جلوه‌های ظاهری</h2>
+                      <p class="card-sub">جلوه‌های ملایم و بدون انیمیشن مداوم.</p>
+                    </div>
+                  </div>
+
+                  <label class="switch-row">
+                    <span class="switch-copy">
+                      <strong>درخشش قاب</strong>
+                      <small>هاله‌ای ملایم دور قاب آواتار.</small>
+                    </span>
+                    <span class="switch">
+                      <input type="checkbox" id="toggleGlow" checked aria-label="درخشش قاب">
+                      <span class="switch-ui"></span>
+                    </span>
+                  </label>
+
+                  <label class="switch-row">
+                    <span class="switch-copy">
+                      <strong>پس‌زمینه گرادیانی</strong>
+                      <small>پس‌زمینه رنگی برای سربرگ پروفایل.</small>
+                    </span>
+                    <span class="switch">
+                      <input type="checkbox" id="toggleCover" checked aria-label="پس‌زمینه گرادیانی">
+                      <span class="switch-ui"></span>
+                    </span>
+                  </label>
+                </section>
+              </div>
+
+              <!-- Appearance preview -->
+              <aside class="preview-col" aria-label="پیش‌نمایش ظاهر پروفایل">
+                <div class="card preview-card" data-preview-card>
+                  <div class="preview-cover" data-preview="cover">
+                    <span class="preview-live"><span class="live-dot"></span> پیش‌نمایش زنده</span>
+                  </div>
+                  <div class="preview-body">
+                    <div class="preview-avatar-row">
+                      <div class="avatar-frame" data-frame>
+                        <div class="avatar avatar--md" data-avatar>
+                          <img data-avatar-img alt="آواتار در پروفایل عمومی" hidden>
+                          <span data-avatar-initials>آر</span>
+                        </div>
+                      </div>
+                      <span class="pill preview-visibility"><svg class="icon"><use href="#i-globe"></use></svg> عمومی</span>
+                    </div>
+                    <h3 class="preview-name" data-preview="name">آرمین رضایی</h3>
+                    <p class="preview-username" dir="ltr" data-preview="username">@armin_dev</p>
+                    <p class="preview-bio" data-preview="bio">طراح محصول و عاشق ساخت رابط‌های کاربری مینیمال. سازندهٔ GodUpload.</p>
+                    <div class="preview-badges">
+                      <span class="pill pill-pro" data-preview="proBadge"><svg class="icon"><use href="#i-crown"></use></svg> Pro</span>
+                      <span class="pill pill-verified" data-preview="verified"><svg class="icon"><use href="#i-badge-check"></use></svg> تأیید شده</span>
+                    </div>
+                    <div class="preview-meta"><svg class="icon"><use href="#i-calendar"></use></svg> عضو از اردیبهشت ۱۴۰۳</div>
+                    <button type="button" class="btn btn-ghost btn-block" data-toast-demo>
+                      <svg class="icon icon--sm"><use href="#i-arrow-up-right"></use></svg> مشاهده پروفایل عمومی
+                    </button>
+                  </div>
+                </div>
+                <p class="preview-note">
+                  <svg class="icon"><use href="#i-info"></use></svg>
+                  تغییرات ظاهری فقط پس از ذخیره روی پروفایل عمومی اعمال می‌شود.
+                </p>
+              </aside>
+            </div>
+          </section>
+
+          <!-- =====================================================
+               ACCOUNT
+               ===================================================== -->
+          <section class="panel" id="panel-account" data-panel="account" role="tabpanel" aria-labelledby="tab-account" hidden>
+            <div class="panel-head">
+              <h2>اطلاعات حساب</h2>
+              <p>اطلاعات خصوصی حساب شما. این مقادیر فقط برای شما قابل مشاهده هستند.</p>
+            </div>
+
+            <div class="bento">
+              <article class="card info-card span-6">
+                <span class="info-icon"><svg class="icon"><use href="#i-mail"></use></svg></span>
+                <div class="info-body">
+                  <span class="info-label">ایمیل حساب <span class="pill pill-private">خصوصی</span></span>
+                  <span class="info-value" dir="ltr" style="text-align:right">armin@example.com</span>
+                  <span class="info-hint">برای تغییر ایمیل با پشتیبانی در تماس باشید.</span>
+                </div>
+                <button type="button" class="icon-btn" id="copyEmail" aria-label="کپی ایمیل حساب" title="کپی ایمیل">
+                  <svg class="icon"><use href="#i-copy"></use></svg>
+                </button>
+              </article>
+
+              <article class="card info-card span-3">
+                <span class="info-icon"><svg class="icon"><use href="#i-id"></use></svg></span>
+                <div class="info-body">
+                  <span class="info-label">شناسه حساب</span>
+                  <span class="info-value info-value--mono" dir="ltr" style="text-align:right">GU-84219</span>
+                  <span class="info-hint">شناسه یکتای حساب</span>
+                </div>
+              </article>
+
+              <article class="card info-card span-3">
+                <span class="info-icon"><svg class="icon"><use href="#i-calendar"></use></svg></span>
+                <div class="info-body">
+                  <span class="info-label">تاریخ عضویت</span>
+                  <span class="info-value">۱۸ اردیبهشت ۱۴۰۳</span>
+                  <span class="info-hint">۴۹۶ روز همراه GodUpload</span>
+                </div>
+              </article>
+
+              <article class="card info-card span-4">
+                <span class="info-icon"><svg class="icon"><use href="#i-activity"></use></svg></span>
+                <div class="info-body">
+                  <span class="info-label">وضعیت حساب</span>
+                  <span class="status-line"><span class="status-dot"></span> فعال</span>
+                  <span class="info-hint">حساب شما در وضعیت عادی است.</span>
+                </div>
+              </article>
+
+              <article class="card info-card span-4">
+                <span class="info-icon"><svg class="icon"><use href="#i-user"></use></svg></span>
+                <div class="info-body">
+                  <span class="info-label">نوع حساب</span>
+                  <span class="info-value">حرفه‌ای (Pro)</span>
+                  <span class="info-hint">دسترسی به امکانات ویژه پروفایل</span>
+                </div>
+              </article>
+
+              <article class="card info-card span-4">
+                <span class="info-icon"><svg class="icon"><use href="#i-crown"></use></svg></span>
+                <div class="info-body">
+                  <span class="info-label">اشتراک فعلی</span>
+                  <span class="info-value">Pro</span>
+                  <span class="info-hint">تمدید در ۱۸ اردیبهشت ۱۴۰۴</span>
+                </div>
+              </article>
+
+              <div class="card span-12 privacy-note">
+                <svg class="icon"><use href="#i-lock"></use></svg>
+                <p><strong>این اطلاعات خصوصی است.</strong> ایمیل، شناسه حساب، نوع اشتراک و وضعیت حساب هرگز در پروفایل عمومی شما نمایش داده نمی‌شوند.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- =====================================================
+               SECURITY
+               ===================================================== -->
+          <section class="panel" id="panel-security" data-panel="security" role="tabpanel" aria-labelledby="tab-security" hidden>
+            <div class="panel-head">
+              <h2>امنیت حساب</h2>
+              <p>رمز عبور حساب خود را به‌روزرسانی کنید.</p>
+            </div>
+
+            <div class="security-layout">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title"><svg class="icon"><use href="#i-shield"></use></svg> تغییر رمز عبور</h2>
+                    <p class="card-sub">برای امنیت بیشتر، از رمزی یکتا و قوی استفاده کنید.</p>
+                  </div>
+                </div>
+
+                <form id="pwForm" novalidate>
+                  <div class="field">
+                    <label class="field-label" for="currentPassword">رمز عبور فعلی <span class="req">*</span></label>
+                    <div class="input-wrap pw-field">
+                      <svg class="icon"><use href="#i-lock"></use></svg>
+                      <input class="input" id="currentPassword" type="password" autocomplete="current-password"
+                             aria-describedby="currentPasswordError">
+                      <button type="button" class="pw-toggle" data-pw-toggle="currentPassword" aria-label="نمایش رمز" aria-pressed="false">
+                        <svg class="icon" data-eye><use href="#i-eye"></use></svg>
+                        <svg class="icon" data-eye-off hidden><use href="#i-eye-off"></use></svg>
+                      </button>
+                    </div>
+                    <p class="field-error" id="currentPasswordError" role="alert" hidden>
+                      <svg class="icon"><use href="#i-alert"></use></svg><span></span>
+                    </p>
+                  </div>
+
+                  <div class="field" style="margin-top:14px">
+                    <label class="field-label" for="newPassword">رمز عبور جدید <span class="req">*</span></label>
+                    <div class="input-wrap pw-field">
+                      <svg class="icon"><use href="#i-lock"></use></svg>
+                      <input class="input" id="newPassword" type="password" autocomplete="new-password"
+                             aria-describedby="newPasswordError pwStrength reqList">
+                      <button type="button" class="pw-toggle" data-pw-toggle="newPassword" aria-label="نمایش رمز" aria-pressed="false">
+                        <svg class="icon" data-eye><use href="#i-eye"></use></svg>
+                        <svg class="icon" data-eye-off hidden><use href="#i-eye-off"></use></svg>
+                      </button>
+                    </div>
+                    <p class="field-error" id="newPasswordError" role="alert" hidden>
+                      <svg class="icon"><use href="#i-alert"></use></svg><span></span>
+                    </p>
+
+                    <div class="strength" id="pwStrength" data-level="0">
+                      <div class="strength-head">
+                        <span class="strength-label">قدرت رمز: <strong id="pwStrengthLabel">—</strong></span>
+                      </div>
+                      <div class="strength-track" aria-hidden="true">
+                        <span class="strength-seg"></span><span class="strength-seg"></span>
+                        <span class="strength-seg"></span><span class="strength-seg"></span>
+                      </div>
+                      <ul class="req-list" id="reqList">
+                        <li class="req-item" data-req="len"><span class="req-mark"><svg class="icon"><use href="#i-check"></use></svg></span> حداقل ۸ نویسه</li>
+                        <li class="req-item" data-req="case"><span class="req-mark"><svg class="icon"><use href="#i-check"></use></svg></span> حرف بزرگ و کوچک</li>
+                        <li class="req-item" data-req="num"><span class="req-mark"><svg class="icon"><use href="#i-check"></use></svg></span> حداقل یک عدد</li>
+                        <li class="req-item" data-req="sym"><span class="req-mark"><svg class="icon"><use href="#i-check"></use></svg></span> حداقل یک نماد</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="field" style="margin-top:14px">
+                    <label class="field-label" for="confirmPassword">تکرار رمز عبور جدید <span class="req">*</span></label>
+                    <div class="input-wrap pw-field">
+                      <svg class="icon"><use href="#i-lock"></use></svg>
+                      <input class="input" id="confirmPassword" type="password" autocomplete="new-password"
+                             aria-describedby="confirmPasswordError matchHint">
+                      <button type="button" class="pw-toggle" data-pw-toggle="confirmPassword" aria-label="نمایش رمز" aria-pressed="false">
+                        <svg class="icon" data-eye><use href="#i-eye"></use></svg>
+                        <svg class="icon" data-eye-off hidden><use href="#i-eye-off"></use></svg>
+                      </button>
+                    </div>
+                    <p class="match-hint" id="matchHint" hidden>
+                      <svg class="icon"><use href="#i-check-circle"></use></svg><span>تکرار رمز مطابقت دارد.</span>
+                    </p>
+                    <p class="field-error" id="confirmPasswordError" role="alert" hidden>
+                      <svg class="icon"><use href="#i-alert"></use></svg><span></span>
+                    </p>
+                  </div>
+
+                  <div class="pw-actions">
+                    <p class="field-hint">در حالت نمایشی، رمزها ارسال یا ذخیره نمی‌شوند.</p>
+                    <button type="submit" class="btn btn-primary" id="pwSubmit">
+                      <span class="spinner" aria-hidden="true"></span>
+                      <svg class="icon btn-icon"><use href="#i-shield"></use></svg>
+                      <span class="btn-label" id="pwSubmitLabel">به‌روزرسانی رمز عبور</span>
+                    </button>
+                  </div>
+                </form>
+              </section>
+
+              <aside class="card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title"><svg class="icon"><use href="#i-info"></use></svg> نکات امنیتی</h2>
+                    <p class="card-sub">برای محافظت بهتر از حساب خود.</p>
+                  </div>
+                </div>
+
+                <ul class="advice-list">
+                  <li class="advice-item">
+                    <span class="advice-icon"><svg class="icon"><use href="#i-lock"></use></svg></span>
+                    <div>
+                      <strong>رمز یکتا انتخاب کنید</strong>
+                      <span>از رمز عبور سایر حساب‌های خود استفاده نکنید.</span>
+                    </div>
+                  </li>
+                  <li class="advice-item">
+                    <span class="advice-icon"><svg class="icon"><use href="#i-shield"></use></svg></span>
+                    <div>
+                      <strong>رمز را محرمانه نگه دارید</strong>
+                      <span>رمز عبور خود را با هیچ‌کس به اشتراک نگذارید.</span>
+                    </div>
+                  </li>
+                  <li class="advice-item">
+                    <span class="advice-icon"><svg class="icon"><use href="#i-refresh"></use></svg></span>
+                    <div>
+                      <strong>به‌صورت دوره‌ای تغییر دهید</strong>
+                      <span>هر چند ماه یک‌بار رمز عبور خود را به‌روزرسانی کنید.</span>
+                    </div>
+                  </li>
+                </ul>
+
+                <div class="security-note">
+                  <svg class="icon"><use href="#i-info"></use></svg>
+                  <span>این فرم در حالت نمایشی هیچ درخواستی ارسال نمی‌کند و رمزهای واردشده در حافظه محلی ذخیره نمی‌شوند.</span>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- =====================================================
+               SUBSCRIPTION
+               ===================================================== -->
+          <section class="panel" id="panel-subscription" data-panel="subscription" role="tabpanel" aria-labelledby="tab-subscription" hidden>
+            <div class="panel-head">
+              <h2>اشتراک من</h2>
+              <p>جزئیات پلن فعلی و میزان مصرف حساب شما.</p>
+            </div>
+
+            <div class="subscription-layout">
+              <section class="card plan-card">
+                <div class="plan-top">
+                  <div class="plan-name">
+                    <span class="plan-crown"><svg class="icon"><use href="#i-crown"></use></svg></span>
+                    <div>
+                      <h2 class="plan-title">اشتراک Pro</h2>
+                      <p class="plan-sub">پلن حرفه‌ای GodUpload</p>
+                    </div>
+                  </div>
+                  <span class="pill pill-success"><span class="status-dot"></span> فعال</span>
+                </div>
+
+                <div class="plan-price">
+                  <strong>۲۹۰٬۰۰۰</strong>
+                  <span>تومان / ماهانه</span>
+                </div>
+                <div class="plan-renewal">
+                  <svg class="icon"><use href="#i-calendar"></use></svg>
+                  تمدید بعدی: ۱۸ اردیبهشت ۱۴۰۴
+                </div>
+
+                <ul class="plan-features">
+                  <li><svg class="icon"><use href="#i-check"></use></svg> ۱۰۰ گیگابایت فضای ذخیره‌سازی</li>
+                  <li><svg class="icon"><use href="#i-check"></use></svg> آپلود بدون محدودیت حجم فایل</li>
+                  <li><svg class="icon"><use href="#i-check"></use></svg> قاب‌های ویژه پروفایل</li>
+                  <li><svg class="icon"><use href="#i-check"></use></svg> نشان Pro در پروفایل</li>
+                  <li><svg class="icon"><use href="#i-check"></use></svg> پشتیبانی اولویت‌دار</li>
+                  <li><svg class="icon"><use href="#i-check"></use></svg> آمار پیشرفته آپلود</li>
+                </ul>
+
+                <div class="plan-actions">
+                  <button type="button" class="btn btn-primary" data-toast-demo>
+                    <svg class="icon"><use href="#i-card"></use></svg> مدیریت اشتراک
+                  </button>
+                  <button type="button" class="btn btn-ghost" data-toast-demo>
+                    <svg class="icon"><use href="#i-arrow-up-right"></use></svg> مشاهده پلن‌ها
+                  </button>
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title"><svg class="icon"><use href="#i-database"></use></svg> مصرف حساب</h2>
+                    <p class="card-sub">در دوره فعلی اشتراک.</p>
+                  </div>
+                </div>
+
+                <div class="usage-list">
+                  <div>
+                    <div class="usage-head">
+                      <span>فضای ذخیره‌سازی</span>
+                      <strong>۶۴ از ۱۰۰ گیگابایت</strong>
+                    </div>
+                    <div class="usage-track"><div class="usage-fill" style="width:64%"></div></div>
+                    <p class="usage-hint">۳۶ گیگابایت باقی مانده است.</p>
+                  </div>
+                  <div>
+                    <div class="usage-head">
+                      <span>آپلود این ماه</span>
+                      <strong>۴۲ از ۲۰۰ فایل</strong>
+                    </div>
+                    <div class="usage-track"><div class="usage-fill" style="width:21%"></div></div>
+                    <p class="usage-hint">سهمیه ماهانه شما تا پایان دوره کافی است.</p>
+                  </div>
+                  <div>
+                    <div class="usage-head">
+                      <span>پهنای باند دانلود</span>
+                      <strong>۷۸ از ۲۰۰ گیگابایت</strong>
+                    </div>
+                    <div class="usage-track"><div class="usage-fill is-warn" style="width:39%"></div></div>
+                    <p class="usage-hint">مصرف پهنای باند در محدوده مجاز است.</p>
+                  </div>
+                </div>
+
+                <div class="plan-note">
+                  <svg class="icon"><use href="#i-info"></use></svg>
+                  <span>داده‌های این بخش نمونه هستند و در حالت نمایشی به‌روزرسانی نمی‌شوند.</span>
+                </div>
+              </section>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <footer class="workspace-foot">
+        <span class="brand-mini"><svg class="icon"><use href="#i-upload"></use></svg> GodUpload</span>
+        <span>نسخه نمایشی تنظیمات حساب · ساخته‌شده برای پیش‌نمایش رابط کاربری</span>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<!-- ============ Save bar ============ -->
+<div class="savebar" id="savebar" role="region" aria-label="ذخیره تغییرات">
+  <div class="savebar-inner">
+    <span class="savebar-icon" aria-hidden="true">
+      <svg class="icon"><use href="#i-alert"></use></svg>
+      <svg class="savebar-check icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+    </span>
+    <div class="savebar-copy">
+      <p class="savebar-title" id="savebarText" aria-live="polite">تغییرات ذخیره‌نشده دارید</p>
+      <p class="savebar-sub">تا زمان ذخیره، پروفایل عمومی تغییری نمی‌کند.</p>
+    </div>
+    <div class="savebar-actions">
+      <button type="button" class="btn btn-subtle" id="discardBtn">انصراف</button>
+      <button type="button" class="btn btn-primary" id="saveBtn">
+        <span class="spinner" aria-hidden="true"></span>
+        <svg class="icon btn-icon"><use href="#i-check"></use></svg>
+        <span class="btn-label" id="saveBtnLabel">ذخیره تغییرات</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Toasts ============ -->
+<div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+<!-- ============ Discard modal ============ -->
+<div class="modal" id="discardModal" role="dialog" aria-modal="true" aria-labelledby="discardTitle" aria-describedby="discardDesc" hidden>
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-card">
+    <span class="modal-icon"><svg class="icon icon--lg"><use href="#i-alert"></use></svg></span>
+    <h3 id="discardTitle">تغییرات ذخیره‌نشده</h3>
+    <p id="discardDesc">تغییرات شما هنوز ذخیره نشده است. با ترک این بخش، تغییرات از دست می‌روند.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="modalCancel">بمانم</button>
+      <button type="button" class="btn btn-primary" id="modalConfirm">ترک و لغو تغییرات</button>
+    </div>
+  </div>
+</div>
+
+<noscript>
+  <p style="padding:24px;text-align:center">برای استفاده از تنظیمات حساب، جاوااسکریپت را فعال کنید.</p>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     Helpers
+     ============================================================ */
+  const $  = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  const fa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const clone = (obj) => JSON.parse(JSON.stringify(obj));
+  const isBlobUrl = (u) => typeof u === 'string' && u.indexOf('blob:') === 0;
+
+  function hexToRgba(hex, alpha) {
+    let h = String(hex || '').replace('#', '');
+    if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+    const num = parseInt(h, 16);
+    if (isNaN(num)) return 'rgba(139,92,246,' + alpha + ')';
+    const r = (num >> 16) & 255, g = (num >> 8) & 255, b = num & 255;
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+  }
+
+  /* ============================================================
+     State
+     ============================================================ */
+  const DEFAULTS = {
+    displayName: 'آرمین رضایی',
+    username: 'armin_dev',
+    bio: 'طراح محصول و عاشق ساخت رابط‌های کاربری مینیمال. سازندهٔ GodUpload.',
+    frame: 'gradient',
+    frameColor: '#8B5CF6',
+    accent: '#8B5CF6',
+    proBadge: true,
+    glow: true,
+    coverGradient: true,
+    avatarUrl: null,
+    avatarName: null,
+    avatarSize: null
+  };
+
+  let state = clone(DEFAULTS);
+  let snapshot = clone(DEFAULTS);
+  let activeSection = 'profile';
+  let saving = false;
+  let successFlash = false;
+  let pendingTab = null;
+  let pwSubmitting = false;
+  let touched = {};
+  const errors = {};
+
+  const SECTIONS = ['profile', 'appearance', 'account', 'security', 'subscription'];
+
+  /* ============================================================
+     Element refs
+     ============================================================ */
+  const html = document.documentElement;
+  const nameInput = $('#displayName');
+  const bioInput = $('#bio');
+  const nameCount = $('#displayNameCount');
+  const bioCount = $('#bioCount');
+  const nameError = $('#displayNameError');
+  const bioError = $('#bioError');
+
+  const avatarCard = $('#avatarCard');
+  const avatarInput = $('#avatarInput');
+  const avatarPick = $('#avatarPick');
+  const avatarRemove = $('#avatarRemove');
+  const avatarError = $('#avatarError');
+  const avatarErrorText = $('#avatarErrorText');
+  const avatarFileMeta = $('#avatarFileMeta');
+  const avatarProgress = $('#avatarProgress');
+  const avatarProgressBar = $('#avatarProgressBar');
+  const avatarProgressText = $('#avatarProgressText');
+
+  const savebar = $('#savebar');
+  const saveBtn = $('#saveBtn');
+  const saveBtnLabel = $('#saveBtnLabel');
+  const discardBtn = $('#discardBtn');
+  const savebarText = $('#savebarText');
+  const dirtyPill = $('#dirtyPill');
+
+  const discardModal = $('#discardModal');
+  const modalConfirm = $('#modalConfirm');
+  const modalCancel = $('#modalCancel');
+  const modalBackdrop = $('#modalBackdrop');
+
+  const toastStack = $('#toastStack');
+
+  const themeToggle = $('#themeToggle');
+  const themeIconSun = $('#themeIconSun');
+  const themeIconMoon = $('#themeIconMoon');
+  const themeColorMeta = $('#themeColorMeta');
+
+  const menuBtn = $('#menuBtn');
+  const sidebar = $('#sidebar');
+  const sidebarBackdrop = $('#sidebarBackdrop');
+
+  const frameColorGroup = $('#frameColorGroup');
+  const frameColorHint = $('#frameColorHint');
+
+  const pwForm = $('#pwForm');
+  const currentPw = $('#currentPassword');
+  const newPw = $('#newPassword');
+  const confirmPw = $('#confirmPassword');
+  const pwSubmit = $('#pwSubmit');
+  const pwSubmitLabel = $('#pwSubmitLabel');
+  const pwStrength = $('#pwStrength');
+  const pwStrengthLabel = $('#pwStrengthLabel');
+  const matchHint = $('#matchHint');
+
+  /* ============================================================
+     Toasts
+     ============================================================ */
+  const TOAST_ICONS = { success: '#i-check-circle', error: '#i-alert', info: '#i-info' };
+
+  function dismissToast(el) {
+    if (!el || el.classList.contains('is-leaving')) return;
+    el.classList.add('is-leaving');
+    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 240);
+  }
+
+  function toast(type, message, action) {
+    if (type === 'success') {
+      $$('.toast', toastStack).forEach(dismissToast);
+    }
+    const el = document.createElement('div');
+    el.className = 'toast toast--' + (type || 'info');
+    el.setAttribute('role', type === 'error' ? 'alert' : 'status');
+
+    const iconWrap = document.createElement('span');
+    iconWrap.className = 'toast-icon';
+    iconWrap.innerHTML = '<svg class="icon"><use href="' + (TOAST_ICONS[type] || TOAST_ICONS.info) + '"></use></svg>';
+
+    const copy = document.createElement('div');
+    copy.className = 'toast-copy';
+    copy.textContent = message;
+
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'toast-close';
+    close.setAttribute('aria-label', 'بستن پیام');
+    close.innerHTML = '<svg class="icon icon--sm"><use href="#i-x"></use></svg>';
+    close.addEventListener('click', () => dismissToast(el));
+
+    el.appendChild(iconWrap);
+    el.appendChild(copy);
+
+    if (action && action.label && typeof action.fn === 'function') {
+      const act = document.createElement('button');
+      act.type = 'button';
+      act.className = 'toast-action';
+      act.textContent = action.label;
+      act.addEventListener('click', () => {
+        dismissToast(el);
+        action.fn();
+      });
+      el.appendChild(act);
+    }
+
+    el.appendChild(close);
+    toastStack.appendChild(el);
+
+    while (toastStack.children.length > 3) {
+      toastStack.removeChild(toastStack.firstChild);
+    }
+
+    setTimeout(() => dismissToast(el), action ? 6000 : 3800);
+  }
+
+  /* ============================================================
+     Theme
+     ============================================================ */
+  function applyTheme(theme, persist) {
+    html.setAttribute('data-theme', theme);
+    const isDark = theme === 'dark';
+    themeIconSun.hidden = !isDark;
+    themeIconMoon.hidden = isDark;
+    themeToggle.setAttribute('aria-label', isDark ? 'تغییر به پوسته روشن' : 'تغییر به پوسته تیره');
+    themeColorMeta.setAttribute('content', isDark ? '#09090D' : '#F5F5F8');
+    if (persist) {
+      try { localStorage.setItem('gu-theme', theme); } catch (e) { /* storage unavailable */ }
+    }
+  }
+
+  let initialTheme = 'dark';
+  try {
+    const stored = localStorage.getItem('gu-theme');
+    if (stored === 'light' || stored === 'dark') initialTheme = stored;
+  } catch (e) { /* ignore */ }
+  applyTheme(initialTheme, false);
+
+  themeToggle.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next, true);
+  });
+
+  /* ============================================================
+     Dirty state
+     ============================================================ */
+  const TRACKED = ['displayName', 'bio', 'frame', 'frameColor', 'accent', 'proBadge', 'glow', 'coverGradient', 'avatarUrl'];
+
+  function isDirty() {
+    return TRACKED.some((key) => state[key] !== snapshot[key]);
+  }
+
+  function updateDirtyUI() {
+    if (successFlash) return;
+    const dirty = isDirty();
+    savebar.classList.toggle('is-visible', dirty);
+    document.body.classList.toggle('has-changes', dirty);
+    dirtyPill.hidden = !dirty;
+    savebarText.textContent = dirty ? 'تغییرات ذخیره‌نشده دارید' : 'همه تغییرات ذخیره شده است';
+  }
+
+  /* ============================================================
+     Validation
+     ============================================================ */
+  const validators = {
+    displayName(value) {
+      const v = String(value).trim();
+      if (!v) return 'نام نمایشی را وارد کنید.';
+      if (v.length < 2) return 'نام نمایشی باید حداقل ۲ نویسه باشد.';
+      if (v.length > 40) return 'نام نمایشی حداکثر ۴۰ نویسه است.';
+      return '';
+    },
+    bio(value) {
+      if (String(value).length > 160) return 'بیوگرافی حداکثر ۱۶۰ نویسه است.';
+      return '';
+    }
+  };
+
+  function fieldErrorEl(field) {
+    return field === 'displayName' ? nameError : bioError;
+  }
+
+  function setFieldError(field, message) {
+    const box = fieldErrorEl(field);
+    const input = field === 'displayName' ? nameInput : bioInput;
+    if (!box) return;
+    const span = box.querySelector('span');
+    if (message) {
+      errors[field] = message;
+      if (span) span.textContent = message;
+      box.hidden = false;
+      input.classList.add('is-invalid');
+      input.setAttribute('aria-invalid', 'true');
+    } else {
+      delete errors[field];
+      box.hidden = true;
+      input.classList.remove('is-invalid');
+      input.removeAttribute('aria-invalid');
+    }
+  }
+
+  function validateField(field, force) {
+    if (!touched[field] && !force) return !errors[field];
+    const message = validators[field](state[field]);
+    setFieldError(field, message);
+    return !message;
+  }
+
+  function validateProfile(force) {
+    const okName = validateField('displayName', force);
+    const okBio = validateField('bio', force);
+    return okName && okBio;
+  }
+
+  function focusFirstError() {
+    if (Object.keys(errors).length === 0) return;
+    if (activeSection !== 'profile') activateSection('profile', false);
+    const first = errors.displayName ? nameInput : bioInput;
+    setTimeout(() => {
+      first.focus();
+      first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }, 60);
+  }
+
+  /* ============================================================
+     Avatar
+     ============================================================ */
+  function showAvatarError(message) {
+    avatarErrorText.textContent = message;
+    avatarError.hidden = false;
+    avatarCard.classList.add('has-error');
+    avatarCard.style.borderColor = 'var(--danger)';
+    toast('error', message);
+    setTimeout(() => { avatarCard.style.borderColor = ''; }, 2400);
+  }
+
+  function clearAvatarError() {
+    avatarError.hidden = true;
+    avatarCard.classList.remove('has-error');
+  }
+
+  function formatSize(bytes) {
+    if (!bytes && bytes !== 0) return '';
+    if (bytes < 1024) return fa(bytes) + ' بایت';
+    if (bytes < 1024 * 1024) return fa(Math.round(bytes / 1024)) + ' کیلوبایت';
+    return fa((bytes / (1024 * 1024)).toFixed(1)) + ' مگابایت';
+  }
+
+  function handleAvatarFiles(fileList) {
+    const file = fileList && fileList[0];
+    if (!file) return;
+    clearAvatarError();
+
+    const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+    if (allowed.indexOf(file.type) === -1) {
+      showAvatarError('فقط فایل‌های JPG، PNG یا WebP مجاز هستند.');
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      showAvatarError('حجم تصویر باید کمتر از ۲ مگابایت باشد.');
+      return;
+    }
+
+    if (isBlobUrl(state.avatarUrl) && state.avatarUrl !== snapshot.avatarUrl) {
+      URL.revokeObjectURL(state.avatarUrl);
+    }
+
+    let url;
+    try {
+      url = URL.createObjectURL(file);
+    } catch (e) {
+      showAvatarError('پیش‌نمایش تصویر ممکن نشد. دوباره تلاش کنید.');
+      return;
+    }
+
+    state.avatarUrl = url;
+    state.avatarName = file.name;
+    state.avatarSize = file.size;
+
+    render();
+    updateDirtyUI();
+    toast('success', 'تصویر انتخاب شد؛ برای اعمال، تغییرات را ذخیره کنید.');
+  }
+
+  function removeAvatar() {
+    if (!state.avatarUrl) return;
+    if (isBlobUrl(state.avatarUrl) && state.avatarUrl !== snapshot.avatarUrl) {
+      URL.revokeObjectURL(state.avatarUrl);
+    }
+    state.avatarUrl = null;
+    state.avatarName = null;
+    state.avatarSize = null;
+    clearAvatarError();
+    render();
+    updateDirtyUI();
+    toast('info', 'آواتار حذف شد؛ برای اعمال، تغییرات را ذخیره کنید.');
+  }
+
+  function simulateAvatarUpload() {
+    return new Promise((resolve) => {
+      avatarProgress.hidden = false;
+      avatarProgressBar.style.width = '0%';
+      avatarProgressText.textContent = 'در حال بارگذاری… ۰٪';
+      let p = 0;
+      const timer = setInterval(() => {
+        p = Math.min(100, p + 9 + Math.random() * 14);
+        const rounded = Math.round(p);
+        avatarProgressBar.style.width = rounded + '%';
+        avatarProgressText.textContent = rounded >= 100 ? 'بارگذاری کامل شد' : 'در حال بارگذاری… ' + fa(rounded) + '٪';
+        if (p >= 100) {
+          clearInterval(timer);
+          setTimeout(() => {
+            avatarProgress.hidden = true;
+            avatarProgressBar.style.width = '0%';
+            resolve();
+          }, 380);
+        }
+      }, 110);
+    });
+  }
+
+  /* ============================================================
+     Render
+     ============================================================ */
+  function applyAvatar() {
+    $$('[data-avatar]').forEach((box) => {
+      const img = box.querySelector('[data-avatar-img]');
+      const initials = box.querySelector('[data-avatar-initials]');
+      if (!img || !initials) return;
+      if (state.avatarUrl) {
+        img.src = state.avatarUrl;
+        img.hidden = false;
+        initials.hidden = true;
+      } else {
+        img.removeAttribute('src');
+        img.hidden = true;
+        initials.hidden = false;
+      }
+    });
+
+    avatarRemove.disabled = !state.avatarUrl;
+    if (state.avatarName) {
+      avatarFileMeta.textContent = state.avatarName + (state.avatarSize ? ' · ' + formatSize(state.avatarSize) : '');
+    } else {
+      avatarFileMeta.textContent = 'بدون تصویر سفارشی';
+    }
+  }
+
+  function frameVisual() {
+    const frame = state.frame;
+    if (frame === 'soft') {
+      return { background: state.frameColor, borderColor: state.frameColor, glow: state.frameColor };
+    }
+    if (frame === 'gradient') {
+      return {
+        background: 'linear-gradient(135deg, ' + state.frameColor + ', ' + state.accent + ')',
+        borderColor: 'transparent',
+        glow: state.frameColor
+      };
+    }
+    if (frame === 'gold') {
+      return {
+        background: 'linear-gradient(135deg,#FDE68A,#F59E0B 55%,#B45309)',
+        borderColor: 'rgba(245,158,11,.65)',
+        glow: '#F59E0B'
+      };
+    }
+    return { background: 'transparent', borderColor: 'var(--border-strong)', glow: 'transparent' };
+  }
+
+  function applyFrame() {
+    const visual = frameVisual();
+    $$('[data-frame]').forEach((el) => {
+      el.style.background = visual.background;
+      el.style.borderColor = visual.borderColor;
+      el.classList.toggle('is-glow', state.glow && state.frame !== 'none');
+      el.style.setProperty('--frame-glow', hexToRgba(visual.glow, 0.5));
+    });
+  }
+
+  function applyPreview() {
+    const name = state.displayName.trim() || 'نام نمایشی شما';
+    $$('[data-preview="name"]').forEach((el) => { el.textContent = name; });
+
+    $$('[data-preview="username"]').forEach((el) => { el.textContent = '@' + state.username; });
+
+    $$('[data-preview="bio"]').forEach((el) => {
+      const bio = state.bio.trim();
+      el.textContent = bio || 'بیوگرافی هنوز تنظیم نشده است.';
+      el.classList.toggle('is-empty', !bio);
+    });
+
+    $$('[data-preview="proBadge"]').forEach((el) => { el.hidden = !state.proBadge; });
+
+    $$('[data-preview="cover"]').forEach((el) => {
+      el.classList.toggle('is-plain', !state.coverGradient);
+    });
+
+    $$('[data-preview-card]').forEach((el) => {
+      el.style.setProperty('--pv-accent', state.accent);
+    });
+  }
+
+  function applyCounters() {
+    nameCount.textContent = fa(state.displayName.length) + ' / ۴۰';
+    bioCount.textContent = fa(state.bio.length) + ' / ۱۶۰';
+    bioCount.classList.toggle('is-near', state.bio.length >= 140 && state.bio.length < 160);
+    bioCount.classList.toggle('is-max', state.bio.length >= 160);
+  }
+
+  function applyControls() {
+    $$('[data-frame-option]').forEach((btn) => {
+      const on = btn.getAttribute('data-frame-option') === state.frame;
+      btn.classList.toggle('is-selected', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    $$('[data-frame-color]').forEach((btn) => {
+      const on = btn.getAttribute('data-frame-color').toLowerCase() === state.frameColor.toLowerCase();
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    $$('[data-accent]').forEach((btn) => {
+      const on = btn.getAttribute('data-accent').toLowerCase() === state.accent.toLowerCase();
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    const frameColorDisabled = state.frame === 'none' || state.frame === 'gold';
+    $$('[data-frame-color]').forEach((btn) => { btn.disabled = frameColorDisabled; });
+    frameColorGroup.classList.toggle('is-disabled', frameColorDisabled);
+    frameColorHint.textContent = state.frame === 'gold'
+      ? 'قاب طلایی رنگ ثابت دارد'
+      : (state.frame === 'none' ? 'ابتدا یک قاب انتخاب کنید' : 'فقط برای قاب ساده و گرادیانی');
+
+    const togglePro = $('#togglePro');
+    const toggleGlow = $('#toggleGlow');
+    const toggleCover = $('#toggleCover');
+    if (togglePro) togglePro.checked = !!state.proBadge;
+    if (toggleGlow) toggleGlow.checked = !!state.glow;
+    if (toggleCover) toggleCover.checked = !!state.coverGradient;
+  }
+
+  function syncInputs() {
+    if (nameInput.value !== state.displayName) nameInput.value = state.displayName;
+    if (bioInput.value !== state.bio) bioInput.value = state.bio;
+    applyCounters();
+  }
+
+  function render() {
+    syncInputs();
+    applyAvatar();
+    applyFrame();
+    applyPreview();
+    applyCounters();
+    applyControls();
+  }
+
+  /* ============================================================
+     Tabs / routing
+     ============================================================ */
+  const tabs = $$('[data-tab]');
+  const panels = $$('[data-panel]');
+
+  function activateSection(id, scroll) {
+    if (SECTIONS.indexOf(id) === -1) id = 'profile';
+    activeSection = id;
+
+    tabs.forEach((tab) => {
+      const on = tab.getAttribute('data-tab') === id;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+    });
+
+    panels.forEach((panel) => {
+      const on = panel.getAttribute('data-panel') === id;
+      panel.hidden = !on;
+    });
+
+    try { history.replaceState(null, '', '#' + id); } catch (e) { /* ignore */ }
+
+    if (scroll !== false) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    updateDirtyUI();
+  }
+
+  function requestSection(id) {
+    if (id === activeSection) return;
+    if (isDirty()) {
+      pendingTab = id;
+      openDiscardModal();
+      return;
+    }
+    activateSection(id);
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => requestSection(tab.getAttribute('data-tab')));
+    tab.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const current = tabs.indexOf(tab);
+      const dir = event.key === 'ArrowLeft' ? 1 : -1;
+      const next = (current + dir + tabs.length) % tabs.length;
+      tabs[next].focus();
+      requestSection(tabs[next].getAttribute('data-tab'));
+    });
+  });
+
+  $$('[data-go-subscription]').forEach((btn) => {
+    btn.addEventListener('click', () => requestSection('subscription'));
+  });
+
+  /* ============================================================
+     Modal
+     ============================================================ */
+  let lastFocused = null;
+
+  function openDiscardModal() {
+    lastFocused = document.activeElement;
+    discardModal.hidden = false;
+    document.body.classList.add('modal-open');
+    setTimeout(() => modalCancel.focus(), 30);
+  }
+
+  function closeDiscardModal() {
+    discardModal.hidden = true;
+    document.body.classList.remove('modal-open');
+    pendingTab = null;
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+
+  modalCancel.addEventListener('click', closeDiscardModal);
+  modalBackdrop.addEventListener('click', closeDiscardModal);
+
+  modalConfirm.addEventListener('click', () => {
+    const target = pendingTab;
+    closeDiscardModal();
+    if (target) {
+      discardChanges(true);
+      activateSection(target);
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (!discardModal.hidden) { closeDiscardModal(); return; }
+    if (sidebar.classList.contains('is-open')) closeSidebar();
+  });
+
+  /* ============================================================
+     Inputs
+     ============================================================ */
+  nameInput.addEventListener('input', () => {
+    state.displayName = nameInput.value;
+    applyCounters();
+    applyPreview();
+    validateField('displayName', false);
+    updateDirtyUI();
+  });
+
+  nameInput.addEventListener('blur', () => {
+    touched.displayName = true;
+    validateField('displayName', true);
+  });
+
+  bioInput.addEventListener('input', () => {
+    state.bio = bioInput.value;
+    applyCounters();
+    applyPreview();
+    validateField('bio', false);
+    updateDirtyUI();
+  });
+
+  bioInput.addEventListener('blur', () => {
+    touched.bio = true;
+    validateField('bio', true);
+  });
+
+  /* ============================================================
+     Avatar events
+     ============================================================ */
+  avatarPick.addEventListener('click', () => avatarInput.click());
+  avatarRemove.addEventListener('click', removeAvatar);
+
+  avatarInput.addEventListener('change', () => {
+    handleAvatarFiles(avatarInput.files);
+    avatarInput.value = '';
+  });
+
+  ['dragenter', 'dragover'].forEach((type) => {
+    avatarCard.addEventListener(type, (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      avatarCard.classList.add('is-dragging');
+    });
+  });
+
+  ['dragleave', 'dragend'].forEach((type) => {
+    avatarCard.addEventListener(type, (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.target === avatarCard || !avatarCard.contains(event.relatedTarget)) {
+        avatarCard.classList.remove('is-dragging');
+      }
+    });
+  });
+
+  avatarCard.addEventListener('drop', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    avatarCard.classList.remove('is-dragging');
+    if (event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files.length) {
+      handleAvatarFiles(event.dataTransfer.files);
+    }
+  });
+
+  /* ============================================================
+     Appearance controls
+     ============================================================ */
+  $$('[data-frame-option]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.getAttribute('data-locked') === 'true') {
+        toast('info', 'قاب کهکشانی مخصوص پلن Pro+ است.', {
+          label: 'مشاهده اشتراک',
+          fn: () => requestSection('subscription')
+        });
+        return;
+      }
+      const value = btn.getAttribute('data-frame-option');
+      if (state.frame === value) return;
+      state.frame = value;
+      applyFrame();
+      applyControls();
+      applyPreview();
+      updateDirtyUI();
+    });
+  });
+
+  $$('[data-frame-color]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.disabled) return;
+      state.frameColor = btn.getAttribute('data-frame-color');
+      applyFrame();
+      applyControls();
+      updateDirtyUI();
+    });
+  });
+
+  $$('[data-accent]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.accent = btn.getAttribute('data-accent');
+      applyFrame();
+      applyControls();
+      applyPreview();
+      updateDirtyUI();
+    });
+  });
+
+  const togglePro = $('#togglePro');
+  const toggleGlow = $('#toggleGlow');
+  const toggleCover = $('#toggleCover');
+
+  if (togglePro) {
+    togglePro.addEventListener('change', () => {
+      state.proBadge = togglePro.checked;
+      applyPreview();
+      updateDirtyUI();
+    });
+  }
+  if (toggleGlow) {
+    toggleGlow.addEventListener('change', () => {
+      state.glow = toggleGlow.checked;
+      applyFrame();
+      updateDirtyUI();
+    });
+  }
+  if (toggleCover) {
+    toggleCover.addEventListener('change', () => {
+      state.coverGradient = toggleCover.checked;
+      applyPreview();
+      updateDirtyUI();
+    });
+  }
+
+  /* ============================================================
+     Save / discard
+     ============================================================ */
+  function setSaving(loading) {
+    saving = loading;
+    saveBtn.disabled = loading;
+    discardBtn.disabled = loading;
+    saveBtn.classList.toggle('is-loading', loading);
+    saveBtnLabel.textContent = loading ? 'در حال ذخیره…' : 'ذخیره تغییرات';
+  }
+
+  async function saveChanges() {
+    if (saving) return;
+
+    touched.displayName = true;
+    touched.bio = true;
+    if (!validateProfile(true)) {
+      toast('error', 'لطفاً خطاهای فرم را برطرف کنید.');
+      focusFirstError();
+      return;
+    }
+
+    successFlash = false;
+    setSaving(true);
+
+    const avatarChanged = !!state.avatarUrl && state.avatarUrl !== snapshot.avatarUrl;
+    if (avatarChanged) {
+      await simulateAvatarUpload();
+    }
+    await wait(520);
+
+    const previousUrl = snapshot.avatarUrl;
+    snapshot = clone(state);
+    if (isBlobUrl(previousUrl) && previousUrl !== state.avatarUrl) {
+      URL.revokeObjectURL(previousUrl);
+    }
+
+    setSaving(false);
+    successFlash = true;
+
+    savebar.classList.add('is-success');
+    savebarText.textContent = 'همه تغییرات با موفقیت ذخیره شد';
+    saveBtn.hidden = true;
+    discardBtn.hidden = true;
+    dirtyPill.hidden = true;
+    document.body.classList.remove('has-changes');
+
+    toast('success', 'تغییرات پروفایل ذخیره شد (نمایشی).');
+
+    await wait(2200);
+
+    savebar.classList.remove('is-visible', 'is-success');
+    savebarText.textContent = 'تغییرات ذخیره‌نشده دارید';
+    saveBtn.hidden = false;
+    discardBtn.hidden = false;
+    successFlash = false;
+    updateDirtyUI();
+  }
+
+  function discardChanges(silent) {
+    if (isBlobUrl(state.avatarUrl) && state.avatarUrl !== snapshot.avatarUrl) {
+      URL.revokeObjectURL(state.avatarUrl);
+    }
+    state = clone(snapshot);
+    touched = {};
+    ['displayName', 'bio'].forEach((field) => setFieldError(field, ''));
+    clearAvatarError();
+    syncInputs();
+    render();
+    updateDirtyUI();
+    if (!silent) toast('info', 'تغییرات لغو شد.');
+  }
+
+  saveBtn.addEventListener('click', saveChanges);
+  discardBtn.addEventListener('click', () => discardChanges(false));
+
+  /* ============================================================
+     Password form
+     ============================================================ */
+  function pwChecks(value) {
+    return {
+      len: value.length >= 8,
+      case: /[a-z]/.test(value) && /[A-Z]/.test(value),
+      num: /\d/.test(value),
+      sym: /[^A-Za-z0-9]/.test(value)
+    };
+  }
+
+  function updateStrength() {
+    const value = newPw.value;
+    const checks = pwChecks(value);
+    const score = Object.keys(checks).reduce((sum, key) => sum + (checks[key] ? 1 : 0), 0);
+    const level = value ? score : 0;
+
+    pwStrength.setAttribute('data-level', String(level));
+
+    const labels = ['—', 'ضعیف', 'متوسط', 'خوب', 'بسیار قوی'];
+    pwStrengthLabel.textContent = labels[level] || '—';
+
+    $$('#reqList [data-req]').forEach((item) => {
+      const key = item.getAttribute('data-req');
+      item.classList.toggle('is-ok', !!checks[key]);
+    });
+
+    if (matchHint) {
+      const confirmValue = confirmPw.value;
+      const match = confirmValue.length > 0 && confirmValue === value;
+      matchHint.hidden = !match;
+      matchHint.classList.toggle('is-ok', match);
+    }
+  }
+
+  newPw.addEventListener('input', updateStrength);
+  confirmPw.addEventListener('input', updateStrength);
+
+  $$('[data-pw-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const input = document.getElementById(btn.getAttribute('data-pw-toggle'));
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      btn.setAttribute('aria-label', show ? 'پنهان کردن رمز' : 'نمایش رمز');
+      const eye = btn.querySelector('[data-eye]');
+      const eyeOff = btn.querySelector('[data-eye-off]');
+      if (eye) eye.hidden = show;
+      if (eyeOff) eyeOff.hidden = !show;
+    });
+  });
+
+  function setPwError(id, message) {
+    const box = document.getElementById(id + 'Error');
+    const input = document.getElementById(id);
+    if (!box || !input) return;
+    const span = box.querySelector('span');
+    if (message) {
+      if (span) span.textContent = message;
+      box.hidden = false;
+      input.classList.add('is-invalid');
+      input.setAttribute('aria-invalid', 'true');
+    } else {
+      box.hidden = true;
+      input.classList.remove('is-invalid');
+      input.removeAttribute('aria-invalid');
+    }
+  }
+
+  function clearPwErrors() {
+    ['currentPassword', 'newPassword', 'confirmPassword'].forEach((id) => setPwError(id, ''));
+  }
+
+  function setPwLoading(loading) {
+    pwSubmitting = loading;
+    pwSubmit.disabled = loading;
+    pwSubmit.classList.toggle('is-loading', loading);
+    pwSubmitLabel.textContent = loading ? 'در حال به‌روزرسانی…' : 'به‌روزرسانی رمز عبور';
+  }
+
+  pwForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (pwSubmitting) return;
+    clearPwErrors();
+
+    const currentValue = currentPw.value;
+    const newValue = newPw.value;
+    const confirmValue = confirmPw.value;
+    const checks = pwChecks(newValue);
+    const score = Object.keys(checks).reduce((sum, key) => sum + (checks[key] ? 1 : 0), 0);
+    let hasError = false;
+
+    if (!currentValue) { setPwError('currentPassword', 'رمز عبور فعلی را وارد کنید.'); hasError = true; }
+
+    if (!newValue) {
+      setPwError('newPassword', 'رمز عبور جدید را وارد کنید.');
+      hasError = true;
+    } else if (newValue.length < 8) {
+      setPwError('newPassword', 'رمز جدید باید حداقل ۸ نویسه باشد.');
+      hasError = true;
+    } else if (score < 3) {
+      setPwError('newPassword', 'رمز انتخابی به‌اندازه کافی قوی نیست.');
+      hasError = true;
+    } else if (newValue === currentValue) {
+      setPwError('newPassword', 'رمز جدید باید با رمز فعلی متفاوت باشد.');
+      hasError = true;
+    }
+
+    if (!confirmValue) {
+      setPwError('confirmPassword', 'تکرار رمز عبور جدید را وارد کنید.');
+      hasError = true;
+    } else if (confirmValue !== newValue) {
+      setPwError('confirmPassword', 'تکرار رمز با رمز جدید مطابقت ندارد.');
+      hasError = true;
+    }
+
+    if (hasError) {
+      toast('error', 'لطفاً خطاهای فرم رمز عبور را برطرف کنید.');
+      return;
+    }
+
+    setPwLoading(true);
+    await wait(950);
+    setPwLoading(false);
+
+    pwForm.reset();
+    $$('[data-pw-toggle]').forEach((btn) => {
+      const input = document.getElementById(btn.getAttribute('data-pw-toggle'));
+      if (input) input.type = 'password';
+      btn.setAttribute('aria-pressed', 'false');
+      btn.setAttribute('aria-label', 'نمایش رمز');
+      const eye = btn.querySelector('[data-eye]');
+      const eyeOff = btn.querySelector('[data-eye-off]');
+      if (eye) eye.hidden = false;
+      if (eyeOff) eyeOff.hidden = true;
+    });
+    updateStrength();
+    clearPwErrors();
+
+    toast('success', 'رمز عبور با موفقیت به‌روزرسانی شد (نمایشی).');
+  });
+
+  /* ============================================================
+     Copy email
+     ============================================================ */
+  const copyEmailBtn = $('#copyEmail');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = 'armin@example.com';
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const tmp = document.createElement('textarea');
+          tmp.value = email;
+          tmp.style.position = 'fixed';
+          tmp.style.opacity = '0';
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand('copy');
+          document.body.removeChild(tmp);
+        }
+        toast('success', 'ایمیل حساب کپی شد.');
+      } catch (e) {
+        toast('error', 'کپی ممکن نشد؛ ایمیل را به‌صورت دستی انتخاب کنید.');
+      }
+    });
+  }
+
+  /* ============================================================
+     Mobile sidebar
+     ============================================================ */
+  function openSidebar() {
+    sidebar.classList.add('is-open');
+    sidebarBackdrop.hidden = false;
+    menuBtn.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeSidebar() {
+    sidebar.classList.remove('is-open');
+    sidebarBackdrop.hidden = true;
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  menuBtn.addEventListener('click', () => {
+    if (sidebar.classList.contains('is-open')) closeSidebar();
+    else openSidebar();
+  });
+  sidebarBackdrop.addEventListener('click', closeSidebar);
+
+  /* ============================================================
+     Demo-only controls
+     ============================================================ */
+  $$('[data-toast-demo]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      toast('info', 'این بخش در حالت نمایشی در دسترس نیست.');
+    });
+  });
+
+  $$('.nav-item:not([data-go-subscription]):not(.is-active)').forEach((btn) => {
+    if (btn.hasAttribute('data-toast-demo')) return;
+    btn.addEventListener('click', () => toast('info', 'این بخش در حالت نمایشی در دسترس نیست.'));
+  });
+
+  /* ============================================================
+     Lifecycle
+     ============================================================ */
+  window.addEventListener('beforeunload', (event) => {
+    const pwFilled = currentPw.value || newPw.value || confirmPw.value;
+    if (isDirty() || pwFilled) {
+      event.preventDefault();
+      event.returnValue = '';
+    }
+  });
+
+  window.addEventListener('pagehide', () => {
+    if (isBlobUrl(state.avatarUrl)) URL.revokeObjectURL(state.avatarUrl);
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' && !discardModal.hidden) closeDiscardModal();
+  });
+
+  /* ============================================================
+     Init
+     ============================================================ */
+  render();
+  updateDirtyUI();
+  updateStrength();
+
+  let initialSection = 'profile';
+  try {
+    const hash = window.location.hash.replace('#', '');
+    if (SECTIONS.indexOf(hash) !== -1) initialSection = hash;
+  } catch (e) { /* ignore */ }
+  activateSection(initialSection, false);
+})();
+</script>
+</body>
+</html>
