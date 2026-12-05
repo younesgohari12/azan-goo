@@ -1,0 +1,6 @@
+# GodUpload — repository notes
+
+- This checkout only contains the standalone payment-result deliverable (`GodUpload-Payment-Result.html`) plus the preview setup. The production GodUpload PHP app (`payment-callback.php`, wallet/premium pages) is **not** in this repository: the header, footer and the `ROUTES` map in the HTML are placeholders to replace with the real includes/paths. No backend verification logic exists here to modify.
+- Preview: `docker compose -f docker-compose.base44.yml up -d` serves the page on http://localhost:3000/ with nginx (static, no build step). The repo root is not world-readable, so compose mounts the single HTML file (`index.html` + its own name) instead of the directory — add file mounts for any new static asset.
+- Verification: open http://localhost:3000/GodUpload-Payment-Result.html and use the «پیش‌نمایش آزمایشی» panel to switch result states; the theme toggle is in the header. `preview_execute_code`'s `navigate()` helper is SPA-only and fails on this static page — load it via the preview tool's `path` (or a shell command before the preview call) instead.
+- The copy buttons need a real clipboard permission; the headless preview browser blocks clipboard writes, so the toast shows the manual-copy fallback there.
