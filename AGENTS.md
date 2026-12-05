@@ -32,6 +32,9 @@ docker compose -f docker-compose.base44.yml up -d
 
 * `GodUpload-Explore.html` is the single source of truth. Edit it directly —
   there is no build step, no bundler and no generated artifact.
+* `GodUpload-Explore.zip` is only a download bundle of that HTML, served at
+  `/GodUpload-Explore.zip`. It is generated, not source: regenerate it after
+  every HTML change (`python3 -c "import zipfile;zipfile.ZipFile('GodUpload-Explore.zip','w',zipfile.ZIP_DEFLATED).write('GodUpload-Explore.html')"`).
 * Demo media (one 8-second MP4, one 18-second MP3, a poster frame) is embedded
   as base64 data URIs so the file stays self-contained. Keep replacements
   small; do not embed larger assets.
