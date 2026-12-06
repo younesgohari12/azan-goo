@@ -6,6 +6,7 @@ services:
     volumes:
       # File mount: the repo root itself is 0700, which nginx workers cannot traverse.
       - ./GodUpload-Error-Pages.html:/usr/share/nginx/html/GodUpload-Error-Pages.html:ro
+      - ./GodUpload-Error-Pages.zip:/usr/share/nginx/html/GodUpload-Error-Pages.zip:ro
       - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
     restart: on-failure
     healthcheck:

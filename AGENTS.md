@@ -13,6 +13,8 @@ docker compose -f docker-compose.base44.yml up -d
   mounts only `GodUpload-Error-Pages.html`; if you add assets, mount each one explicitly.
 - The prototype state selector sits bottom-left (collapsed by default below 640px).
 - Deep links: `?state=403|404|410|429|500|503|invalid` and `?theme=light|dark`.
+- `GodUpload-Error-Pages.zip` is a packaged snapshot served at `/GodUpload-Error-Pages.zip`.
+  Regenerate it after HTML edits (it is not built automatically).
 
 ## Production integration (not in this repo)
 - This branch contains no `404.php`; the production app must keep its existing Nginx fallback
