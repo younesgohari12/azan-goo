@@ -1,0 +1,18 @@
+services:
+  web:
+    # Plain runtime image + bind-mounted source: edits are served immediately.
+    # The deliverable is a self-contained HTML file, so there is no build step.
+    image: python:3.12-alpine
+    command: ["python", "/app/base44.serve.py"]
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./:/srv:ro
+      - ./base44.serve.py:/app/base44.serve.py:ro
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:3000/').read()"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 5s

@@ -1,0 +1,2697 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<title>گفتگوی تیکت — GodUpload</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  /* Apply the saved theme before first paint to avoid a flash. */
+  try {
+    var savedTheme = localStorage.getItem('gu-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.dataset.theme = savedTheme;
+    }
+  } catch (e) {}
+</script>
+<style>
+  /* ============================================================
+     GodUpload — Ticket conversation
+     Standalone prototype. No frameworks, no external JS.
+     ============================================================ */
+
+  :root {
+    color-scheme: dark;
+    --bg: #09090D;
+    --sidebar: #0D0D12;
+    --card: #121218;
+    --surface: #191920;
+    --elevated: #22222C;
+    --accent: #8B5CF6;
+    --accent-2: #A78BFA;
+    --accent-3: #6D28D9;
+    --accent-soft: rgba(139, 92, 246, .14);
+    --accent-line: rgba(139, 92, 246, .30);
+    --text: #F1F1F5;
+    --text-2: #A5A5B5;
+    --muted: #858596;
+    --success: #34D399;
+    --warning: #FBBF24;
+    --error: #F87171;
+    --border: rgba(255, 255, 255, .07);
+    --border-2: rgba(255, 255, 255, .12);
+    --bubble: rgba(255, 255, 255, .035);
+    --topbar-bg: rgba(9, 9, 13, .78);
+    --composer-fade: rgba(9, 9, 13, .55);
+    --shadow: 0 24px 60px -28px rgba(0, 0, 0, .9);
+    --shadow-sm: 0 8px 24px -14px rgba(0, 0, 0, .8);
+    --radius: 22px;
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg: #F5F5F8;
+    --sidebar: #FFFFFF;
+    --card: #FFFFFF;
+    --surface: #F7F7FA;
+    --elevated: #EFEFF5;
+    --accent: #7C3AED;
+    --accent-2: #7C3AED;
+    --accent-3: #6D28D9;
+    --accent-soft: rgba(124, 58, 237, .09);
+    --accent-line: rgba(124, 58, 237, .24);
+    --text: #111119;
+    --text-2: #5B5B6B;
+    --muted: #7A7A8C;
+    --success: #059669;
+    --warning: #D97706;
+    --error: #DC2626;
+    --border: rgba(17, 17, 25, .08);
+    --border-2: rgba(17, 17, 25, .14);
+    --bubble: rgba(17, 17, 25, .03);
+    --topbar-bg: rgba(245, 245, 248, .82);
+    --composer-fade: rgba(245, 245, 248, .7);
+    --shadow: 0 24px 60px -34px rgba(35, 25, 80, .28);
+    --shadow-sm: 0 8px 24px -18px rgba(35, 25, 80, .28);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  html { height: 100%; }
+
+  body {
+    font-family: 'Vazirmatn', 'Segoe UI', Tahoma, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(900px 520px at 88% -12%, rgba(139, 92, 246, .16), transparent 62%),
+      radial-gradient(760px 420px at 6% 108%, rgba(139, 92, 246, .09), transparent 65%);
+  }
+
+  [data-theme="light"] body::before {
+    background:
+      radial-gradient(900px 520px at 88% -12%, rgba(124, 58, 237, .10), transparent 62%),
+      radial-gradient(760px 420px at 6% 108%, rgba(124, 58, 237, .07), transparent 65%);
+  }
+
+  [hidden] { display: none !important; }
+
+  button { font-family: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 2px;
+  }
+
+  .icon {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ---------------- App shell ---------------- */
+
+  .app {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-height: 100dvh;
+  }
+
+  .sidebar {
+    width: 264px;
+    flex: 0 0 264px;
+    background: var(--sidebar);
+    border-inline-end: 1px solid var(--border);
+    padding: 22px 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    z-index: 60;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 4px 8px;
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .brand__mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: linear-gradient(140deg, #8B5CF6, #6D28D9);
+    box-shadow: 0 10px 22px -8px rgba(139, 92, 246, .8);
+  }
+
+  .brand__mark .icon { width: 20px; height: 20px; }
+
+  .brand__text { display: flex; flex-direction: column; gap: 1px; }
+
+  .brand__name { font-size: 15px; font-weight: 700; letter-spacing: .2px; }
+
+  .brand__name span { color: var(--accent-2); }
+
+  .brand__tag { font-size: 10px; color: var(--muted); }
+
+  .nav { display: flex; flex-direction: column; gap: 3px; }
+
+  .nav__label {
+    font-size: 10.5px;
+    color: var(--muted);
+    padding: 0 12px;
+    margin-bottom: 8px;
+    letter-spacing: .3px;
+  }
+
+  .nav__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    color: var(--text-2);
+    text-decoration: none;
+    font-size: 13px;
+    transition: background .18s ease, color .18s ease;
+  }
+
+  .nav__item .icon { width: 17px; height: 17px; opacity: .85; }
+
+  .nav__item:hover { background: var(--surface); color: var(--text); }
+
+  .nav__item[aria-current="page"] {
+    color: var(--text);
+    background: linear-gradient(90deg, rgba(139, 92, 246, .18), rgba(139, 92, 246, .03));
+    box-shadow: inset 0 0 0 1px var(--accent-line);
+  }
+
+  .nav__item[aria-current="page"] .icon { color: var(--accent-2); opacity: 1; }
+
+  .nav__badge {
+    margin-inline-start: auto;
+    font-size: 10px;
+    font-weight: 600;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    background: var(--accent-soft);
+    color: var(--accent-2);
+  }
+
+  .sidebar__foot { margin-top: auto; }
+
+  .user-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .user-chip__avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-2);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+  }
+
+  .user-chip__meta { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+
+  .user-chip__name { font-size: 12px; font-weight: 600; }
+
+  .user-chip__role { font-size: 10px; color: var(--muted); }
+
+  .main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------------- Topbar ---------------- */
+
+  .topbar {
+    height: 68px;
+    flex: 0 0 68px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--topbar-bg);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-2);
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+  }
+
+  .icon-btn:hover { background: var(--surface); color: var(--text); border-color: var(--border-2); }
+
+  .menu-btn { display: none; }
+
+  .crumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+    min-width: 0;
+  }
+
+  .crumbs a { color: var(--muted); text-decoration: none; transition: color .18s ease; }
+
+  .crumbs a:hover { color: var(--text); }
+
+  .crumbs__sep { opacity: .5; }
+
+  .crumbs__current {
+    color: var(--text);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar__spacer { flex: 1; }
+
+  .topbar__user {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 9px 5px 5px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 12px;
+    color: var(--text-2);
+  }
+
+  .topbar__user-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(140deg, #8B5CF6, #6D28D9);
+  }
+
+  /* ---------------- Workspace ---------------- */
+
+  .workspace {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 336px;
+    gap: 18px;
+    padding: 18px 22px 22px;
+    align-items: start;
+  }
+
+  /* ---------------- Conversation card ---------------- */
+
+  .conversation {
+    height: calc(100dvh - 68px - 40px);
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  /* Demo strip — clearly labelled, prototype only */
+  .demo-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .demo-bar::-webkit-scrollbar { display: none; }
+
+  .demo-bar__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--accent-2);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    padding: 4px 8px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  .demo-bar__tag .icon { width: 12px; height: 12px; }
+
+  .demo-bar__chips {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .demo-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-2);
+    font-size: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+  }
+
+  .demo-chip:hover { background: var(--elevated); color: var(--text); }
+
+  .demo-chip[aria-pressed="true"] {
+    background: var(--card);
+    border-color: var(--accent-line);
+    color: var(--text);
+  }
+
+  .demo-chip__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+  }
+
+  .demo-chip[data-ticket="open"] .demo-chip__dot { background: var(--accent-2); }
+  .demo-chip[data-ticket="answered"] .demo-chip__dot { background: var(--success); }
+  .demo-chip[data-ticket="customer_reply"] .demo-chip__dot { background: var(--warning); }
+  .demo-chip[data-ticket="closed"] .demo-chip__dot { background: var(--muted); }
+
+  .demo-bar__note {
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ---------------- Ticket header ---------------- */
+
+  .ticket-head {
+    padding: 14px 20px 16px;
+    border-bottom: 1px solid var(--border);
+    background:
+      radial-gradient(520px 140px at 88% 0%, rgba(139, 92, 246, .08), transparent 70%),
+      linear-gradient(180deg, rgba(139, 92, 246, .04), transparent);
+    flex: 0 0 auto;
+  }
+
+  .ticket-head__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 8px 6px 4px;
+    border-radius: 9px;
+    transition: color .18s ease, background .18s ease;
+  }
+
+  .back-link .icon { width: 15px; height: 15px; }
+
+  .back-link:hover { color: var(--text); background: var(--surface); }
+
+  .ticket-head__actions {
+    margin-inline-start: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ticket-head__main {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .ticket-head__mark {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    color: var(--accent-2);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+  }
+
+  .ticket-head__mark .icon { width: 20px; height: 20px; }
+
+  .ticket-head__title { min-width: 0; flex: 1; }
+
+  .ticket-head__title h1 {
+    margin: 2px 0 8px;
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.6;
+    letter-spacing: -.1px;
+    overflow-wrap: anywhere;
+  }
+
+  .chips {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 9px;
+    font-size: 11px;
+    color: var(--text-2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .chip .icon { width: 13px; height: 13px; color: var(--muted); }
+
+  .chip--code {
+    font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    letter-spacing: .4px;
+    direction: ltr;
+    color: var(--text-2);
+  }
+
+  .prio__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+  }
+
+  .prio--low .prio__dot { background: #60A5FA; }
+  .prio--normal .prio__dot { background: var(--text-2); }
+  .prio--high .prio__dot { background: var(--warning); }
+  .prio--urgent .prio__dot { background: var(--error); }
+  .prio--high { color: var(--warning); }
+  .prio--urgent { color: var(--error); }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+
+  .status__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .status--open {
+    color: var(--accent-2);
+    background: rgba(139, 92, 246, .12);
+    border-color: rgba(139, 92, 246, .26);
+  }
+
+  .status--answered {
+    color: var(--success);
+    background: rgba(52, 211, 153, .10);
+    border-color: rgba(52, 211, 153, .26);
+  }
+
+  .status--customer_reply {
+    color: var(--warning);
+    background: rgba(251, 191, 36, .10);
+    border-color: rgba(251, 191, 36, .26);
+  }
+
+  .status--closed {
+    color: var(--muted);
+    background: var(--surface);
+    border-color: var(--border-2);
+  }
+
+  [data-theme="light"] .status--open { background: rgba(124, 58, 237, .08); border-color: rgba(124, 58, 237, .22); }
+  [data-theme="light"] .status--answered { background: rgba(5, 150, 105, .08); border-color: rgba(5, 150, 105, .22); }
+  [data-theme="light"] .status--customer_reply { background: rgba(217, 119, 6, .09); border-color: rgba(217, 119, 6, .24); }
+
+  /* ---------------- Buttons ---------------- */
+
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 13px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border-2);
+    background: var(--surface);
+    color: var(--text);
+    white-space: nowrap;
+    transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+  }
+
+  .btn:hover { background: var(--elevated); border-color: var(--accent-line); }
+
+  .btn:active { transform: translateY(1px); }
+
+  .btn .icon { width: 15px; height: 15px; }
+
+  .btn--primary {
+    background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 10px 24px -12px rgba(139, 92, 246, .85);
+  }
+
+  .btn--primary:hover { background: linear-gradient(135deg, #9A6DF8, #7C3AED); border-color: transparent; }
+
+  .btn--danger {
+    color: var(--error);
+    border-color: rgba(248, 113, 113, .26);
+    background: rgba(248, 113, 113, .07);
+  }
+
+  .btn--danger:hover { background: rgba(248, 113, 113, .12); border-color: rgba(248, 113, 113, .4); }
+
+  .btn--ghost { background: transparent; border-color: var(--border); color: var(--text-2); }
+
+  .btn--ghost:hover { color: var(--text); background: var(--surface); border-color: var(--border-2); }
+
+  .btn.is-loading { color: transparent !important; pointer-events: none; }
+
+  .btn.is-loading::after {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, .35);
+    border-top-color: #fff;
+    animation: spin .7s linear infinite;
+  }
+
+  .btn--ghost.is-loading::after,
+  .btn--danger.is-loading::after {
+    border-color: rgba(139, 92, 246, .3);
+    border-top-color: var(--accent-2);
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .info-btn { display: none; }
+
+  /* ---------------- Thread ---------------- */
+
+  .thread-wrap {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+  }
+
+  .thread {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 20px 22px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: radial-gradient(620px 320px at 82% 0%, rgba(139, 92, 246, .05), transparent 70%);
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-2) transparent;
+  }
+
+  .thread::-webkit-scrollbar { width: 10px; }
+
+  .thread::-webkit-scrollbar-thumb {
+    background: var(--border-2);
+    border-radius: 99px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+
+  .day {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 10.5px;
+    margin: 2px 0;
+  }
+
+  .day::before, .day::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: var(--border);
+  }
+
+  .msg {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    animation: msgIn .32s cubic-bezier(.22, .8, .3, 1) both;
+  }
+
+  .msg--support {
+    flex-direction: row-reverse;
+  }
+
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .msg__avatar {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+  }
+
+  .msg__avatar .icon { width: 16px; height: 16px; }
+
+  .msg--customer .msg__avatar {
+    background: var(--surface);
+    color: var(--text-2);
+  }
+
+  .msg--support .msg__avatar {
+    color: #fff;
+    border-color: transparent;
+    background: linear-gradient(140deg, #8B5CF6, #6D28D9);
+    box-shadow: 0 8px 18px -10px rgba(139, 92, 246, .9);
+  }
+
+  .msg__body { max-width: min(78%, 620px); min-width: 0; }
+
+  .msg__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10.5px;
+    color: var(--muted);
+    margin: 0 4px 6px;
+  }
+
+  .msg__name { color: var(--text-2); font-weight: 500; }
+
+  .msg--support .msg__name { color: var(--accent-2); }
+
+  .msg__time { font-variant-numeric: tabular-nums; }
+
+  .bubble {
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .msg--customer .bubble { border-start-start-radius: 6px; }
+
+  .msg--support .bubble {
+    background: linear-gradient(150deg, rgba(139, 92, 246, .16), rgba(139, 92, 246, .05));
+    border-color: rgba(139, 92, 246, .24);
+    border-start-end-radius: 6px;
+  }
+
+  [data-theme="light"] .msg--support .bubble {
+    background: linear-gradient(150deg, rgba(124, 58, 237, .07), rgba(124, 58, 237, .02));
+    border-color: rgba(124, 58, 237, .18);
+  }
+
+  .msg__text {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 2;
+    color: var(--text);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    unicode-bidi: plaintext;
+  }
+
+  /* ---------------- Attachments ---------------- */
+
+  .attachments {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 11px;
+  }
+
+  .file {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 9px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, .2);
+    border: 1px solid var(--border);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color .18s ease, background .18s ease;
+  }
+
+  [data-theme="light"] .file { background: var(--surface); }
+
+  .file:hover { border-color: var(--accent-line); background: var(--accent-soft); }
+
+  .file__icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: var(--accent-2);
+    background: var(--accent-soft);
+  }
+
+  .file__icon .icon { width: 16px; height: 16px; }
+
+  .file__icon--image { color: #60A5FA; background: rgba(96, 165, 250, .12); }
+  .file__icon--pdf { color: var(--error); background: rgba(248, 113, 113, .10); }
+  .file__icon--archive { color: var(--warning); background: rgba(251, 191, 36, .10); }
+  .file__icon--text { color: var(--success); background: rgba(52, 211, 153, .10); }
+
+  .file__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .file__name {
+    font-size: 11.5px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    unicode-bidi: plaintext;
+  }
+
+  .file__sub { font-size: 10px; color: var(--muted); }
+
+  .file__dl {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    border: 1px solid transparent;
+    transition: color .18s ease, border-color .18s ease, background .18s ease;
+  }
+
+  .file__dl .icon { width: 15px; height: 15px; }
+
+  .file:hover .file__dl {
+    color: var(--accent-2);
+    border-color: var(--accent-line);
+    background: var(--card);
+  }
+
+  .file--local .file__dl { color: var(--muted); }
+
+  /* ---------------- Jump to latest ---------------- */
+
+  .jump-latest {
+    position: absolute;
+    inset-inline-end: 22px;
+    bottom: 16px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--elevated);
+    border: 1px solid var(--border-2);
+    color: var(--text);
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease, border-color .2s ease;
+    z-index: 5;
+  }
+
+  .jump-latest.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+
+  .jump-latest:hover { border-color: var(--accent-line); color: var(--accent-2); }
+
+  .jump-latest .icon { width: 17px; height: 17px; }
+
+  /* ---------------- Composer ---------------- */
+
+  .composer-zone {
+    flex: 0 0 auto;
+    border-top: 1px solid var(--border);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, transparent, var(--composer-fade));
+  }
+
+  .composer { display: flex; flex-direction: column; gap: 8px; }
+
+  .composer__box {
+    border: 1px solid var(--border-2);
+    border-radius: 16px;
+    background: var(--surface);
+    padding: 9px 12px 8px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+
+  .composer__box:focus-within {
+    border-color: var(--accent-line);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  .composer__box.is-invalid {
+    border-color: rgba(248, 113, 113, .55);
+    box-shadow: 0 0 0 4px rgba(248, 113, 113, .10);
+  }
+
+  #replyBody {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 13.5px;
+    line-height: 1.9;
+    resize: none;
+    min-height: 50px;
+    max-height: 168px;
+    outline: none;
+    padding: 2px 2px 0;
+    display: block;
+    unicode-bidi: plaintext;
+  }
+
+  #replyBody::placeholder { color: var(--muted); }
+
+  .composer__bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .attach-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-2);
+    font-size: 11px;
+    cursor: pointer;
+    transition: color .18s ease, background .18s ease, border-color .18s ease;
+  }
+
+  .attach-btn:hover { color: var(--accent-2); background: var(--accent-soft); border-color: var(--accent-line); }
+
+  .attach-btn .icon { width: 15px; height: 15px; }
+
+  .counter {
+    font-size: 10.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    margin-inline-end: auto;
+    padding-inline-start: 4px;
+    white-space: nowrap;
+  }
+
+  .counter.is-near { color: var(--warning); }
+
+  .send-btn {
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 11px;
+    border: 0;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+    box-shadow: 0 10px 22px -12px rgba(139, 92, 246, .9);
+    transition: filter .18s ease, transform .18s ease;
+  }
+
+  .send-btn:hover { filter: brightness(1.08); }
+  .send-btn:active { transform: translateY(1px); }
+  .send-btn:disabled { opacity: .6; cursor: not-allowed; }
+  .send-btn .icon { width: 16px; height: 16px; }
+
+  .send-btn.is-loading { color: transparent; pointer-events: none; }
+
+  .send-btn.is-loading::after {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, .35);
+    border-top-color: #fff;
+    animation: spin .7s linear infinite;
+  }
+
+  .send-btn { position: relative; }
+
+  .composer__hint {
+    margin: 0;
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.8;
+    padding-inline-start: 2px;
+  }
+
+  .composer__error {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 11px;
+    color: var(--error);
+    line-height: 1.7;
+  }
+
+  .composer__error .icon { width: 14px; height: 14px; }
+
+  .file-tray {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .draft {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 8px 6px 10px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 10.5px;
+    max-width: 100%;
+  }
+
+  .draft .icon { width: 13px; height: 13px; color: var(--accent-2); }
+
+  .draft__name {
+    max-width: 170px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-2);
+    unicode-bidi: plaintext;
+  }
+
+  .draft__remove {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    padding: 0;
+    transition: color .15s ease, background .15s ease;
+  }
+
+  .draft__remove:hover { color: var(--error); background: rgba(248, 113, 113, .12); }
+
+  .draft__remove .icon { width: 12px; height: 12px; }
+
+  /* Closed notice */
+
+  .closed-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 15px;
+    border: 1px dashed var(--border-2);
+    background: var(--surface);
+  }
+
+  .closed-note__icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    color: var(--accent-2);
+    background: var(--accent-soft);
+  }
+
+  .closed-note__icon .icon { width: 18px; height: 18px; }
+
+  .closed-note p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--text-2);
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* ---------------- Info panel ---------------- */
+
+  .info-panel {
+    position: sticky;
+    top: 86px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: calc(100dvh - 104px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-2) transparent;
+  }
+
+  .info-panel::-webkit-scrollbar { width: 8px; }
+  .info-panel::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 99px; }
+
+  .info-panel__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-2);
+  }
+
+  .info-panel__close { display: none; }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .panel__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .panel__head .icon { width: 15px; height: 15px; color: var(--accent-2); }
+
+  .code-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    margin-bottom: 6px;
+  }
+
+  .code-row__label { font-size: 10.5px; color: var(--muted); }
+
+  .code-row__value {
+    margin-inline-start: auto;
+    font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: .5px;
+    direction: ltr;
+    color: var(--text);
+  }
+
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 7px;
+    border: 1px solid var(--border-2);
+    background: var(--card);
+    color: var(--text-2);
+    font-size: 10px;
+    cursor: pointer;
+    transition: color .18s ease, border-color .18s ease, background .18s ease;
+  }
+
+  .copy-btn:hover { color: var(--accent-2); border-color: var(--accent-line); }
+
+  .copy-btn .icon { width: 12px; height: 12px; }
+
+  .copy-btn.is-copied { color: var(--success); border-color: rgba(52, 211, 153, .35); }
+
+  .rows { display: flex; flex-direction: column; }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 2px;
+    border-bottom: 1px solid var(--border);
+    font-size: 11.5px;
+  }
+
+  .row:last-child { border-bottom: 0; padding-bottom: 2px; }
+
+  .row__label {
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .row__label .icon { width: 13px; height: 13px; opacity: .8; }
+
+  .row__value { color: var(--text); font-weight: 500; text-align: end; }
+
+  .panel__text {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.95;
+    color: var(--text-2);
+  }
+
+  .panel--privacy { display: flex; gap: 11px; align-items: flex-start; }
+
+  .panel--privacy .panel__icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: var(--accent-2);
+    background: var(--accent-soft);
+  }
+
+  .panel--privacy .panel__icon .icon { width: 16px; height: 16px; }
+
+  .panel--privacy h3 {
+    margin: 0 0 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 4, 9, .6);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    z-index: 65;
+  }
+
+  .sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 4, 9, .6);
+    z-index: 55;
+    display: none;
+  }
+
+  /* ---------------- Dialog ---------------- */
+
+  .dialog {
+    border: 1px solid var(--border-2);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 20px;
+    padding: 24px;
+    width: min(420px, calc(100vw - 32px));
+    box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .85);
+    font-family: inherit;
+  }
+
+  .dialog[open] { animation: dialogIn .22s cubic-bezier(.22, .8, .3, 1); }
+
+  @keyframes dialogIn {
+    from { opacity: 0; transform: translateY(10px) scale(.98); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .dialog::backdrop {
+    background: rgba(4, 4, 9, .62);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+  }
+
+  .dialog__icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--accent-soft);
+    color: var(--accent-2);
+    margin-bottom: 14px;
+  }
+
+  .dialog__icon .icon { width: 21px; height: 21px; }
+
+  .dialog__icon--danger { background: rgba(248, 113, 113, .10); color: var(--error); }
+
+  .dialog h2 { margin: 0 0 8px; font-size: 15.5px; font-weight: 700; }
+
+  .dialog p { margin: 0 0 20px; font-size: 12px; line-height: 1.95; color: var(--text-2); }
+
+  .dialog__actions { display: flex; gap: 9px; justify-content: flex-end; }
+
+  /* ---------------- Toast ---------------- */
+
+  .toast {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 24px;
+    margin: 0 auto;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border-radius: 13px;
+    background: var(--elevated);
+    border: 1px solid var(--border-2);
+    color: var(--text);
+    font-size: 11.5px;
+    line-height: 1.7;
+    box-shadow: var(--shadow);
+    z-index: 200;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity .22s ease, transform .22s ease;
+  }
+
+  .toast.is-visible { opacity: 1; transform: none; }
+
+  @media (max-width: 640px) {
+    /* Keep the toast clear of the reply composer on phones. */
+    .toast { bottom: auto; top: 78px; transform: translateY(-12px); }
+    .toast.is-visible { transform: none; }
+  }
+
+  .toast .icon { width: 15px; height: 15px; color: var(--accent-2); }
+
+  .toast.toast--success .icon { color: var(--success); }
+
+  .toast.toast--error .icon { color: var(--error); }
+
+  /* ---------------- Responsive ---------------- */
+
+  @media (max-width: 1220px) {
+    .workspace { grid-template-columns: minmax(0, 1fr) 304px; }
+  }
+
+  @media (max-width: 1024px) {
+    .menu-btn { display: inline-grid; }
+
+    .sidebar {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-start: 0;
+      transform: translateX(102%);
+      transition: transform .26s cubic-bezier(.22, .8, .3, 1);
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar.is-open { transform: none; }
+
+    .sidebar-backdrop.is-open { display: block; }
+
+    .workspace {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 12px;
+    }
+
+    .conversation { height: calc(100dvh - 68px - 24px); min-height: 0; }
+
+    .info-btn { display: inline-flex; }
+
+    .info-panel {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-end: 0;
+      width: min(360px, 90vw);
+      max-height: none;
+      padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+      background: var(--bg);
+      border-inline-start: 1px solid var(--border);
+      transform: translateX(-104%);
+      visibility: hidden;
+      transition: transform .26s cubic-bezier(.22, .8, .3, 1), visibility .26s;
+      z-index: 70;
+      overflow-y: auto;
+    }
+
+    .info-panel.is-open { transform: none; visibility: visible; }
+
+    .info-panel__close { display: inline-grid; }
+
+    .topbar { padding: 0 14px; }
+
+    .topbar__user span { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    .crumbs__current { max-width: 120px; }
+
+    .conversation { border-radius: 18px; }
+
+    .ticket-head { padding: 12px 14px 14px; }
+
+    .ticket-head__row { margin-bottom: 10px; }
+
+    .ticket-head__title h1 { font-size: 14.5px; margin-bottom: 7px; }
+
+    .ticket-head__mark { display: none; }
+
+    .back-link span { display: none; }
+
+    .back-link { padding: 6px; }
+
+    .ticket-head__actions .btn span { display: none; }
+
+    .ticket-head__actions .btn { width: 36px; padding: 0; }
+
+    .thread { padding: 16px 12px 20px; gap: 15px; }
+
+    .msg__body { max-width: 86%; }
+
+    .msg__avatar { width: 30px; height: 30px; flex-basis: 30px; border-radius: 10px; }
+
+    .bubble { padding: 11px 12px; }
+
+    .msg__text { font-size: 13px; line-height: 1.95; }
+
+    .composer-zone { padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); }
+
+    .composer__hint { font-size: 9.5px; }
+
+    .send-btn { padding: 0 13px; }
+
+    .demo-bar { padding: 8px 12px; }
+
+    .demo-bar__note { display: none; }
+
+    .closed-note { flex-wrap: wrap; }
+
+    .closed-note .btn { width: 100%; margin-inline-start: 0; }
+
+    .jump-latest { inset-inline-end: 14px; bottom: 10px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Icon sprite (Lucide-style, inline) -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></symbol>
+  <symbol id="i-life" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><path d="M21 14v3a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 14v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/><path d="M21 17v1a3 3 0 0 1-3 3h-4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+</svg>
+
+<div class="app">
+  <!-- Authenticated sidebar (reused shell) -->
+  <aside class="sidebar" id="sidebar" aria-label="ناوبری اصلی">
+    <a class="brand" href="/dashboard.php" data-demo-nav>
+      <span class="brand__mark" aria-hidden="true"><svg class="icon"><use href="#i-upload"></use></svg></span>
+      <span class="brand__text">
+        <span class="brand__name">God<span>Upload</span></span>
+        <span class="brand__tag">فضای ابری حرفه‌ای</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="بخش‌ها">
+      <span class="nav__label">فضای کاری</span>
+      <a class="nav__item" href="/dashboard.php" data-demo-nav><svg class="icon"><use href="#i-grid"></use></svg><span>داشبورد</span></a>
+      <a class="nav__item" href="/uploads.php" data-demo-nav><svg class="icon"><use href="#i-upload"></use></svg><span>آپلودها</span></a>
+      <a class="nav__item" href="/support-tickets.php" data-demo-nav aria-current="page"><svg class="icon"><use href="#i-life"></use></svg><span>تیکت‌های پشتیبانی</span><span class="nav__badge">۲</span></a>
+      <a class="nav__item" href="/billing.php" data-demo-nav><svg class="icon"><use href="#i-card"></use></svg><span>اشتراک و صورت‌حساب</span></a>
+      <span class="nav__label" style="margin-top:14px">حساب</span>
+      <a class="nav__item" href="/settings.php" data-demo-nav><svg class="icon"><use href="#i-settings"></use></svg><span>تنظیمات</span></a>
+    </nav>
+
+    <div class="sidebar__foot">
+      <div class="user-chip">
+        <span class="user-chip__avatar" aria-hidden="true">م</span>
+        <span class="user-chip__meta">
+          <span class="user-chip__name">مهدی رضایی</span>
+          <span class="user-chip__role">مشتری — پلن حرفه‌ای</span>
+        </span>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-controls="sidebar" aria-expanded="false">
+        <svg class="icon"><use href="#i-menu"></use></svg>
+      </button>
+
+      <div class="crumbs">
+        <a href="/support-tickets.php" data-demo-nav>پشتیبانی</a>
+        <span class="crumbs__sep">/</span>
+        <span class="crumbs__current">گفتگوی تیکت</span>
+      </div>
+
+      <span class="topbar__spacer"></span>
+
+      <button class="icon-btn" id="themeBtn" aria-label="تغییر پوسته" title="تغییر پوسته">
+        <svg class="icon" id="themeIconDark"><use href="#i-sun"></use></svg>
+        <svg class="icon" id="themeIconLight" hidden><use href="#i-moon"></use></svg>
+      </button>
+
+      <div class="topbar__user">
+        <span class="topbar__user-avatar" aria-hidden="true">م</span>
+        <span>مهدی رضایی</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="conversation" aria-label="گفتگوی تیکت">
+        <!-- Prototype-only switcher; not part of production ticket.php -->
+        <div class="demo-bar">
+          <span class="demo-bar__tag"><svg class="icon"><use href="#i-inbox"></use></svg>نمونهٔ نمایشی</span>
+          <div class="demo-bar__chips" role="group" aria-label="انتخاب نمونهٔ تیکت">
+            <button type="button" class="demo-chip" data-ticket="open" aria-pressed="true"><span class="demo-chip__dot"></span>باز</button>
+            <button type="button" class="demo-chip" data-ticket="answered" aria-pressed="false"><span class="demo-chip__dot"></span>پاسخ داده شده</button>
+            <button type="button" class="demo-chip" data-ticket="customer_reply" aria-pressed="false"><span class="demo-chip__dot"></span>پاسخ مشتری</button>
+            <button type="button" class="demo-chip" data-ticket="closed" aria-pressed="false"><span class="demo-chip__dot"></span>بسته شده</button>
+          </div>
+          <span class="demo-bar__note">داده‌ها واقعی نیستند</span>
+        </div>
+
+        <div class="ticket-head">
+          <div class="ticket-head__row">
+            <a class="back-link" href="/support-tickets.php" data-demo-nav aria-label="بازگشت به فهرست تیکت‌ها">
+              <svg class="icon"><use href="#i-arrow-right"></use></svg>
+              <span>بازگشت به تیکت‌ها</span>
+            </a>
+            <div class="ticket-head__actions">
+              <button type="button" class="btn btn--ghost info-btn" id="infoBtn" aria-controls="infoPanel" aria-expanded="false" aria-label="اطلاعات تیکت">
+                <svg class="icon"><use href="#i-info"></use></svg><span>اطلاعات</span>
+              </button>
+              <button type="button" class="btn btn--danger" id="ticketAction">
+                <svg class="icon"><use href="#i-lock"></use></svg><span>بستن تیکت</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ticket-head__main">
+            <span class="ticket-head__mark" aria-hidden="true"><svg class="icon"><use href="#i-headset"></use></svg></span>
+            <div class="ticket-head__title">
+              <h1 id="ticketSubject">—</h1>
+              <div class="chips" id="ticketChips"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="thread-wrap">
+          <div class="thread" id="thread" role="log" aria-label="پیام‌های گفتگو" aria-live="polite"></div>
+          <button type="button" class="jump-latest" id="jumpLatest" aria-label="رفتن به آخرین پیام">
+            <svg class="icon"><use href="#i-chevron-down"></use></svg>
+          </button>
+        </div>
+
+        <div class="composer-zone">
+          <!--
+            Production compatibility:
+            method="post" enctype="multipart/form-data" with fields csrf, body, attachments[]
+            In this prototype the submit is intercepted and never sent.
+          -->
+          <form class="composer" id="replyForm" method="post" enctype="multipart/form-data" action="/ticket.php" novalidate>
+            <input type="hidden" name="csrf" value="demo-csrf-token">
+
+            <div class="file-tray" id="fileTray"></div>
+
+            <div class="composer__box" id="composerBox">
+              <textarea id="replyBody" name="body" maxlength="10000" rows="2"
+                        placeholder="پاسخ خود را بنویس..." aria-describedby="composerHint"></textarea>
+              <div class="composer__bar">
+                <button type="button" class="attach-btn" id="attachBtn">
+                  <svg class="icon"><use href="#i-paperclip"></use></svg><span>پیوست</span>
+                </button>
+                <input type="file" id="fileInput" name="attachments[]" multiple hidden
+                       accept="image/*,.pdf,.doc,.docx,.txt,.log,.zip,.rar,.7z">
+                <span class="counter" id="counter">۰ / ۱۰٬۰۰۰</span>
+                <button type="submit" class="send-btn" id="sendBtn">
+                  <span>ارسال پاسخ</span>
+                  <svg class="icon"><use href="#i-send"></use></svg>
+                </button>
+              </div>
+            </div>
+
+            <p class="composer__hint" id="composerHint">
+              حداقل ۲ و حداکثر ۱۰٬۰۰۰ کاراکتر • حداکثر ۵۰ مگابایت برای هر پیوست • Enter برای خط جدید، Ctrl + Enter برای ارسال
+            </p>
+            <p class="composer__error" id="composerError" hidden>
+              <svg class="icon"><use href="#i-alert"></use></svg><span></span>
+            </p>
+          </form>
+
+          <div class="closed-note" id="closedNote" hidden>
+            <span class="closed-note__icon" aria-hidden="true"><svg class="icon"><use href="#i-lock"></use></svg></span>
+            <p>این تیکت بسته شده است. برای ادامه گفتگو آن را دوباره باز کنید.</p>
+            <button type="button" class="btn btn--primary" id="reopenInline">
+              <svg class="icon"><use href="#i-rotate"></use></svg><span>بازکردن دوباره</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="info-panel" id="infoPanel" aria-label="اطلاعات تیکت">
+        <div class="info-panel__head">
+          <span>اطلاعات تیکت</span>
+          <button type="button" class="icon-btn info-panel__close" id="infoClose" aria-label="بستن اطلاعات">
+            <svg class="icon"><use href="#i-x"></use></svg>
+          </button>
+        </div>
+
+        <section class="panel">
+          <div class="panel__head"><svg class="icon"><use href="#i-info"></use></svg>مشخصات گفتگو</div>
+
+          <div class="code-row">
+            <span class="code-row__label">کد تیکت</span>
+            <span class="code-row__value" id="infoCode">GUP-0000</span>
+            <button type="button" class="copy-btn" id="copyCode" aria-label="کپی کد تیکت">
+              <svg class="icon"><use href="#i-copy"></use></svg><span>کپی</span>
+            </button>
+          </div>
+
+          <div class="rows">
+            <div class="row">
+              <span class="row__label"><svg class="icon"><use href="#i-life"></use></svg>دپارتمان</span>
+              <span class="row__value" id="infoDept">—</span>
+            </div>
+            <div class="row">
+              <span class="row__label"><svg class="icon"><use href="#i-tag"></use></svg>اولویت</span>
+              <span class="row__value" id="infoPriority"></span>
+            </div>
+            <div class="row">
+              <span class="row__label"><svg class="icon"><use href="#i-inbox"></use></svg>وضعیت</span>
+              <span class="row__value" id="infoStatus"></span>
+            </div>
+            <div class="row">
+              <span class="row__label"><svg class="icon"><use href="#i-calendar"></use></svg>تاریخ ایجاد</span>
+              <span class="row__value" id="infoCreated">—</span>
+            </div>
+            <div class="row">
+              <span class="row__label"><svg class="icon"><use href="#i-clock"></use></svg>آخرین پیام</span>
+              <span class="row__value" id="infoUpdated">—</span>
+            </div>
+            <div class="row">
+              <span class="row__label"><svg class="icon"><use href="#i-paperclip"></use></svg>پیوست‌ها</span>
+              <span class="row__value" id="infoAttachments">—</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel--privacy">
+          <span class="panel__icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"></use></svg></span>
+          <div>
+            <h3>گفتگوی خصوصی</h3>
+            <p class="panel__text">این گفتگو فقط برای شما و تیم پشتیبانی GodUpload قابل مشاهده است. پیوست‌ها از مسیر امن و احراز هویت‌شده دریافت می‌شوند.</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+
+<!-- Confirmation dialog (close / reopen) -->
+<dialog class="dialog" id="actionDialog" aria-labelledby="dialogTitle" aria-describedby="dialogText">
+  <div class="dialog__icon" id="dialogIcon"></div>
+  <h2 id="dialogTitle">بستن تیکت</h2>
+  <p id="dialogText"></p>
+  <div class="dialog__actions">
+    <button type="button" class="btn btn--ghost" id="dialogCancel">انصراف</button>
+    <button type="button" class="btn btn--danger" id="dialogConfirm">بستن تیکت</button>
+  </div>
+</dialog>
+
+<!--
+  Production route compatibility (never submitted in this prototype):
+  POST /ticket-action.php with csrf, id, action = close | reopen
+-->
+<form id="ticketActionForm" method="post" action="/ticket-action.php" hidden>
+  <input type="hidden" name="csrf" value="demo-csrf-token">
+  <input type="hidden" name="id" id="actionTicketId" value="0">
+  <input type="hidden" name="action" id="actionType" value="close">
+</form>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg class="icon"><use href="#i-info"></use></svg>
+  <span id="toastText"></span>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     Sample data — clearly labelled demo tickets.
+     Production values map 1:1 to ticket.php:
+       status: open | answered | customer_reply | closed
+       dept:   technical | billing | account
+       priority: low | normal | high | urgent
+     ============================================================ */
+
+  var TICKETS = [
+    {
+      id: 'open',
+      code: 'GUP-2481',
+      subject: 'آپلود فایل ۲.۴ گیگابایتی در ۸۵٪ متوقف می‌شود',
+      dept: 'technical',
+      priority: 'high',
+      status: 'open',
+      created: 'امروز — ۱۴:۳۲',
+      updated: 'امروز — ۱۶:۰۵',
+      messages: [
+        {
+          from: 'customer', day: 'امروز', time: '۱۴:۳۲',
+          text: 'سلام،\nموقع آپلود یک فایل ۲.۴ گیگابایتی، پیشرفت آپلود حدود ۸۵٪ متوقف می‌شود و پیام «اتصال قطع شد» نمایش داده می‌شود. اینترنت من پایدار است و دو بار هم تلاش کردم.\nفایل لاگ خطا و تصویر پیام را پیوست کردم.',
+          attachments: [
+            { id: 'ATT-8841', name: 'error-log.txt', size: '۱۲ کیلوبایت', kind: 'text' },
+            { id: 'ATT-8842', name: 'upload-error.png', size: '۸۴۰ کیلوبایت', kind: 'image' }
+          ]
+        },
+        {
+          from: 'support', day: 'امروز', time: '۱۵:۱۰',
+          text: 'سلام، از گزارش دقیق شما ممنونیم.\nلطفاً یک بار حافظهٔ موقت مرورگر را پاک کنید و آپلود را با اتصال سیمی امتحان کنید. اگر مشکل ادامه داشت، شناسهٔ آپلود (Upload ID) را برای ما بفرستید تا از سمت سرور بررسی کنیم.',
+          attachments: []
+        },
+        {
+          from: 'customer', day: 'امروز', time: '۱۶:۰۵',
+          text: 'حافظهٔ موقت را پاک کردم و با کابل هم امتحان کردم؛ دقیقاً همان‌جا متوقف شد.\nشناسهٔ آپلود: up_9f3a2b71',
+          attachments: []
+        }
+      ]
+    },
+    {
+      id: 'answered',
+      code: 'GUP-2470',
+      subject: 'فاکتور پرداخت پلن حرفه‌ای صادر نشده است',
+      dept: 'billing',
+      priority: 'normal',
+      status: 'answered',
+      created: '۲ روز پیش — ۰۹:۱۸',
+      updated: '۲ روز پیش — ۱۱:۰۲',
+      messages: [
+        {
+          from: 'customer', day: '۲ روز پیش', time: '۰۹:۱۸',
+          text: 'سلام، دیروز پلن حرفه‌ای را تمدید کردم و مبلغ از حسابم کسر شد، اما فاکتور در بخش صورت‌حساب نمایش داده نمی‌شود. لطفاً فاکتور رسمی را ارسال کنید.',
+          attachments: []
+        },
+        {
+          from: 'support', day: '۲ روز پیش', time: '۱۱:۰۲',
+          text: 'سلام، پرداخت شما تأیید شد و فاکتور رسمی صادر شده است.\nنسخهٔ PDF فاکتور را پیوست کردم. همچنین می‌توانید از مسیر «اشتراک و صورت‌حساب» آن را دانلود کنید.',
+          attachments: [
+            { id: 'ATT-8830', name: 'invoice-GUP-2470.pdf', size: '۲۱۰ کیلوبایت', kind: 'pdf' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'customer_reply',
+      code: 'GUP-2455',
+      subject: 'درخواست افزایش فضای ذخیره‌سازی',
+      dept: 'account',
+      priority: 'low',
+      status: 'customer_reply',
+      created: '۴ روز پیش — ۱۷:۴۰',
+      updated: '۴ روز پیش — ۱۹:۰۲',
+      messages: [
+        {
+          from: 'customer', day: '۴ روز پیش', time: '۱۷:۴۰',
+          text: 'سلام، فضای ذخیره‌سازی فعلی من پر شده است. امکان ارتقا به ۵۰۰ گیگابایت وجود دارد؟ هزینهٔ ماهانه چقدر می‌شود؟',
+          attachments: []
+        },
+        {
+          from: 'support', day: '۴ روز پیش', time: '۱۸:۱۵',
+          text: 'سلام، بله امکان ارتقا وجود دارد. پلن ۵۰۰ گیگابایتی ماهانه ۳۹۰٬۰۰۰ تومان است و فضای فعلی شما به آن اضافه می‌شود.\nبرای فعال‌سازی کافی است از بخش «اشتراک» پلن را تغییر دهید؛ اگر ترجیح می‌دهید، همین‌جا هم می‌توانیم ثبت کنیم.',
+          attachments: []
+        },
+        {
+          from: 'customer', day: '۴ روز پیش', time: '۱۹:۰۲',
+          text: 'ممنون. لطفاً همین‌جا ثبت کنید. آیا تفاوت هزینهٔ این ماه به‌صورت محاسبهٔ روزشمار دریافت می‌شود؟',
+          attachments: []
+        }
+      ]
+    },
+    {
+      id: 'closed',
+      code: 'GUP-2399',
+      subject: 'بازیابی رمز عبور و تأیید ایمیل',
+      dept: 'account',
+      priority: 'high',
+      status: 'closed',
+      created: '۱۰ روز پیش — ۱۱:۰۵',
+      updated: '۹ روز پیش — ۱۲:۵۵',
+      messages: [
+        {
+          from: 'customer', day: '۱۰ روز پیش', time: '۱۱:۰۵',
+          text: 'سلام، ایمیل تأیید حساب را دریافت نمی‌کنم و در نتیجه نمی‌توانم رمز عبورم را بازیابی کنم. پوشهٔ Spam را هم بررسی کردم.',
+          attachments: [
+            { id: 'ATT-8790', name: 'email-settings.zip', size: '۱.۲ مگابایت', kind: 'archive' }
+          ]
+        },
+        {
+          from: 'support', day: '۱۰ روز پیش', time: '۱۲:۲۰',
+          text: 'سلام، دامنهٔ ایمیل شما در لیست مسدود ارسال قرار داشت و اکنون رفع شده است.\nلطفاً دوباره درخواست بازیابی رمز را ارسال کنید؛ ایمیل تأیید در چند دقیقهٔ آینده دریافت می‌شود.',
+          attachments: []
+        },
+        {
+          from: 'customer', day: '۹ روز پیش', time: '۱۲:۴۸',
+          text: 'دریافت شد و رمز را تغییر دادم. ممنون از پیگیری سریع.',
+          attachments: []
+        },
+        {
+          from: 'support', day: '۹ روز پیش', time: '۱۲:۵۵',
+          text: 'خوشحالیم که مشکل حل شد. اگر سؤال دیگری داشتید در خدمتیم.',
+          attachments: []
+        }
+      ]
+    }
+  ];
+
+  var STATUS = {
+    open: { label: 'باز', cls: 'status--open' },
+    answered: { label: 'پاسخ داده شده', cls: 'status--answered' },
+    customer_reply: { label: 'پاسخ مشتری', cls: 'status--customer_reply' },
+    closed: { label: 'بسته شده', cls: 'status--closed' }
+  };
+
+  var PRIORITY = {
+    low: { label: 'کم', cls: 'prio--low' },
+    normal: { label: 'معمولی', cls: 'prio--normal' },
+    high: { label: 'بالا', cls: 'prio--high' },
+    urgent: { label: 'فوری', cls: 'prio--urgent' }
+  };
+
+  var DEPT = {
+    technical: 'پشتیبانی فنی',
+    billing: 'مالی و پرداخت',
+    account: 'حساب کاربری'
+  };
+
+  var MAX_CHARS = 10000;
+  var MIN_CHARS = 2;
+  var MAX_FILE_BYTES = 50 * 1024 * 1024;
+
+  var currentId = 'open';
+  var draftFiles = [];
+  var submitting = false;
+  var toastTimer = null;
+  var lastDialogTrigger = null;
+
+  /* ---------------- Helpers ---------------- */
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+
+  function current() {
+    for (var i = 0; i < TICKETS.length; i++) {
+      if (TICKETS[i].id === currentId) return TICKETS[i];
+    }
+    return TICKETS[0];
+  }
+
+  function faDigits(value) {
+    return String(value).replace(/\d/g, function (d) {
+      return '۰۱۲۳۴۵۶۷۸۹'[Number(d)];
+    });
+  }
+
+  function fmtNum(n) {
+    try { return new Intl.NumberFormat('fa-IR').format(n); }
+    catch (e) { return faDigits(n); }
+  }
+
+  function fmtSize(bytes) {
+    if (bytes >= 1048576) {
+      var mb = (bytes / 1048576).toFixed(1).replace(/\.0$/, '');
+      return faDigits(mb) + ' مگابایت';
+    }
+    if (bytes >= 1024) return faDigits(Math.round(bytes / 1024)) + ' کیلوبایت';
+    return faDigits(bytes) + ' بایت';
+  }
+
+  function icon(name) {
+    return '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"></use></svg>';
+  }
+
+  function fileKind(name) {
+    var ext = String(name).split('.').pop().toLowerCase();
+    if (['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'bmp'].indexOf(ext) > -1) return 'image';
+    if (ext === 'pdf') return 'pdf';
+    if (['zip', 'rar', '7z', 'tar', 'gz'].indexOf(ext) > -1) return 'archive';
+    if (['txt', 'log', 'csv', 'json', 'md'].indexOf(ext) > -1) return 'text';
+    return 'file';
+  }
+
+  function fileIconName(kind) {
+    if (kind === 'image') return 'image';
+    if (kind === 'archive') return 'archive';
+    return 'file';
+  }
+
+  function countAttachments(ticket) {
+    var total = 0;
+    ticket.messages.forEach(function (m) {
+      total += (m.attachments || []).length;
+    });
+    return total;
+  }
+
+  function statusPill(status) {
+    var s = STATUS[status] || STATUS.open;
+    var el = document.createElement('span');
+    el.className = 'status ' + s.cls;
+    el.innerHTML = '<span class="status__dot"></span><span></span>';
+    el.lastElementChild.textContent = s.label;
+    return el;
+  }
+
+  function priorityChip(priority) {
+    var p = PRIORITY[priority] || PRIORITY.normal;
+    var el = document.createElement('span');
+    el.className = 'chip ' + p.cls;
+    el.innerHTML = '<span class="prio__dot"></span><span></span>';
+    el.lastElementChild.textContent = p.label;
+    return el;
+  }
+
+  function simpleChip(label, iconName) {
+    var el = document.createElement('span');
+    el.className = 'chip';
+    if (iconName) el.insertAdjacentHTML('afterbegin', icon(iconName));
+    el.appendChild(document.createTextNode(label));
+    return el;
+  }
+
+  /* ---------------- Elements ---------------- */
+
+  var thread = $('#thread');
+  var jumpLatest = $('#jumpLatest');
+  var ticketSubject = $('#ticketSubject');
+  var ticketChips = $('#ticketChips');
+  var ticketAction = $('#ticketAction');
+  var replyForm = $('#replyForm');
+  var replyBody = $('#replyBody');
+  var composerBox = $('#composerBox');
+  var composerError = $('#composerError');
+  var counter = $('#counter');
+  var fileInput = $('#fileInput');
+  var fileTray = $('#fileTray');
+  var sendBtn = $('#sendBtn');
+  var closedNote = $('#closedNote');
+  var infoPanel = $('#infoPanel');
+  var infoBtn = $('#infoBtn');
+  var sheetBackdrop = $('#sheetBackdrop');
+  var actionDialog = $('#actionDialog');
+  var dialogIcon = $('#dialogIcon');
+  var dialogTitle = $('#dialogTitle');
+  var dialogText = $('#dialogText');
+  var dialogConfirm = $('#dialogConfirm');
+  var dialogCancel = $('#dialogCancel');
+  var toastEl = $('#toast');
+  var toastText = $('#toastText');
+
+  /* ---------------- Render ---------------- */
+
+  function renderHeader() {
+    var t = current();
+
+    ticketSubject.textContent = t.subject;
+    ticketChips.innerHTML = '';
+    ticketChips.appendChild(statusPill(t.status));
+    ticketChips.appendChild(simpleChip(DEPT[t.dept] || t.dept, 'life'));
+    ticketChips.appendChild(priorityChip(t.priority));
+    ticketChips.appendChild(simpleChip(t.code, null)).classList.add('chip--code');
+
+    var closed = t.status === 'closed';
+    ticketAction.classList.toggle('btn--danger', !closed);
+    ticketAction.classList.toggle('btn--primary', closed);
+    ticketAction.innerHTML = icon(closed ? 'rotate' : 'lock') +
+      '<span>' + (closed ? 'بازکردن دوباره' : 'بستن تیکت') + '</span>';
+    ticketAction.setAttribute('data-mode', closed ? 'reopen' : 'close');
+    ticketAction.setAttribute('aria-label', closed ? 'بازکردن دوبارهٔ تیکت' : 'بستن تیکت');
+
+    document.title = 'تیکت ' + t.code + ' — GodUpload';
+    $('#actionTicketId').value = t.code.replace(/\D/g, '');
+  }
+
+  function renderInfo() {
+    var t = current();
+    $('#infoCode').textContent = t.code;
+    $('#infoDept').textContent = DEPT[t.dept] || t.dept;
+
+    var priorityWrap = $('#infoPriority');
+    priorityWrap.innerHTML = '';
+    priorityWrap.appendChild(priorityChip(t.priority));
+
+    var statusWrap = $('#infoStatus');
+    statusWrap.innerHTML = '';
+    statusWrap.appendChild(statusPill(t.status));
+
+    $('#infoCreated').textContent = t.created;
+    $('#infoUpdated').textContent = t.updated;
+
+    var count = countAttachments(t);
+    $('#infoAttachments').textContent = count ? fmtNum(count) + ' فایل' : 'بدون پیوست';
+  }
+
+  function attachmentsNode(attachments) {
+    var wrap = document.createElement('div');
+    wrap.className = 'attachments';
+
+    attachments.forEach(function (att) {
+      var isDemo = String(att.id || '').indexOf('ATT-') === 0;
+      var card = document.createElement(isDemo ? 'a' : 'div');
+      card.className = 'file' + (isDemo ? '' : ' file--local');
+
+      if (isDemo) {
+        card.href = '/ticket-attachment.php?id=' + encodeURIComponent(att.id);
+        card.setAttribute('data-demo-attachment', att.id);
+        card.setAttribute('aria-label', 'دانلود پیوست ' + att.name);
+      }
+
+      var kind = att.kind || fileKind(att.name);
+      var iconWrap = document.createElement('span');
+      iconWrap.className = 'file__icon file__icon--' + kind;
+      iconWrap.innerHTML = icon(fileIconName(kind));
+
+      var meta = document.createElement('span');
+      meta.className = 'file__meta';
+
+      var name = document.createElement('span');
+      name.className = 'file__name';
+      name.dir = 'auto';
+      name.textContent = att.name;
+
+      var sub = document.createElement('span');
+      sub.className = 'file__sub';
+      sub.textContent = att.size + (isDemo ? '' : ' • پیوست پیش‌نمایش');
+
+      meta.appendChild(name);
+      meta.appendChild(sub);
+
+      var action = document.createElement('span');
+      action.className = 'file__dl';
+      action.innerHTML = icon(isDemo ? 'download' : 'paperclip');
+      if (!isDemo) action.title = 'این پیوست در نمونه ارسال نمی‌شود';
+
+      card.appendChild(iconWrap);
+      card.appendChild(meta);
+      card.appendChild(action);
+      wrap.appendChild(card);
+    });
+
+    return wrap;
+  }
+
+  function messageNode(msg) {
+    var isSupport = msg.from === 'support';
+    var article = document.createElement('article');
+    article.className = 'msg ' + (isSupport ? 'msg--support' : 'msg--customer');
+
+    var avatar = document.createElement('span');
+    avatar.className = 'msg__avatar';
+    avatar.setAttribute('aria-hidden', 'true');
+    if (isSupport) avatar.innerHTML = icon('headset');
+    else avatar.innerHTML = icon('user');
+
+    var body = document.createElement('div');
+    body.className = 'msg__body';
+
+    var meta = document.createElement('div');
+    meta.className = 'msg__meta';
+
+    var name = document.createElement('span');
+    name.className = 'msg__name';
+    name.textContent = isSupport ? 'پشتیبانی GodUpload' : 'شما';
+
+    var time = document.createElement('span');
+    time.className = 'msg__time';
+    time.textContent = msg.time;
+
+    meta.appendChild(name);
+    meta.appendChild(time);
+
+    var bubble = document.createElement('div');
+    bubble.className = 'bubble';
+
+    var text = document.createElement('p');
+    text.className = 'msg__text';
+    text.dir = 'auto';
+    text.textContent = msg.text;
+
+    bubble.appendChild(text);
+    if (msg.attachments && msg.attachments.length) {
+      bubble.appendChild(attachmentsNode(msg.attachments));
+    }
+
+    body.appendChild(meta);
+    body.appendChild(bubble);
+    article.appendChild(avatar);
+    article.appendChild(body);
+    article.setAttribute('aria-label', (isSupport ? 'پیام پشتیبانی' : 'پیام شما') + ' — ' + msg.time);
+
+    return article;
+  }
+
+  function dayDivider(label) {
+    var el = document.createElement('div');
+    el.className = 'day';
+    el.textContent = label;
+    return el;
+  }
+
+  function isNearBottom() {
+    return thread.scrollHeight - thread.scrollTop - thread.clientHeight < 96;
+  }
+
+  function scrollToBottom(smooth) {
+    if (typeof thread.scrollTo === 'function') {
+      thread.scrollTo({ top: thread.scrollHeight, behavior: smooth ? 'smooth' : 'auto' });
+    } else {
+      thread.scrollTop = thread.scrollHeight;
+    }
+  }
+
+  function updateJump() {
+    jumpLatest.classList.toggle('is-visible', !isNearBottom());
+  }
+
+  function renderThread(forceBottom) {
+    var t = current();
+    var near = isNearBottom();
+    var previousHeight = thread.scrollHeight;
+    var previousTop = thread.scrollTop;
+
+    thread.innerHTML = '';
+    var lastDay = null;
+
+    t.messages.forEach(function (msg) {
+      if (msg.day && msg.day !== lastDay) {
+        thread.appendChild(dayDivider(msg.day));
+        lastDay = msg.day;
+      }
+      thread.appendChild(messageNode(msg));
+    });
+
+    if (forceBottom) {
+      scrollToBottom(false);
+    } else if (near) {
+      scrollToBottom(false);
+    } else {
+      /* Keep the reader's position when older messages are in view. */
+      var delta = thread.scrollHeight - previousHeight;
+      thread.scrollTop = previousTop + (delta > 0 ? delta : 0);
+    }
+
+    requestAnimationFrame(updateJump);
+  }
+
+  function renderComposer() {
+    var closed = current().status === 'closed';
+    replyForm.hidden = closed;
+    closedNote.hidden = !closed;
+    hideComposerError();
+  }
+
+  function renderAll(forceBottom) {
+    renderHeader();
+    renderThread(forceBottom);
+    renderInfo();
+    renderComposer();
+    renderTray();
+    updateCounter();
+
+    var chips = document.querySelectorAll('.demo-chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute('aria-pressed', chips[i].dataset.ticket === currentId ? 'true' : 'false');
+    }
+  }
+
+  /* ---------------- Composer: counter, tray, validation ---------------- */
+
+  function updateCounter() {
+    var len = replyBody.value.length;
+    counter.textContent = faDigits(len) + ' / ۱۰٬۰۰۰';
+    counter.classList.toggle('is-near', len > MAX_CHARS - 500);
+  }
+
+  function autoGrow() {
+    replyBody.style.height = 'auto';
+    replyBody.style.height = Math.min(replyBody.scrollHeight, 168) + 'px';
+  }
+
+  function renderTray() {
+    fileTray.innerHTML = '';
+    fileTray.hidden = draftFiles.length === 0;
+
+    draftFiles.forEach(function (file, index) {
+      var chip = document.createElement('span');
+      chip.className = 'draft';
+
+      var kind = fileKind(file.name);
+      chip.insertAdjacentHTML('afterbegin', icon(fileIconName(kind)));
+
+      var name = document.createElement('span');
+      name.className = 'draft__name';
+      name.dir = 'auto';
+      name.textContent = file.name + ' • ' + fmtSize(file.size);
+      chip.appendChild(name);
+
+      var remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'draft__remove';
+      remove.setAttribute('aria-label', 'حذف پیوست ' + file.name);
+      remove.innerHTML = icon('x');
+      remove.addEventListener('click', function () {
+        draftFiles.splice(index, 1);
+        renderTray();
+      });
+
+      chip.appendChild(remove);
+      fileTray.appendChild(chip);
+    });
+  }
+
+  function showComposerError(message) {
+    composerBox.classList.add('is-invalid');
+    replyBody.setAttribute('aria-invalid', 'true');
+    composerError.lastElementChild.textContent = message;
+    composerError.hidden = false;
+  }
+
+  function hideComposerError() {
+    composerBox.classList.remove('is-invalid');
+    replyBody.removeAttribute('aria-invalid');
+    composerError.hidden = true;
+  }
+
+  function toast(message, tone) {
+    toastText.textContent = message;
+    toastEl.classList.remove('toast--success', 'toast--error');
+    if (tone === 'success') toastEl.classList.add('toast--success');
+    if (tone === 'error') toastEl.classList.add('toast--error');
+    toastEl.querySelector('use').setAttribute('href',
+      tone === 'success' ? '#i-check' : tone === 'error' ? '#i-alert' : '#i-info');
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('is-visible');
+    }, 3200);
+  }
+
+  /* ---------------- Reply submission (prototype) ---------------- */
+
+  function submitReply() {
+    if (submitting) return;
+
+    var t = current();
+    if (t.status === 'closed') {
+      toast('این تیکت بسته است؛ ابتدا آن را دوباره باز کنید.', 'error');
+      return;
+    }
+
+    var text = replyBody.value.trim();
+    if (text.length < MIN_CHARS) {
+      showComposerError('متن پاسخ باید حداقل ۲ کاراکتر باشد.');
+      replyBody.focus();
+      return;
+    }
+    if (text.length > MAX_CHARS) {
+      showComposerError('متن پاسخ نمی‌تواند بیشتر از ۱۰٬۰۰۰ کاراکتر باشد.');
+      replyBody.focus();
+      return;
+    }
+
+    hideComposerError();
+    submitting = true;
+    sendBtn.disabled = true;
+    sendBtn.classList.add('is-loading');
+
+    /* Prototype: no request is sent. Production posts this form to ticket.php. */
+    setTimeout(function () {
+      var now = new Date();
+      var time;
+      try {
+        time = new Intl.DateTimeFormat('fa-IR', { hour: '2-digit', minute: '2-digit' }).format(now);
+      } catch (e) {
+        time = faDigits(now.getHours()) + ':' + faDigits(now.getMinutes());
+      }
+
+      t.messages.push({
+        from: 'customer',
+        day: 'امروز',
+        time: time,
+        text: text,
+        attachments: draftFiles.map(function (f) {
+          return { id: 'local', name: f.name, size: fmtSize(f.size), kind: fileKind(f.name) };
+        })
+      });
+      t.status = 'customer_reply';
+      t.updated = 'امروز — ' + time;
+
+      draftFiles = [];
+      replyBody.value = '';
+      autoGrow();
+      updateCounter();
+      renderTray();
+      renderHeader();
+      renderInfo();
+      renderThread(true);
+      renderComposer();
+
+      submitting = false;
+      sendBtn.disabled = false;
+      sendBtn.classList.remove('is-loading');
+      toast('پاسخ شما ثبت شد. (نمونهٔ نمایشی)', 'success');
+    }, 750);
+  }
+
+  /* ---------------- Close / reopen ---------------- */
+
+  function openActionDialog(mode) {
+    lastDialogTrigger = document.activeElement;
+    var closing = mode === 'close';
+
+    dialogIcon.className = 'dialog__icon' + (closing ? ' dialog__icon--danger' : '');
+    dialogIcon.innerHTML = icon(closing ? 'lock' : 'rotate');
+    dialogTitle.textContent = closing ? 'بستن تیکت' : 'بازکردن دوباره';
+    dialogText.textContent = closing
+      ? 'آیا از بستن این تیکت مطمئن هستید؟ پس از بستن، امکان ارسال پاسخ جدید وجود ندارد تا زمانی که تیکت را دوباره باز کنید.'
+      : 'این تیکت دوباره باز می‌شود و می‌توانید گفتگو را ادامه دهید.';
+    dialogConfirm.textContent = closing ? 'بستن تیکت' : 'بازکردن دوباره';
+    dialogConfirm.className = 'btn ' + (closing ? 'btn--danger' : 'btn--primary');
+    actionDialog.setAttribute('data-mode', mode);
+    actionDialog.showModal();
+    dialogConfirm.focus();
+  }
+
+  dialogCancel.addEventListener('click', function () {
+    actionDialog.close();
+  });
+
+  actionDialog.addEventListener('close', function () {
+    var target = (lastDialogTrigger && lastDialogTrigger !== document.body && document.contains(lastDialogTrigger))
+      ? lastDialogTrigger
+      : ticketAction;
+    target.focus();
+  });
+
+  dialogConfirm.addEventListener('click', function () {
+    if (dialogConfirm.classList.contains('is-loading')) return;
+
+    var mode = actionDialog.getAttribute('data-mode');
+    dialogConfirm.classList.add('is-loading');
+    dialogConfirm.disabled = true;
+
+    /* Prototype: status changes locally only. Production posts to /ticket-action.php. */
+    setTimeout(function () {
+      var t = current();
+      t.status = mode === 'close' ? 'closed' : 'open';
+
+      actionDialog.close();
+      dialogConfirm.classList.remove('is-loading');
+      dialogConfirm.disabled = false;
+
+      renderHeader();
+      renderInfo();
+      renderComposer();
+      updateCounter();
+
+      toast(mode === 'close'
+        ? 'تیکت بسته شد. (نمونهٔ نمایشی)'
+        : 'تیکت دوباره باز شد. (نمونهٔ نمایشی)', 'success');
+    }, 620);
+  });
+
+  ticketAction.addEventListener('click', function () {
+    openActionDialog(ticketAction.getAttribute('data-mode') === 'reopen' ? 'reopen' : 'close');
+  });
+
+  $('#reopenInline').addEventListener('click', function () {
+    openActionDialog('reopen');
+  });
+
+  /* ---------------- Copy ticket code ---------------- */
+
+  function copyCode() {
+    var btn = $('#copyCode');
+    var code = current().code;
+
+    function done(ok) {
+      if (!ok) {
+        toast('کپی کد تیکت انجام نشد.', 'error');
+        return;
+      }
+      btn.classList.add('is-copied');
+      btn.innerHTML = icon('check') + '<span>کپی شد</span>';
+      toast('کد تیکت کپی شد.', 'success');
+      setTimeout(function () {
+        btn.classList.remove('is-copied');
+        btn.innerHTML = icon('copy') + '<span>کپی</span>';
+      }, 1900);
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(code).then(function () { done(true); }, function () { done(fallbackCopy(code)); });
+    } else {
+      done(fallbackCopy(code));
+    }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  $('#copyCode').addEventListener('click', copyCode);
+
+  /* ---------------- Theme ---------------- */
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    $('#themeIconDark').hidden = theme === 'light';
+    $('#themeIconLight').hidden = theme !== 'light';
+    try { localStorage.setItem('gu-theme', theme); } catch (e) {}
+  }
+
+  applyTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+
+  $('#themeBtn').addEventListener('click', function () {
+    applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+  });
+
+  /* ---------------- Mobile drawer + info sheet ---------------- */
+
+  function setSidebar(open) {
+    var sidebar = $('#sidebar');
+    var backdrop = $('#sidebarBackdrop');
+    sidebar.classList.toggle('is-open', open);
+    backdrop.hidden = !open;
+    backdrop.classList.toggle('is-open', open);
+    $('#menuBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  $('#menuBtn').addEventListener('click', function () {
+    setSidebar(!$('#sidebar').classList.contains('is-open'));
+  });
+
+  $('#sidebarBackdrop').addEventListener('click', function () { setSidebar(false); });
+
+  function setInfoSheet(open) {
+    infoPanel.classList.toggle('is-open', open);
+    sheetBackdrop.hidden = !open;
+    infoBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) $('#infoClose').focus();
+  }
+
+  infoBtn.addEventListener('click', function () {
+    setInfoSheet(!infoPanel.classList.contains('is-open'));
+  });
+
+  $('#infoClose').addEventListener('click', function () {
+    setInfoSheet(false);
+    infoBtn.focus();
+  });
+
+  sheetBackdrop.addEventListener('click', function () { setInfoSheet(false); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (infoPanel.classList.contains('is-open')) {
+      setInfoSheet(false);
+      infoBtn.focus();
+    }
+    if ($('#sidebar').classList.contains('is-open')) setSidebar(false);
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1024) {
+      setSidebar(false);
+      setInfoSheet(false);
+    }
+  });
+
+  /* ---------------- Demo navigation guard ---------------- */
+
+  document.addEventListener('click', function (e) {
+    var nav = e.target.closest('[data-demo-nav]');
+    if (nav) {
+      e.preventDefault();
+      toast('این یک نمونهٔ نمایشی است؛ ناوبری واقعی غیرفعال است.');
+      setSidebar(false);
+      return;
+    }
+
+    var att = e.target.closest('[data-demo-attachment]');
+    if (att) {
+      e.preventDefault();
+      toast('نمونهٔ نمایشی — در نسخهٔ واقعی فایل از مسیر امن تیکت دریافت می‌شود.');
+    }
+  });
+
+  /* ---------------- Demo ticket switcher ---------------- */
+
+  document.querySelectorAll('.demo-chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      if (chip.dataset.ticket === currentId) return;
+      currentId = chip.dataset.ticket;
+      draftFiles = [];
+      replyBody.value = '';
+      autoGrow();
+      renderAll(true);
+      setInfoSheet(false);
+    });
+  });
+
+  /* ---------------- Thread events ---------------- */
+
+  thread.addEventListener('scroll', updateJump, { passive: true });
+
+  jumpLatest.addEventListener('click', function () {
+    scrollToBottom(true);
+  });
+
+  /* ---------------- Composer events ---------------- */
+
+  replyBody.addEventListener('input', function () {
+    updateCounter();
+    autoGrow();
+    if (!composerError.hidden) hideComposerError();
+  });
+
+  replyBody.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      submitReply();
+    }
+  });
+
+  $('#attachBtn').addEventListener('click', function () {
+    fileInput.click();
+  });
+
+  fileInput.addEventListener('change', function () {
+    var files = Array.prototype.slice.call(fileInput.files || []);
+    files.forEach(function (file) {
+      if (file.size > MAX_FILE_BYTES) {
+        toast('«' + file.name + '» بزرگ‌تر از ۵۰ مگابایت است.', 'error');
+        return;
+      }
+      draftFiles.push(file);
+    });
+    fileInput.value = '';
+    renderTray();
+  });
+
+  replyForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    submitReply();
+  });
+
+  /* ---------------- Initial render ---------------- */
+
+  renderAll(true);
+  autoGrow();
+  requestAnimationFrame(function () { scrollToBottom(false); });
+})();
+</script>
+</body>
+</html>
