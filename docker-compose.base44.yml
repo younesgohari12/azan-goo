@@ -8,6 +8,7 @@ services:
       # Serve only the deliverable, never the repo (no .git, no compose/env files).
       - ./GodUpload-Support-Tickets.html:/usr/share/nginx/html/index.html:ro
       - ./GodUpload-Support-Tickets.html:/usr/share/nginx/html/GodUpload-Support-Tickets.html:ro
+      - ./GodUpload-Support-Tickets.zip:/usr/share/nginx/html/GodUpload-Support-Tickets.zip:ro
       - ./.base44/nginx.conf:/etc/nginx/conf.d/default.conf:ro
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/GodUpload-Support-Tickets.html >/dev/null 2>&1 || exit 1"]
