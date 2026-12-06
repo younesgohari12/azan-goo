@@ -1,0 +1,22 @@
+name: godupload
+
+services:
+  web:
+    image: nginx:1.27-alpine
+    container_name: godupload-web
+    ports:
+      - "3000:80"
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+      - ./docker/nginx.base44.conf:/etc/nginx/nginx.conf:ro
+    restart: on-failure
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/GodUpload-New-Ticket.html >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    labels:
+      base44.project: GodUpload
+      base44.kind: web
+      base44.port: "3000"

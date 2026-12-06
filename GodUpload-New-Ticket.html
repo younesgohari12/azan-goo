@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090D" id="themeColor">
+<meta name="description" content="ایجاد تیکت جدید در پشتیبانی GodUpload — درخواستت را با جزئیات کامل ثبت کن.">
+<title>ایجاد تیکت جدید — GodUpload</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   GodUpload — New Support Ticket
+   Design tokens
+   ============================================================ */
+:root{
+  --bg:#09090D;
+  --sidebar:#0D0D12;
+  --card:#121218;
+  --surface-2:#191920;
+  --surface-3:#22222C;
+  --accent:#8B5CF6;
+  --accent-2:#A78BFA;
+  --accent-3:#C4B5FD;
+  --accent-soft:rgba(139,92,246,.13);
+  --accent-line:rgba(139,92,246,.44);
+  --text:#F1F1F5;
+  --text-2:#A5A5B5;
+  --text-3:#858596;
+  --success:#34D399;
+  --success-soft:rgba(52,211,153,.13);
+  --error:#F87171;
+  --error-soft:rgba(248,113,113,.12);
+  --warning:#FBBF24;
+  --warning-soft:rgba(251,191,36,.1);
+  --info:#60A5FA;
+  --border:rgba(255,255,255,.065);
+  --border-strong:rgba(255,255,255,.13);
+  --ring:0 0 0 3px rgba(139,92,246,.22);
+  --shadow-card:0 20px 44px -30px rgba(0,0,0,.9);
+  --shadow-pop:0 34px 80px -34px rgba(0,0,0,.9);
+  --r-xl:22px;
+  --r-lg:18px;
+  --r-md:14px;
+  --r-sm:11px;
+  --sidebar-w:264px;
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg:#F5F5F8;
+  --sidebar:#FFFFFF;
+  --card:#FFFFFF;
+  --surface-2:#F7F7FA;
+  --surface-3:#EFEFF4;
+  --accent:#7C3AED;
+  --accent-2:#8B5CF6;
+  --accent-3:#6D28D9;
+  --accent-soft:rgba(124,58,237,.09);
+  --accent-line:rgba(124,58,237,.36);
+  --text:#111119;
+  --text-2:#5B5B6B;
+  --text-3:#858596;
+  --success:#059669;
+  --success-soft:rgba(5,150,105,.1);
+  --error:#DC2626;
+  --error-soft:rgba(220,38,38,.08);
+  --warning:#D97706;
+  --warning-soft:rgba(217,119,6,.08);
+  --info:#2563EB;
+  --border:rgba(17,17,25,.08);
+  --border-strong:rgba(17,17,25,.15);
+  --ring:0 0 0 3px rgba(124,58,237,.16);
+  --shadow-card:0 18px 40px -32px rgba(17,17,25,.22);
+  --shadow-pop:0 34px 80px -38px rgba(17,17,25,.32);
+  color-scheme:light;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Vazirmatn',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  font-size:15px;
+  line-height:1.8;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(1050px 560px at 88% -10%, rgba(139,92,246,.16), transparent 62%),
+    radial-gradient(760px 520px at 0% 106%, rgba(167,139,250,.09), transparent 64%);
+}
+[data-theme="light"] body::before{opacity:.55}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,svg{display:block}
+::selection{background:rgba(139,92,246,.35);color:#fff}
+[data-theme="light"] ::selection{background:rgba(124,58,237,.22);color:#111119}
+*{scrollbar-width:thin;scrollbar-color:var(--surface-3) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--surface-3);border-radius:99px;border:3px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-track{background:transparent}
+
+.sr-only{
+  position:absolute!important;
+  width:1px;height:1px;
+  padding:0;margin:-1px;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  white-space:nowrap;border:0;
+}
+.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+:where(a,button,[tabindex]):focus-visible{outline:2px solid var(--accent-2);outline-offset:2px;border-radius:6px}
+
+/* ============================================================
+   App shell
+   ============================================================ */
+.app{position:relative;z-index:1;display:flex;min-height:100vh}
+
+/* Sidebar */
+.sidebar{
+  width:var(--sidebar-w);
+  flex:0 0 var(--sidebar-w);
+  height:100vh;
+  position:sticky;
+  top:0;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  padding:22px 16px 18px;
+  background:var(--sidebar);
+  border-inline-end:1px solid var(--border);
+  overflow-y:auto;
+  z-index:40;
+}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 6px 14px;border-bottom:1px solid var(--border)}
+.brand-mark{
+  width:40px;height:40px;border-radius:13px;
+  display:grid;place-items:center;
+  color:#fff;
+  background:linear-gradient(145deg,#A78BFA,#7C3AED 60%,#5B21B6);
+  box-shadow:0 10px 24px -10px rgba(139,92,246,.8), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.brand-mark .icon{width:21px;height:21px;stroke-width:1.9}
+.brand-text{display:flex;flex-direction:column;line-height:1.35}
+.brand-text strong{font-size:15.5px;font-weight:800;letter-spacing:.2px}
+.brand-text small{font-size:10.5px;color:var(--text-3);font-weight:400}
+
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav-label{font-size:10.5px;color:var(--text-3);font-weight:600;letter-spacing:.4px;padding:8px 12px 4px}
+.nav-item{
+  position:relative;
+  display:flex;align-items:center;gap:11px;
+  padding:10px 12px;
+  border-radius:12px;
+  color:var(--text-2);
+  font-size:13.5px;font-weight:500;
+  transition:background .16s ease,color .16s ease;
+}
+.nav-item .icon{width:19px;height:19px;stroke-width:1.7;opacity:.9}
+.nav-item:hover{background:var(--surface-2);color:var(--text)}
+.nav-item.is-active{
+  background:linear-gradient(90deg,var(--accent-soft),rgba(139,92,246,.03));
+  color:var(--text);
+  font-weight:600;
+}
+.nav-item.is-active .icon{color:var(--accent-2)}
+.nav-item.is-active::before{
+  content:"";position:absolute;
+  inset-inline-start:-16px;
+  top:9px;bottom:9px;width:3px;
+  border-radius:0 4px 4px 0;
+  background:linear-gradient(180deg,var(--accent-2),var(--accent));
+  box-shadow:0 0 14px rgba(139,92,246,.6);
+}
+.nav-badge{
+  margin-inline-start:auto;
+  min-width:20px;height:20px;
+  padding:0 6px;
+  display:grid;place-items:center;
+  border-radius:99px;
+  background:var(--accent-soft);
+  color:var(--accent-2);
+  font-size:10.5px;font-weight:700;
+}
+
+.sidebar-foot{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.plan-card{
+  padding:13px 14px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:linear-gradient(160deg,var(--surface-2),var(--card));
+}
+.plan-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.plan-top span{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--text-2)}
+.plan-top .icon{width:14px;height:14px;color:var(--warning)}
+.plan-top b{font-size:10.5px;color:var(--accent-2);font-weight:700}
+.plan-meter{height:5px;border-radius:99px;background:var(--surface-3);overflow:hidden}
+.plan-meter i{display:block;height:100%;width:42%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.plan-card small{display:block;margin-top:7px;font-size:10.5px;color:var(--text-3)}
+.profile{display:flex;align-items:center;gap:10px;padding:8px 6px;border-top:1px solid var(--border)}
+.avatar{
+  width:34px;height:34px;border-radius:11px;
+  display:grid;place-items:center;
+  font-size:12px;font-weight:700;color:#fff;
+  background:linear-gradient(145deg,#8B5CF6,#4C1D95);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2);
+  flex-shrink:0;
+}
+.profile-text{display:flex;flex-direction:column;line-height:1.4;min-width:0}
+.profile-text strong{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-text small{font-size:10.5px;color:var(--text-3)}
+.profile .icon{margin-inline-start:auto;width:16px;height:16px;color:var(--text-3)}
+
+/* Topbar */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;gap:14px;
+  height:66px;
+  padding:0 clamp(14px,2.2vw,30px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.menu-btn{display:none}
+.icon-btn{
+  width:38px;height:38px;
+  display:grid;place-items:center;
+  border-radius:11px;
+  border:1px solid var(--border);
+  background:var(--surface-2);
+  color:var(--text-2);
+  transition:background .16s ease,color .16s ease,border-color .16s ease;
+  position:relative;
+  flex-shrink:0;
+}
+.icon-btn:hover{background:var(--surface-3);color:var(--text);border-color:var(--border-strong)}
+.icon-btn .icon{width:18px;height:18px}
+.icon-btn.has-dot::after{
+  content:"";position:absolute;top:9px;inset-inline-end:9px;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--accent-2);
+  box-shadow:0 0 0 2px var(--surface-2);
+}
+.crumbs{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-3);white-space:nowrap}
+.crumbs a{color:var(--text-2);transition:color .16s ease}
+.crumbs a:hover{color:var(--accent-2)}
+.crumbs .icon{width:14px;height:14px;opacity:.7}
+.crumbs [aria-current]{color:var(--text);font-weight:600}
+.topbar-actions{margin-inline-start:auto;display:flex;align-items:center;gap:9px}
+.search{
+  display:flex;align-items:center;gap:8px;
+  height:38px;width:230px;
+  padding:0 12px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:var(--surface-2);
+  color:var(--text-3);
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+.search:focus-within{border-color:var(--accent-line);box-shadow:var(--ring)}
+.search .icon{width:16px;height:16px}
+.search input{
+  width:100%;border:0;background:transparent;outline:none;
+  font:inherit;font-size:12.5px;color:var(--text);
+}
+.search input::placeholder{color:var(--text-3)}
+.theme-sun{display:none}
+[data-theme="light"] .theme-sun{display:block}
+[data-theme="light"] .theme-moon{display:none}
+.top-user{display:flex;align-items:center;gap:9px;padding-inline-start:10px;margin-inline-start:2px;border-inline-start:1px solid var(--border)}
+.top-user-text{display:flex;flex-direction:column;line-height:1.35}
+.top-user-text strong{font-size:12.5px;font-weight:600}
+.top-user-text small{font-size:10.5px;color:var(--accent-2);font-weight:600}
+
+/* Workspace */
+.workspace{
+  width:100%;
+  max-width:1440px;
+  margin-inline:auto;
+  padding:26px clamp(16px,2.2vw,32px) 56px;
+}
+.page-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:18px;
+  margin-bottom:22px;
+}
+.page-head-text h1{
+  font-size:clamp(21px,2.2vw,26px);
+  font-weight:800;
+  letter-spacing:-.3px;
+  line-height:1.5;
+}
+.page-head-text p{
+  margin-top:5px;
+  max-width:640px;
+  font-size:13px;
+  color:var(--text-2);
+}
+.back-link{flex-shrink:0;font-size:12.5px}
+.back-link .icon{width:16px;height:16px}
+
+.workspace-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(310px,370px);
+  gap:24px;
+  align-items:start;
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:42px;
+  padding:0 18px;
+  border-radius:12px;
+  border:1px solid transparent;
+  font-size:13px;font-weight:600;
+  transition:background .16s ease,color .16s ease,border-color .16s ease,transform .16s ease,filter .16s ease,box-shadow .16s ease;
+  white-space:nowrap;
+}
+.btn .icon{width:17px;height:17px}
+.btn-ghost{
+  background:var(--surface-2);
+  border-color:var(--border);
+  color:var(--text-2);
+}
+.btn-ghost:hover{background:var(--surface-3);color:var(--text);border-color:var(--border-strong)}
+.btn-primary{
+  background:linear-gradient(180deg,#9B6BFF,#7C3AED);
+  border-color:rgba(255,255,255,.16);
+  color:#fff;
+  box-shadow:0 12px 26px -14px rgba(139,92,246,.85), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.btn-primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+.btn-primary:disabled{
+  background:var(--surface-3);
+  border-color:var(--border);
+  color:var(--text-3);
+  box-shadow:none;
+  cursor:not-allowed;
+  transform:none;
+  filter:none;
+}
+.btn-sm{height:36px;padding:0 14px;font-size:12px;border-radius:10px}
+
+/* ============================================================
+   Composer
+   ============================================================ */
+.composer{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r-xl);
+  box-shadow:var(--shadow-card);
+  padding:clamp(18px,2vw,28px);
+  overflow:hidden;
+}
+.composer::before{
+  content:"";position:absolute;inset-inline:0;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(139,92,246,.55),transparent);
+}
+.form-section{border:0;padding:0;margin:0;min-width:0}
+.form-section + .form-section{margin-top:24px}
+.label-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.field-label{
+  display:block;
+  padding:0;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--text);
+  line-height:1.6;
+}
+legend.field-label{margin-bottom:4px}
+.req{color:var(--accent-2);font-weight:700;margin-inline-start:2px}
+.optional{font-size:11px;color:var(--text-3);font-weight:400}
+.counter{
+  font-size:11.5px;
+  color:var(--text-3);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.2px;
+  transition:color .16s ease;
+}
+.counter.is-near{color:var(--warning)}
+.field-hint{margin-top:6px;font-size:11.5px;color:var(--text-3);line-height:1.7}
+.field-error{
+  display:none;
+  margin-top:6px;
+  font-size:11.5px;
+  color:var(--error);
+  line-height:1.7;
+}
+.field-error.is-visible{display:block}
+.input-wrap{position:relative}
+.input-icon{
+  position:absolute;
+  inset-inline-start:14px;
+  top:50%;
+  transform:translateY(-50%);
+  width:18px;height:18px;
+  color:var(--text-3);
+  pointer-events:none;
+  transition:color .16s ease;
+}
+.input{
+  width:100%;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:var(--r-md);
+  color:var(--text);
+  font-family:inherit;
+  font-size:15px;
+  line-height:1.8;
+  padding:12px 16px;
+  transition:border-color .16s ease,box-shadow .16s ease,background .16s ease;
+  outline:none;
+  appearance:none;
+}
+.input-wrap .input{padding-inline-start:44px}
+.input::placeholder{color:var(--text-3);opacity:.85}
+.input:hover{border-color:var(--border-strong)}
+.input:focus{border-color:var(--accent-line);background:var(--card);box-shadow:var(--ring)}
+.input-wrap:focus-within .input-icon{color:var(--accent-2)}
+.input[aria-invalid="true"]{border-color:rgba(248,113,113,.6);background:var(--error-soft)}
+.input[aria-invalid="true"]:focus{box-shadow:0 0 0 3px rgba(248,113,113,.16)}
+.textarea{
+  min-height:190px;
+  resize:vertical;
+  line-height:2;
+  padding:14px 16px;
+}
+.textarea::placeholder{line-height:2}
+
+/* Department */
+.dept-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(132px,1fr));
+  gap:10px;
+  margin-top:10px;
+}
+.dept-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--surface-2);
+  cursor:pointer;
+  transition:border-color .16s ease,background .16s ease,transform .16s ease,box-shadow .16s ease;
+  min-width:0;
+}
+.dept-card:hover{border-color:var(--border-strong);transform:translateY(-1px)}
+.dept-card:has(input:focus-visible){outline:2px solid var(--accent-2);outline-offset:2px}
+.dept-icon{
+  width:33px;height:33px;
+  display:grid;place-items:center;
+  border-radius:10px;
+  background:var(--accent-soft);
+  color:var(--accent-2);
+  transition:background .16s ease,color .16s ease;
+}
+.dept-icon .icon{width:17px;height:17px}
+.dept-text{display:flex;flex-direction:column;line-height:1.45;min-width:0}
+.dept-name{font-size:12.5px;font-weight:600;color:var(--text)}
+.dept-sub{font-size:10.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dept-check{
+  position:absolute;
+  top:10px;inset-inline-end:10px;
+  width:18px;height:18px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  background:var(--accent);
+  color:#fff;
+  opacity:0;
+  transform:scale(.6);
+  transition:opacity .16s ease,transform .16s ease;
+  box-shadow:0 4px 10px -3px rgba(139,92,246,.8);
+}
+.dept-check .icon{width:11px;height:11px;stroke-width:2.6}
+.dept-card:has(input:checked){
+  border-color:var(--accent-line);
+  background:linear-gradient(180deg,rgba(139,92,246,.15),rgba(139,92,246,.05));
+  box-shadow:0 10px 24px -18px rgba(139,92,246,.7);
+}
+.dept-card:has(input:checked) .dept-icon{background:var(--accent);color:#fff}
+.dept-card:has(input:checked) .dept-check{opacity:1;transform:scale(1)}
+
+/* Priority */
+.priority-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin-top:10px;
+}
+.priority-option{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  height:44px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--surface-2);
+  color:var(--text-2);
+  font-size:12.5px;
+  font-weight:500;
+  cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease;
+  min-width:0;
+}
+.priority-option:hover{border-color:var(--border-strong);color:var(--text)}
+.priority-option:has(input:focus-visible){outline:2px solid var(--accent-2);outline-offset:2px}
+.priority-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 3px rgba(255,255,255,.04)}
+.priority-option[data-level="low"] .priority-dot{background:#9AA0AE}
+.priority-option[data-level="normal"] .priority-dot{background:var(--info)}
+.priority-option[data-level="high"] .priority-dot{background:var(--warning)}
+.priority-option[data-level="urgent"] .priority-dot{background:var(--error)}
+.priority-option:has(input:checked){
+  background:var(--surface-3);
+  border-color:var(--border-strong);
+  color:var(--text);
+  font-weight:600;
+}
+.priority-option[data-level="low"]:has(input:checked){border-color:rgba(154,160,174,.45);box-shadow:inset 0 0 0 1px rgba(154,160,174,.12)}
+.priority-option[data-level="normal"]:has(input:checked){border-color:rgba(96,165,250,.45);box-shadow:inset 0 0 0 1px rgba(96,165,250,.12)}
+.priority-option[data-level="high"]:has(input:checked){border-color:rgba(251,191,36,.45);box-shadow:inset 0 0 0 1px rgba(251,191,36,.1)}
+.priority-option[data-level="urgent"]:has(input:checked){border-color:rgba(248,113,113,.5);background:var(--error-soft);box-shadow:inset 0 0 0 1px rgba(248,113,113,.12)}
+
+/* Attachments */
+.attach-section{
+  margin-top:26px;
+  padding-top:24px;
+  border-top:1px solid var(--border);
+}
+.dropzone{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  text-align:center;
+  padding:26px 18px 22px;
+  margin-top:10px;
+  border:1.5px dashed var(--border-strong);
+  border-radius:var(--r-lg);
+  background:linear-gradient(180deg,var(--surface-2),rgba(25,25,32,.35));
+  transition:border-color .18s ease,background .18s ease;
+}
+[data-theme="light"] .dropzone{background:linear-gradient(180deg,var(--surface-2),rgba(247,247,250,.4))}
+.dropzone:hover{border-color:var(--accent-line);background:var(--accent-soft)}
+.dropzone.is-dragover{
+  border-color:var(--accent-2);
+  background:var(--accent-soft);
+  box-shadow:inset 0 0 0 1px var(--accent-line),0 0 34px -12px rgba(139,92,246,.45);
+}
+.drop-art{
+  width:54px;height:54px;
+  display:grid;place-items:center;
+  border-radius:17px;
+  color:var(--accent-2);
+  background:linear-gradient(160deg,rgba(139,92,246,.24),rgba(139,92,246,.06));
+  border:1px solid rgba(139,92,246,.24);
+  box-shadow:0 14px 30px -18px rgba(139,92,246,.8);
+  margin-bottom:6px;
+  transition:transform .18s ease;
+}
+.dropzone.is-dragover .drop-art{transform:translateY(-3px) scale(1.03)}
+.drop-art .icon{width:26px;height:26px;stroke-width:1.6}
+.drop-title{font-size:13.5px;font-weight:600;color:var(--text)}
+.drop-sub{font-size:11.5px;color:var(--text-3);line-height:1.7}
+.dropzone .btn{margin-top:10px}
+.attach-note{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;color:var(--text-3)}
+.attach-note .icon{width:13px;height:13px;color:var(--text-3)}
+
+.file-panel{
+  margin-top:12px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--surface-2);
+  overflow:hidden;
+}
+.file-panel[hidden]{display:none}
+.file-panel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 13px;
+  border-bottom:1px solid var(--border);
+  font-size:11.5px;color:var(--text-2);
+}
+.file-panel-head strong{font-weight:600}
+.size-chip{
+  padding:2px 9px;
+  border-radius:99px;
+  background:var(--surface-3);
+  color:var(--text-3);
+  font-size:10.5px;
+  font-variant-numeric:tabular-nums;
+}
+.file-list{list-style:none;margin:0;padding:0;max-height:244px;overflow-y:auto}
+.file-item{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto auto;
+  align-items:center;
+  gap:10px;
+  padding:9px 12px;
+  border-top:1px solid var(--border);
+}
+.file-item:first-child{border-top:0}
+.file-ico{
+  width:32px;height:32px;
+  display:grid;place-items:center;
+  border-radius:9px;
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--accent-2);
+}
+.file-ico .icon{width:16px;height:16px}
+.file-name{font-size:12.5px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;direction:ltr;text-align:start;unicode-bidi:plaintext}
+.file-size{font-size:10.5px;color:var(--text-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.file-remove{
+  width:28px;height:28px;
+  display:grid;place-items:center;
+  border-radius:8px;
+  color:var(--text-3);
+  border:1px solid transparent;
+  transition:background .16s ease,color .16s ease,border-color .16s ease;
+}
+.file-remove .icon{width:14px;height:14px}
+.file-remove:hover{background:var(--error-soft);color:var(--error);border-color:rgba(248,113,113,.25)}
+
+/* Footer */
+.composer-foot{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:18px;
+  margin-top:26px;
+  padding-top:22px;
+  border-top:1px solid var(--border);
+}
+.foot-notes{display:flex;flex-direction:column;gap:6px;min-width:0}
+.foot-note{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-3);line-height:1.6}
+.foot-note .icon{width:13px;height:13px;flex-shrink:0}
+.demo-note{color:var(--warning)}
+.demo-note .icon{color:var(--warning)}
+.foot-actions{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex-shrink:0}
+.submit-hint{font-size:10.5px;color:var(--text-3);transition:color .16s ease}
+.composer.is-ready .submit-hint{color:var(--success)}
+.btn-submit{height:50px;padding:0 26px;border-radius:14px;font-size:14px;min-width:168px}
+.btn-spinner{
+  display:none;
+  width:16px;height:16px;
+  border-radius:50%;
+  border:2px solid rgba(255,255,255,.35);
+  border-top-color:#fff;
+  animation:spin .7s linear infinite;
+}
+.btn.is-loading .btn-spinner{display:inline-block}
+.btn.is-loading .btn-icon{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============================================================
+   Guidance
+   ============================================================ */
+.guidance{
+  position:sticky;
+  top:90px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.guide-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:17px 18px;
+  box-shadow:var(--shadow-card);
+}
+.readiness-card{
+  background:linear-gradient(170deg,rgba(139,92,246,.1),var(--card) 62%);
+  border-color:rgba(139,92,246,.2);
+}
+.guide-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.guide-card h2{font-size:13px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:7px}
+.guide-card h2 .icon{width:15px;height:15px;color:var(--accent-2)}
+.ready-percent{font-size:12.5px;font-weight:700;color:var(--accent-2);font-variant-numeric:tabular-nums}
+.meter{
+  height:6px;
+  border-radius:99px;
+  background:var(--surface-3);
+  overflow:hidden;
+  margin-top:11px;
+}
+.meter span{
+  display:block;height:100%;width:0;
+  border-radius:99px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  transition:width .4s cubic-bezier(.4,0,.2,1);
+}
+.ready-list{
+  list-style:none;margin:12px 0 0;padding:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;
+}
+.ready-list li{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-3);transition:color .2s ease}
+.ready-ico{
+  width:16px;height:16px;flex-shrink:0;
+  display:grid;place-items:center;
+  border-radius:50%;
+  border:1px solid var(--border-strong);
+  color:transparent;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.ready-ico .icon{width:9px;height:9px;stroke-width:3}
+.ready-list li.is-done{color:var(--text-2)}
+.ready-list li.is-done .ready-ico{background:var(--success);border-color:var(--success);color:#052e22}
+[data-theme="light"] .ready-list li.is-done .ready-ico{color:#fff}
+
+.check-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.check-list li{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--text-2);line-height:1.75}
+.check-list .icon{width:14px;height:14px;color:var(--accent-2);margin-top:4px;flex-shrink:0}
+
+.warn-card{
+  background:linear-gradient(170deg,var(--warning-soft),var(--card) 70%);
+  border-color:rgba(251,191,36,.22);
+}
+[data-theme="light"] .warn-card{border-color:rgba(217,119,6,.22)}
+.warn-head{display:flex;align-items:center;gap:9px}
+.warn-ico{
+  width:30px;height:30px;flex-shrink:0;
+  display:grid;place-items:center;
+  border-radius:9px;
+  background:var(--warning-soft);
+  border:1px solid rgba(251,191,36,.24);
+  color:var(--warning);
+}
+.warn-ico .icon{width:16px;height:16px}
+.warn-card p{margin-top:9px;font-size:11.5px;color:var(--text-2);line-height:1.85}
+
+/* ============================================================
+   Success dialog
+   ============================================================ */
+.modal{
+  border:0;
+  padding:0;
+  background:transparent;
+  width:min(430px,calc(100vw - 28px));
+  max-width:min(430px,calc(100vw - 28px));
+  color:var(--text);
+  overflow:visible;
+}
+.modal:not([open]){display:none}
+.modal::backdrop{background:rgba(5,5,9,.74);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+[data-theme="light"] .modal::backdrop{background:rgba(17,17,25,.4)}
+.modal-card{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--border-strong);
+  border-radius:22px;
+  padding:32px 24px 24px;
+  text-align:center;
+  box-shadow:var(--shadow-pop);
+  overflow:hidden;
+}
+.modal-card::before{
+  content:"";position:absolute;inset-inline:0;top:0;height:120px;
+  background:radial-gradient(60% 100% at 50% 0%,rgba(52,211,153,.14),transparent 75%);
+  pointer-events:none;
+}
+.modal[open] .modal-card{animation:pop .3s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.modal-close{
+  position:absolute;top:12px;inset-inline-end:12px;
+  width:32px;height:32px;
+  display:grid;place-items:center;
+  border-radius:9px;
+  color:var(--text-3);
+  transition:background .16s ease,color .16s ease;
+  z-index:2;
+}
+.modal-close:hover{background:var(--surface-2);color:var(--text)}
+.modal-close .icon{width:16px;height:16px}
+.success-ring{
+  position:relative;
+  width:76px;height:76px;
+  margin:0 auto 14px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  background:var(--success-soft);
+  border:1px solid rgba(52,211,153,.26);
+  box-shadow:0 18px 40px -20px rgba(52,211,153,.55);
+}
+.checkmark{width:52px;height:52px}
+.checkmark-circle{
+  fill:none;stroke:var(--success);stroke-width:2.4;
+  stroke-dasharray:145;stroke-dashoffset:145;
+}
+.checkmark-check{
+  fill:none;stroke:var(--success);stroke-width:3.4;
+  stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:40;stroke-dashoffset:40;
+}
+.modal[open] .checkmark-circle{animation:draw .55s ease-out forwards}
+.modal[open] .checkmark-check{animation:draw .4s ease-out .42s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.modal-card h2{font-size:17px;font-weight:800;letter-spacing:-.2px}
+.modal-card > p{margin-top:6px;font-size:12.5px;color:var(--text-2);line-height:1.9}
+.demo-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:13px;
+  padding:4px 11px;
+  border-radius:99px;
+  border:1px solid var(--border);
+  background:var(--surface-2);
+  color:var(--text-3);
+  font-size:10.5px;
+}
+.demo-chip .icon{width:12px;height:12px;color:var(--warning)}
+.modal-actions{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:20px;flex-wrap:wrap}
+.modal-actions .btn{height:44px;font-size:13px}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width:1180px){
+  .workspace-grid{grid-template-columns:minmax(0,1fr) 320px;gap:20px}
+  .search{width:190px}
+}
+@media (max-width:1024px){
+  .sidebar{
+    position:fixed;
+    inset-block:0;
+    inset-inline-start:0;
+    height:100dvh;
+    transform:translateX(100%);
+    transition:transform .26s cubic-bezier(.4,0,.2,1);
+    box-shadow:-30px 0 70px -30px rgba(0,0,0,.8);
+  }
+  [dir="rtl"] .sidebar{transform:translateX(100%)}
+  .sidebar.is-open{transform:translateX(0)!important}
+  .menu-btn{display:grid}
+  .workspace-grid{grid-template-columns:1fr}
+  .guidance{position:static}
+  .ready-list{grid-template-columns:1fr 1fr}
+  .sidebar-scrim{
+    position:fixed;inset:0;z-index:35;
+    background:rgba(5,5,9,.6);
+    backdrop-filter:blur(3px);
+    opacity:0;visibility:hidden;
+    transition:opacity .24s ease,visibility .24s ease;
+  }
+  .sidebar-scrim.is-open{opacity:1;visibility:visible}
+  body.nav-open{overflow:hidden}
+}
+@media (max-width:900px){
+  .search{display:none}
+}
+@media (max-width:760px){
+  .top-user-text{display:none}
+  .top-user{padding-inline-start:9px}
+  .page-head{align-items:flex-start;flex-direction:column;gap:12px}
+  .back-link{order:-1}
+}
+@media (max-width:640px){
+  .topbar{height:60px;gap:10px}
+  .workspace{padding-top:18px}
+  .composer-foot{flex-direction:column;align-items:stretch;gap:16px}
+  .foot-actions{align-items:stretch}
+  .submit-hint{text-align:center}
+  .btn-submit{width:100%}
+  .dept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .priority-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ready-list{grid-template-columns:1fr}
+  .page-head-text h1{font-size:21px}
+  .crumbs{font-size:11.5px}
+  .topbar-actions{gap:7px}
+  .modal-card{padding:28px 18px 20px}
+  .file-item{grid-template-columns:auto minmax(0,1fr) auto;row-gap:2px}
+  .file-size{grid-column:2;font-size:10px}
+  .file-remove{grid-column:3;grid-row:1 / span 2}
+}
+@media (max-width:380px){
+  .dept-grid{grid-template-columns:1fr}
+  .topbar .icon-btn{width:35px;height:35px}
+  .icon-btn.has-dot{display:none}
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms!important;
+    animation-delay:0ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.001ms!important;
+    scroll-behavior:auto!important;
+  }
+  .checkmark-circle,.checkmark-check{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG icon sprite (Lucide-style, lightweight) -->
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-cloud-upload" viewBox="0 0 24 24"><path d="M12 13v8"/><path d="m8 17 4-4 4 4"/><path d="M20 16.7A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.2 3.9A2 2 0 0 0 7.5 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></symbol>
+  <symbol id="i-life-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m4.9 4.9 4.2 4.2M14.9 14.9l4.2 4.2M19.1 4.9l-4.2 4.2M9.1 14.9l-4.2 4.2"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-credit-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+  <symbol id="i-shield-alert" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 5 3.4 8.4 7 10 3.6-1.6 7-5 7-10V6l-7-3Z"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 5 3.4 8.4 7 10 3.6-1.6 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m21.4 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z"/><path d="M14 2v6h6"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3Z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 15H6L5 6"/><path d="M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+</svg>
+
+<div class="app">
+  <!-- ============ Sidebar ============ -->
+  <aside class="sidebar" id="sidebar" aria-label="ناوبری اصلی">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-cloud-upload"/></svg></span>
+      <span class="brand-text"><strong>GodUpload</strong><small>فضای ابری حرفه‌ای</small></span>
+    </div>
+
+    <nav class="nav">
+      <span class="nav-label">فضای کاری</span>
+      <a class="nav-item" href="/dashboard.php"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>داشبورد</a>
+      <a class="nav-item" href="/uploads.php"><svg class="icon" aria-hidden="true"><use href="#i-cloud-upload"/></svg>آپلودها</a>
+      <a class="nav-item" href="/files.php"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>فایل‌های من</a>
+      <a class="nav-item" href="/billing.php"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg>اشتراک</a>
+      <span class="nav-label">حساب</span>
+      <a class="nav-item is-active" href="/tickets.php" aria-current="page">
+        <svg class="icon" aria-hidden="true"><use href="#i-life-buoy"/></svg>پشتیبانی
+        <span class="nav-badge" aria-label="تیکت جدید">۱</span>
+      </a>
+      <a class="nav-item" href="/settings.php"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg>تنظیمات</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="plan-card">
+        <div class="plan-top">
+          <span><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg>پلن پرمیوم</span>
+          <b>۴۲٪</b>
+        </div>
+        <div class="plan-meter" role="img" aria-label="۴۲ درصد از فضای ذخیره‌سازی استفاده شده است"><i></i></div>
+        <small>۴۲ از ۱۰۰ گیگابایت استفاده شده</small>
+      </div>
+      <div class="profile">
+        <span class="avatar" aria-hidden="true">آم</span>
+        <span class="profile-text"><strong>آرش محمدی</strong><small>پلن پرمیوم</small></span>
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-scrim" id="sidebarScrim" aria-hidden="true"></div>
+
+  <!-- ============ Main ============ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="sidebar">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+      <nav class="crumbs" aria-label="مسیر صفحه">
+        <a href="/tickets.php">پشتیبانی</a>
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+        <span aria-current="page">تیکت جدید</span>
+      </nav>
+      <div class="topbar-actions">
+        <label class="search">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="search" placeholder="جستجو در GodUpload…" aria-label="جستجو در GodUpload">
+        </label>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="تغییر به حالت روشن" aria-pressed="false">
+          <svg class="icon theme-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon theme-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <button class="icon-btn has-dot" type="button" aria-label="اعلان‌ها">
+          <svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>
+        </button>
+        <div class="top-user">
+          <span class="avatar" aria-hidden="true">آم</span>
+          <span class="top-user-text"><strong>آرش محمدی</strong><small>پرمیوم</small></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div class="page-head">
+        <div class="page-head-text">
+          <h1>ایجاد تیکت جدید</h1>
+          <p>درخواستت رو با جزئیات کامل بنویس تا تیم پشتیبانی بهتر بتونه کمکت کنه.</p>
+        </div>
+        <a class="btn btn-ghost back-link" href="/tickets.php">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          بازگشت به تیکت‌ها
+        </a>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- ============ Composer ============ -->
+        <form class="composer" id="ticketForm" action="new-ticket.php" method="post" enctype="multipart/form-data" novalidate data-demo="true">
+          <!-- در محیط واقعی مقدار CSRF از سمت سرور رندر می‌شود (verify_csrf). -->
+          <input type="hidden" name="csrf" value="">
+
+          <!-- Subject -->
+          <section class="form-section">
+            <div class="label-row">
+              <label class="field-label" for="subject">عنوان تیکت <span class="req" aria-hidden="true">*</span><span class="sr-only">(الزامی)</span></label>
+              <span class="counter" id="subjectCounter" aria-live="polite">۰ / ۱۹۰</span>
+            </div>
+            <div class="input-wrap">
+              <svg class="icon input-icon" aria-hidden="true"><use href="#i-message"/></svg>
+              <input class="input" id="subject" name="subject" type="text" maxlength="190" placeholder="مثلاً مشکل در آپلود فایل" autocomplete="off" spellcheck="false" aria-describedby="subjectHelp subjectError" required>
+            </div>
+            <p class="field-hint" id="subjectHelp">حداقل ۵ و حداکثر ۱۹۰ کاراکتر.</p>
+            <p class="field-error" id="subjectError" role="alert"></p>
+          </section>
+
+          <!-- Department -->
+          <fieldset class="form-section">
+            <legend class="field-label">دسته‌بندی <span class="req" aria-hidden="true">*</span><span class="sr-only">(الزامی)</span></legend>
+            <p class="field-hint">موضوع تیکت را انتخاب کن تا به تیم درست ارجاع شود.</p>
+            <div class="dept-grid" id="deptGrid">
+              <label class="dept-card">
+                <input class="sr-only" type="radio" name="department" value="technical" required>
+                <span class="dept-icon" aria-hidden="true"><svg class="icon"><use href="#i-wrench"/></svg></span>
+                <span class="dept-text"><span class="dept-name">فنی</span><span class="dept-sub">خطا و باگ</span></span>
+                <span class="dept-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </label>
+              <label class="dept-card">
+                <input class="sr-only" type="radio" name="department" value="account">
+                <span class="dept-icon" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></span>
+                <span class="dept-text"><span class="dept-name">حساب کاربری</span><span class="dept-sub">ورود و امنیت</span></span>
+                <span class="dept-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </label>
+              <label class="dept-card">
+                <input class="sr-only" type="radio" name="department" value="billing">
+                <span class="dept-icon" aria-hidden="true"><svg class="icon"><use href="#i-credit-card"/></svg></span>
+                <span class="dept-text"><span class="dept-name">مالی</span><span class="dept-sub">پرداخت و اشتراک</span></span>
+                <span class="dept-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </label>
+              <label class="dept-card">
+                <input class="sr-only" type="radio" name="department" value="abuse">
+                <span class="dept-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield-alert"/></svg></span>
+                <span class="dept-text"><span class="dept-name">گزارش تخلف</span><span class="dept-sub">محتوای نامناسب</span></span>
+                <span class="dept-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </label>
+              <label class="dept-card">
+                <input class="sr-only" type="radio" name="department" value="other">
+                <span class="dept-icon" aria-hidden="true"><svg class="icon"><use href="#i-help"/></svg></span>
+                <span class="dept-text"><span class="dept-name">سایر</span><span class="dept-sub">موارد دیگر</span></span>
+                <span class="dept-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </label>
+            </div>
+            <p class="field-error" id="departmentError" role="alert"></p>
+          </fieldset>
+
+          <!-- Priority -->
+          <fieldset class="form-section">
+            <legend class="field-label">اولویت</legend>
+            <p class="field-hint">اولویت برای دسته‌بندی داخلی است و زمان پاسخ را تضمین نمی‌کند.</p>
+            <div class="priority-grid" id="priorityGrid">
+              <label class="priority-option" data-level="low">
+                <input class="sr-only" type="radio" name="priority" value="low">
+                <span class="priority-dot" aria-hidden="true"></span>
+                <span class="priority-name">کم</span>
+              </label>
+              <label class="priority-option" data-level="normal">
+                <input class="sr-only" type="radio" name="priority" value="normal" checked>
+                <span class="priority-dot" aria-hidden="true"></span>
+                <span class="priority-name">عادی</span>
+              </label>
+              <label class="priority-option" data-level="high">
+                <input class="sr-only" type="radio" name="priority" value="high">
+                <span class="priority-dot" aria-hidden="true"></span>
+                <span class="priority-name">زیاد</span>
+              </label>
+              <label class="priority-option" data-level="urgent">
+                <input class="sr-only" type="radio" name="priority" value="urgent">
+                <span class="priority-dot" aria-hidden="true"></span>
+                <span class="priority-name">فوری</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Message -->
+          <section class="form-section">
+            <div class="label-row">
+              <label class="field-label" for="body">شرح درخواست <span class="req" aria-hidden="true">*</span><span class="sr-only">(الزامی)</span></label>
+              <span class="counter" id="bodyCounter" aria-live="polite">۰ / ۱۰٬۰۰۰</span>
+            </div>
+            <div class="textarea-wrap">
+              <textarea class="input textarea" id="body" name="body" rows="7" maxlength="10000" placeholder="جزئیات کامل مشکل را بنویس..." aria-describedby="bodyHelp bodyError" required></textarea>
+            </div>
+            <p class="field-hint" id="bodyHelp">حداقل ۱۰ و حداکثر ۱۰٬۰۰۰ کاراکتر. متن فارسی و انگلیسی هر دو پشتیبانی می‌شود.</p>
+            <p class="field-error" id="bodyError" role="alert"></p>
+          </section>
+
+          <!-- Attachments -->
+          <fieldset class="form-section attach-section">
+            <legend class="field-label">پیوست‌ها <span class="optional">(اختیاری)</span></legend>
+            <div class="dropzone" id="dropzone">
+              <span class="drop-art" aria-hidden="true"><svg class="icon"><use href="#i-cloud-upload"/></svg></span>
+              <p class="drop-title">فایل‌ها را اینجا رها کن</p>
+              <p class="drop-sub" id="limitsText">یا از دکمه زیر انتخاب کن</p>
+              <button class="btn btn-ghost btn-sm" id="pickFiles" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-paperclip"/></svg>
+                انتخاب فایل
+              </button>
+              <!-- فیلد واقعی فرم؛ نام آن با بک‌اند (attachments[]) هم‌خوان است. -->
+              <input class="sr-only" type="file" id="fileInput" name="attachments[]" multiple>
+            </div>
+            <p class="field-error" id="attachError" role="alert"></p>
+            <p class="attach-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>پیوست‌ها فقط برای تیم پشتیبانی قابل مشاهده‌اند و از سهمیه فضای حساب کم می‌شوند.</p>
+
+            <div class="file-panel" id="filePanel" hidden>
+              <div class="file-panel-head">
+                <strong id="fileCount">فایل‌های انتخاب‌شده (۰)</strong>
+                <span class="size-chip" id="totalSize">۰ بایت</span>
+              </div>
+              <ul class="file-list" id="fileList" aria-label="فایل‌های انتخاب‌شده"></ul>
+            </div>
+          </fieldset>
+
+          <!-- Footer -->
+          <footer class="composer-foot">
+            <div class="foot-notes">
+              <p class="foot-note"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg>با ارسال تیکت، قوانین پشتیبانی GodUpload را می‌پذیری.</p>
+              <p class="foot-note demo-note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>نسخه نمایشی — هیچ تیکتی ثبت نمی‌شود.</p>
+            </div>
+            <div class="foot-actions">
+              <span class="submit-hint" id="submitHint">عنوان، شرح و دسته‌بندی را کامل کن.</span>
+              <button class="btn btn-primary btn-submit" id="submitBtn" type="submit" disabled>
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <svg class="icon btn-icon" aria-hidden="true"><use href="#i-send"/></svg>
+                <span class="btn-label">ارسال تیکت</span>
+              </button>
+            </div>
+          </footer>
+        </form>
+
+        <!-- ============ Guidance ============ -->
+        <aside class="guidance" aria-label="راهنمای ارسال تیکت">
+          <section class="guide-card readiness-card">
+            <div class="guide-head">
+              <h2><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>آمادگی ارسال</h2>
+              <span class="ready-percent" id="readyPercent">۰٪</span>
+            </div>
+            <div class="meter" id="readyMeter" role="progressbar" aria-label="آمادگی ارسال تیکت" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span id="readyBar"></span>
+            </div>
+            <ul class="ready-list" id="readyList">
+              <li data-ready="subject"><span class="ready-ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>عنوان تیکت</li>
+              <li data-ready="body"><span class="ready-ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>شرح درخواست</li>
+              <li data-ready="department"><span class="ready-ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>دسته‌بندی</li>
+              <li data-ready="priority"><span class="ready-ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>اولویت</li>
+            </ul>
+          </section>
+
+          <section class="guide-card">
+            <h2><svg class="icon" aria-hidden="true"><use href="#i-life-buoy"/></svg>قبل از ارسال تیکت</h2>
+            <ul class="check-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>دسته‌بندی درست را انتخاب کن.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>مشکل را واضح و مرحله‌به‌مرحله توضیح بده.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>متن کامل پیام خطا را بنویس.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>در صورت نیاز، اسکرین‌شات پیوست کن.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>از ارسال تیکت تکراری خودداری کن.</li>
+            </ul>
+          </section>
+
+          <section class="guide-card warn-card">
+            <div class="warn-head">
+              <span class="warn-ico" aria-hidden="true"><svg class="icon"><use href="#i-shield-alert"/></svg></span>
+              <h2>اطلاعات حساس را ارسال نکن</h2>
+            </div>
+            <p>رمز عبور، اطلاعات کارت بانکی یا کدهای تأیید یک‌بارمصرف را هرگز در تیکت ننویس. تیم پشتیبانی هرگز این اطلاعات را از تو نمی‌خواهد.</p>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ============ Success dialog ============ -->
+<dialog class="modal" id="successDialog" aria-labelledby="successTitle" aria-describedby="successText">
+  <div class="modal-card">
+    <button class="modal-close" id="closeSuccessBtn" type="button" aria-label="بستن">
+      <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+    <div class="success-ring" aria-hidden="true">
+      <svg class="checkmark" viewBox="0 0 52 52">
+        <circle class="checkmark-circle" cx="26" cy="26" r="23"/>
+        <path class="checkmark-check" d="M15 27l7.5 7.5L37 19"/>
+      </svg>
+    </div>
+    <h2 id="successTitle">تیکت با موفقیت ثبت شد</h2>
+    <p id="successText">درخواستت ثبت شد و تیم پشتیبانی آن را بررسی می‌کند.</p>
+    <span class="demo-chip"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>نمایشی — در نسخه واقعی به صفحه تیکت هدایت می‌شوی</span>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="closeSuccess" type="button">متوجه شدم</button>
+      <a class="btn btn-ghost" href="/tickets.php">مشاهده تیکت‌ها</a>
+    </div>
+  </div>
+</dialog>
+
+<noscript>
+  <div style="position:fixed;inset-inline:0;bottom:0;z-index:99;background:#FBBF24;color:#111;padding:10px 16px;text-align:center;font-size:13px">
+    برای استفاده از انتخابگرها و شمارنده‌ها، جاوااسکریپت را فعال کن.
+  </div>
+</noscript>
+
+<script>
+/* ============================================================
+   GodUpload — New Ticket (demo interactions)
+   The form keeps the real backend contract:
+   action="new-ticket.php" method="post" enctype="multipart/form-data"
+   fields: csrf, subject, department, priority, body, attachments[]
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------- Config (mirrors backend configuration) ----------
+     In production these values are rendered from the server config
+     (TICKET_MAX_ATTACHMENTS_PER_MESSAGE, upload_max_filesize, allowed types),
+     so the frontend never becomes the source of truth. */
+  var CONFIG = {
+    subjectMin: 5,
+    subjectMax: 190,
+    bodyMin: 10,
+    bodyMax: 10000,
+    maxAttachments: 10,
+    maxFileSizeBytes: 50 * 1024 * 1024,
+    allowedExtensions: [
+      'jpg','jpeg','png','gif','webp','svg',
+      'pdf','zip','rar','7z','txt','log',
+      'doc','docx','xls','xlsx','csv','mp4','mov'
+    ]
+  };
+
+  var form = document.getElementById('ticketForm');
+  var DEMO_MODE = form.dataset.demo === 'true';
+
+  var subject = document.getElementById('subject');
+  var body = document.getElementById('body');
+  var subjectCounter = document.getElementById('subjectCounter');
+  var bodyCounter = document.getElementById('bodyCounter');
+  var subjectError = document.getElementById('subjectError');
+  var bodyError = document.getElementById('bodyError');
+  var departmentError = document.getElementById('departmentError');
+  var attachError = document.getElementById('attachError');
+  var deptRadios = Array.prototype.slice.call(form.querySelectorAll('input[name="department"]'));
+  var priorityRadios = Array.prototype.slice.call(form.querySelectorAll('input[name="priority"]'));
+
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var pickFiles = document.getElementById('pickFiles');
+  var filePanel = document.getElementById('filePanel');
+  var fileList = document.getElementById('fileList');
+  var fileCount = document.getElementById('fileCount');
+  var totalSize = document.getElementById('totalSize');
+  var limitsText = document.getElementById('limitsText');
+
+  var submitBtn = document.getElementById('submitBtn');
+  var submitHint = document.getElementById('submitHint');
+  var readyPercent = document.getElementById('readyPercent');
+  var readyBar = document.getElementById('readyBar');
+  var readyMeter = document.getElementById('readyMeter');
+  var readyList = document.getElementById('readyList');
+
+  var successDialog = document.getElementById('successDialog');
+  var closeSuccessBtn = document.getElementById('closeSuccessBtn');
+  var closeSuccess = document.getElementById('closeSuccess');
+
+  var themeBtn = document.getElementById('themeBtn');
+  var themeColor = document.getElementById('themeColor');
+  var menuBtn = document.getElementById('menuBtn');
+  var sidebar = document.getElementById('sidebar');
+  var sidebarScrim = document.getElementById('sidebarScrim');
+
+  var files = [];
+  var dataTransfer = new DataTransfer();
+  var touched = { subject: false, body: false };
+  var submitAttempted = false;
+  var isSubmitting = false;
+
+  /* ---------- Helpers ---------- */
+  function faNum(value) {
+    return Number(value).toLocaleString('fa-IR');
+  }
+
+  function formatSize(bytes) {
+    if (bytes < 1024) return faNum(bytes) + ' بایت';
+    if (bytes < 1024 * 1024) return faNum(Number((bytes / 1024).toFixed(1))) + ' کیلوبایت';
+    return faNum(Number((bytes / 1024 / 1024).toFixed(1))) + ' مگابایت';
+  }
+
+  function extensionOf(name) {
+    var parts = String(name).split('.');
+    return parts.length > 1 ? parts.pop().toLowerCase() : '';
+  }
+
+  function setFieldError(el, message) {
+    el.textContent = message;
+    el.classList.toggle('is-visible', Boolean(message));
+  }
+
+  function selectedDepartment() {
+    for (var i = 0; i < deptRadios.length; i++) {
+      if (deptRadios[i].checked) return deptRadios[i].value;
+    }
+    return '';
+  }
+
+  /* ---------- Validation ---------- */
+  function getSubjectError() {
+    var value = subject.value.trim();
+    if (!value) return 'عنوان تیکت را وارد کن.';
+    if (value.length < CONFIG.subjectMin) return 'عنوان باید حداقل ' + faNum(CONFIG.subjectMin) + ' کاراکتر باشد.';
+    return '';
+  }
+
+  function getBodyError() {
+    var value = body.value.trim();
+    if (!value) return 'شرح درخواست را وارد کن.';
+    if (value.length < CONFIG.bodyMin) return 'شرح باید حداقل ' + faNum(CONFIG.bodyMin) + ' کاراکتر باشد.';
+    return '';
+  }
+
+  function getDepartmentError() {
+    return selectedDepartment() ? '' : 'یک دسته‌بندی انتخاب کن.';
+  }
+
+  function isFormValid() {
+    return !getSubjectError() && !getBodyError() && !getDepartmentError();
+  }
+
+  /* ---------- Rendering ---------- */
+  function renderSubject() {
+    var length = subject.value.length;
+    subjectCounter.textContent = faNum(length) + ' / ' + faNum(CONFIG.subjectMax);
+    subjectCounter.classList.toggle('is-near', length > CONFIG.subjectMax * 0.9);
+
+    var message = (touched.subject || submitAttempted) ? getSubjectError() : '';
+    subject.setAttribute('aria-invalid', message ? 'true' : 'false');
+    setFieldError(subjectError, message);
+  }
+
+  function renderBody() {
+    var length = body.value.length;
+    bodyCounter.textContent = faNum(length) + ' / ' + faNum(CONFIG.bodyMax);
+    bodyCounter.classList.toggle('is-near', length > CONFIG.bodyMax * 0.9);
+
+    var message = (touched.body || submitAttempted) ? getBodyError() : '';
+    body.setAttribute('aria-invalid', message ? 'true' : 'false');
+    setFieldError(bodyError, message);
+  }
+
+  function renderDepartment() {
+    var message = submitAttempted ? getDepartmentError() : '';
+    deptRadios.forEach(function (radio) {
+      radio.setAttribute('aria-invalid', message ? 'true' : 'false');
+    });
+    setFieldError(departmentError, message);
+  }
+
+  function renderReadiness() {
+    var checks = {
+      subject: !getSubjectError(),
+      body: !getBodyError(),
+      department: !getDepartmentError(),
+      priority: priorityRadios.some(function (radio) { return radio.checked; })
+    };
+    var done = 0;
+    Object.keys(checks).forEach(function (key) {
+      if (checks[key]) done++;
+      var item = readyList.querySelector('[data-ready="' + key + '"]');
+      if (item) item.classList.toggle('is-done', checks[key]);
+    });
+    var percent = Math.round((done / 4) * 100);
+    readyPercent.textContent = faNum(percent) + '٪';
+    readyBar.style.width = percent + '%';
+    readyMeter.setAttribute('aria-valuenow', String(percent));
+  }
+
+  function updateSubmitState() {
+    var valid = isFormValid();
+    submitBtn.disabled = !valid || isSubmitting;
+    form.classList.toggle('is-ready', valid);
+    submitHint.textContent = valid
+      ? 'همه موارد لازم کامل است.'
+      : 'عنوان، شرح و دسته‌بندی را کامل کن.';
+  }
+
+  function renderAll() {
+    renderSubject();
+    renderBody();
+    renderDepartment();
+    renderReadiness();
+    updateSubmitState();
+  }
+
+  /* ---------- Attachments ---------- */
+  function syncFileInput() {
+    dataTransfer = new DataTransfer();
+    files.forEach(function (file) { dataTransfer.items.add(file); });
+    try {
+      fileInput.files = dataTransfer.files;
+    } catch (err) {
+      /* Older browsers: the demo list still works, real POST falls back to native input. */
+    }
+  }
+
+  function iconForExtension(ext) {
+    if (['jpg','jpeg','png','gif','webp','svg'].indexOf(ext) !== -1) return 'i-image';
+    if (['zip','rar','7z'].indexOf(ext) !== -1) return 'i-archive';
+    if (['mp4','mov','webm'].indexOf(ext) !== -1) return 'i-video';
+    return 'i-file';
+  }
+
+  function renderFiles() {
+    fileList.textContent = '';
+    files.forEach(function (file, index) {
+      var li = document.createElement('li');
+      li.className = 'file-item';
+
+      var iconWrap = document.createElement('span');
+      iconWrap.className = 'file-ico';
+      iconWrap.setAttribute('aria-hidden', 'true');
+      iconWrap.innerHTML = '<svg class="icon"><use href="#' + iconForExtension(extensionOf(file.name)) + '"/></svg>';
+
+      var name = document.createElement('span');
+      name.className = 'file-name';
+      name.textContent = file.name;
+      name.title = file.name;
+
+      var size = document.createElement('span');
+      size.className = 'file-size';
+      size.textContent = formatSize(file.size);
+
+      var remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'file-remove';
+      remove.setAttribute('aria-label', 'حذف فایل ' + file.name);
+      remove.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>';
+      remove.addEventListener('click', function () { removeFile(index); });
+
+      li.appendChild(iconWrap);
+      li.appendChild(name);
+      li.appendChild(size);
+      li.appendChild(remove);
+      fileList.appendChild(li);
+    });
+
+    var totalBytes = files.reduce(function (sum, file) { return sum + file.size; }, 0);
+    fileCount.textContent = 'فایل‌های انتخاب‌شده (' + faNum(files.length) + ')';
+    totalSize.textContent = formatSize(totalBytes);
+    filePanel.hidden = files.length === 0;
+  }
+
+  function removeFile(index) {
+    files.splice(index, 1);
+    attachError.textContent = '';
+    attachError.classList.remove('is-visible');
+    syncFileInput();
+    renderFiles();
+  }
+
+  function addFiles(incoming) {
+    var list = Array.prototype.slice.call(incoming || []);
+    if (!list.length) return;
+
+    var message = '';
+    list.forEach(function (file) {
+      var ext = extensionOf(file.name);
+      if (files.length >= CONFIG.maxAttachments) {
+        message = 'حداکثر ' + faNum(CONFIG.maxAttachments) + ' فایل می‌توانی پیوست کنی.';
+        return;
+      }
+      if (CONFIG.allowedExtensions.indexOf(ext) === -1) {
+        message = 'نوع فایل «' + file.name + '» مجاز نیست.';
+        return;
+      }
+      if (file.size > CONFIG.maxFileSizeBytes) {
+        message = 'حجم فایل «' + file.name + '» بیشتر از ' + formatSize(CONFIG.maxFileSizeBytes) + ' است.';
+        return;
+      }
+      var duplicate = files.some(function (existing) {
+        return existing.name === file.name && existing.size === file.size && existing.lastModified === file.lastModified;
+      });
+      if (duplicate) return;
+      files.push(file);
+    });
+
+    setFieldError(attachError, message);
+    syncFileInput();
+    renderFiles();
+  }
+
+  /* ---------- Submit ---------- */
+  function focusFirstInvalid() {
+    if (getSubjectError()) { subject.focus(); return; }
+    if (getBodyError()) { body.focus(); return; }
+    if (getDepartmentError()) { deptRadios[0].focus(); }
+  }
+
+  function setSubmitting(state) {
+    isSubmitting = state;
+    submitBtn.classList.toggle('is-loading', state);
+    submitBtn.querySelector('.btn-label').textContent = state ? 'در حال ارسال…' : 'ارسال تیکت';
+    form.setAttribute('aria-busy', state ? 'true' : 'false');
+    updateSubmitState();
+  }
+
+  function openSuccess() {
+    if (typeof successDialog.showModal === 'function') {
+      successDialog.showModal();
+    } else {
+      successDialog.setAttribute('open', '');
+    }
+    closeSuccessBtn.focus();
+  }
+
+  function resetForm() {
+    form.reset();
+    files = [];
+    syncFileInput();
+    renderFiles();
+    touched = { subject: false, body: false };
+    submitAttempted = false;
+    isSubmitting = false;
+    form.dataset.submitted = 'false';
+    submitBtn.classList.remove('is-loading');
+    submitBtn.querySelector('.btn-label').textContent = 'ارسال تیکت';
+    form.setAttribute('aria-busy', 'false');
+    setFieldError(attachError, '');
+    renderAll();
+  }
+
+  /* ---------- Events: fields ---------- */
+  subject.addEventListener('input', renderAll);
+  subject.addEventListener('blur', function () {
+    touched.subject = true;
+    renderAll();
+  });
+
+  body.addEventListener('input', renderAll);
+  body.addEventListener('blur', function () {
+    touched.body = true;
+    renderAll();
+  });
+
+  deptRadios.forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      setFieldError(departmentError, '');
+      renderAll();
+    });
+  });
+
+  priorityRadios.forEach(function (radio) {
+    radio.addEventListener('change', renderReadiness);
+  });
+
+  /* ---------- Events: attachments ---------- */
+  pickFiles.addEventListener('click', function () { fileInput.click(); });
+
+  dropzone.addEventListener('click', function (event) {
+    if (event.target.closest('button')) return;
+    fileInput.click();
+  });
+
+  fileInput.addEventListener('change', function () {
+    addFiles(fileInput.files);
+    fileInput.value = '';
+    syncFileInput();
+  });
+
+  var dragDepth = 0;
+  ['dragenter', 'dragover'].forEach(function (type) {
+    dropzone.addEventListener(type, function (event) {
+      event.preventDefault();
+      if (type === 'dragenter') dragDepth++;
+      dropzone.classList.add('is-dragover');
+    });
+  });
+  dropzone.addEventListener('dragleave', function () {
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (!dragDepth) dropzone.classList.remove('is-dragover');
+  });
+  dropzone.addEventListener('drop', function (event) {
+    event.preventDefault();
+    dragDepth = 0;
+    dropzone.classList.remove('is-dragover');
+    if (event.dataTransfer && event.dataTransfer.files) addFiles(event.dataTransfer.files);
+  });
+  ['dragover', 'drop'].forEach(function (type) {
+    window.addEventListener(type, function (event) {
+      if (!dropzone.contains(event.target)) event.preventDefault();
+    });
+  });
+
+  /* ---------- Events: form ---------- */
+  form.addEventListener('submit', function (event) {
+    submitAttempted = true;
+    renderAll();
+
+    if (!isFormValid()) {
+      event.preventDefault();
+      focusFirstInvalid();
+      return;
+    }
+
+    if (!DEMO_MODE) return; // Real production POST to new-ticket.php
+
+    event.preventDefault();
+    if (isSubmitting || form.dataset.submitted === 'true') return;
+
+    setSubmitting(true);
+    form.dataset.submitted = 'true';
+
+    // Demo only: stands in for the server confirmation + redirect.
+    window.setTimeout(function () {
+      setSubmitting(false);
+      openSuccess();
+    }, 1100);
+  });
+
+  closeSuccessBtn.addEventListener('click', function () { successDialog.close(); });
+  closeSuccess.addEventListener('click', function () { successDialog.close(); });
+  successDialog.addEventListener('click', function (event) {
+    if (event.target === successDialog) successDialog.close();
+  });
+  successDialog.addEventListener('close', resetForm);
+
+  /* ---------- Theme ---------- */
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    try { localStorage.setItem('gu-theme', theme); } catch (err) {}
+    themeColor.setAttribute('content', theme === 'light' ? '#F5F5F8' : '#09090D');
+    var next = theme === 'light' ? 'تغییر به حالت تاریک' : 'تغییر به حالت روشن';
+    themeBtn.setAttribute('aria-label', next);
+    themeBtn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+  }
+
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem('gu-theme'); } catch (err) {}
+  applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+
+  themeBtn.addEventListener('click', function () {
+    var current = document.documentElement.getAttribute('data-theme');
+    applyTheme(current === 'light' ? 'dark' : 'light');
+  });
+
+  /* ---------- Mobile sidebar ---------- */
+  function setSidebar(open) {
+    sidebar.classList.toggle('is-open', open);
+    sidebarScrim.classList.toggle('is-open', open);
+    document.body.classList.toggle('nav-open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  menuBtn.addEventListener('click', function () {
+    setSidebar(!sidebar.classList.contains('is-open'));
+  });
+  sidebarScrim.addEventListener('click', function () { setSidebar(false); });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && sidebar.classList.contains('is-open')) setSidebar(false);
+  });
+  sidebar.querySelectorAll('.nav-item').forEach(function (link) {
+    link.addEventListener('click', function () { setSidebar(false); });
+  });
+
+  /* ---------- Init ---------- */
+  subject.maxLength = CONFIG.subjectMax;
+  body.maxLength = CONFIG.bodyMax;
+  fileInput.setAttribute('accept', CONFIG.allowedExtensions.map(function (ext) { return '.' + ext; }).join(','));
+  limitsText.textContent = 'یا از دکمه زیر انتخاب کن — حداکثر ' + faNum(CONFIG.maxAttachments) + ' فایل، هر فایل تا ' + formatSize(CONFIG.maxFileSizeBytes);
+  form.dataset.submitted = 'false';
+  renderFiles();
+  renderAll();
+})();
+</script>
+</body>
+</html>
