@@ -1,0 +1,752 @@
+/* ============================================================
+   Customer-facing UI (shop pages) — isolated from the admin panel.
+   All selectors are prefixed so the shop theme is never affected.
+   ============================================================ */
+
+.wom-shop {
+  min-height: 100vh;
+  background: #ffffff;
+  color: #1f2937;
+  font-family: var(--wom-font);
+  font-size: 14px;
+  line-height: 1.9;
+  direction: rtl;
+  text-align: right;
+}
+
+.wom-shop *,
+.wom-shop *::before,
+.wom-shop *::after {
+  box-sizing: border-box;
+}
+
+.wom-shop h1,
+.wom-shop h2,
+.wom-shop h3,
+.wom-shop p,
+.wom-shop ul {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+}
+
+.wom-shop__header {
+  border-bottom: 1px solid #ececf1;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.wom-shop__bar {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.wom-shop__logo {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wom-shop__logo span.dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #111827;
+  display: inline-block;
+}
+
+.wom-shop__nav {
+  display: flex;
+  gap: 18px;
+  font-size: 12.5px;
+  color: #6b7280;
+  margin-inline-start: auto;
+}
+
+.wom-shop__nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wom-shop__nav a:hover {
+  color: #111827;
+}
+
+.wom-shop__container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.wom-shop__thankyou {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.wom-shop__check {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f0fdf4;
+  color: #16a34a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border: 1px solid #dcfce7;
+}
+
+.wom-shop__check svg {
+  width: 22px;
+  height: 22px;
+}
+
+.wom-shop__title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+}
+
+.wom-shop__subtitle {
+  font-size: 13px;
+  color: #6b7280;
+  margin-top: 3px;
+}
+
+.wom-shop__card {
+  border: 1px solid #ececf1;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.wom-shop__card + .wom-shop__card {
+  margin-top: 16px;
+}
+
+.wom-shop__card-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid #f1f1f5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wom-shop__card-title {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: #111827;
+}
+
+.wom-shop__card-body {
+  padding: 16px 18px;
+}
+
+.wom-shop__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.wom-shop__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px dashed #f1f1f5;
+  font-size: 12.5px;
+  color: #6b7280;
+}
+
+.wom-shop__row:last-child {
+  border-bottom: 0;
+}
+
+.wom-shop__row strong {
+  color: #111827;
+  font-weight: 600;
+}
+
+.wom-shop__row--total {
+  font-size: 13.5px;
+  padding-top: 12px;
+}
+
+.wom-shop__row--total strong {
+  font-size: 15px;
+}
+
+.wom-shop__products {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wom-shop__product {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.wom-shop__product-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: #f4f4f5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #a1a1aa;
+  flex: none;
+}
+
+.wom-shop__product-thumb svg {
+  width: 17px;
+  height: 17px;
+}
+
+.wom-shop__product-name {
+  color: #111827;
+  font-weight: 500;
+}
+
+.wom-shop__product-meta {
+  color: #9ca3af;
+  font-size: 11px;
+}
+
+.wom-shop__product-price {
+  margin-inline-start: auto;
+  color: #111827;
+  font-weight: 550;
+}
+
+/* ---------- Tracking box ---------- */
+.wom-cx-box {
+  border: 1px solid #e7e7ee;
+  border-radius: 12px;
+  padding: 16px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wom-cx-box--connected {
+  border-color: #dcfce7;
+  background: #fbfefc;
+}
+
+.wom-cx-box--warning {
+  border-color: #fde68a;
+  background: #fffdf6;
+}
+
+.wom-cx-box--danger {
+  border-color: #fecaca;
+  background: #fffafa;
+}
+
+.wom-cx-box__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.wom-cx-box__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: #f4f4f5;
+  color: #52525b;
+}
+
+.wom-cx-box__icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.wom-cx-box__icon--brand {
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+.wom-cx-box__icon--success {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+.wom-cx-box__icon--warning {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.wom-cx-box__icon--danger {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.wom-cx-box__title {
+  font-size: 13px;
+  font-weight: 650;
+  color: #111827;
+}
+
+.wom-cx-box__desc {
+  font-size: 11.5px;
+  color: #6b7280;
+  line-height: 1.9;
+  margin-top: 2px;
+}
+
+.wom-cx-box__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wom-cx-box__meta {
+  font-size: 10.5px;
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.wom-cx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 550;
+  border: 1px solid transparent;
+  transition: all 160ms var(--wom-ease);
+  white-space: nowrap;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.wom-cx-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.wom-cx-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.wom-cx-btn--primary {
+  background: #4f46e5;
+  color: #fff;
+}
+
+.wom-cx-btn--primary:hover:not(:disabled) {
+  background: #4338ca;
+}
+
+.wom-cx-btn--secondary {
+  background: #fff;
+  border-color: #e4e4e7;
+  color: #3f3f46;
+}
+
+.wom-cx-btn--secondary:hover:not(:disabled) {
+  background: #fafafa;
+  border-color: #d4d4d8;
+}
+
+.wom-cx-btn--ghost {
+  background: transparent;
+  color: #6b7280;
+}
+
+.wom-cx-btn--ghost:hover:not(:disabled) {
+  background: #f4f4f5;
+  color: #18181b;
+}
+
+.wom-cx-btn--danger-ghost {
+  background: transparent;
+  color: #dc2626;
+}
+
+.wom-cx-btn--danger-ghost:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
+.wom-cx-btn--sm {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 11.5px;
+}
+
+.wom-cx-btn--block {
+  width: 100%;
+}
+
+/* ---------- Post-purchase modal ---------- */
+.wom-cx-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(17, 24, 39, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: wom-cx-fade 170ms var(--wom-ease);
+}
+
+.wom-cx-modal {
+  width: 100%;
+  max-width: 412px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(17, 24, 39, 0.2);
+  position: relative;
+  padding: 24px;
+  animation: wom-cx-pop 170ms var(--wom-ease);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.wom-cx-close {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  color: #9ca3af;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 150ms var(--wom-ease);
+}
+
+.wom-cx-close:hover {
+  background: #f4f4f5;
+  color: #111827;
+}
+
+.wom-cx-close svg {
+  width: 15px;
+  height: 15px;
+}
+
+.wom-cx-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0fdf4;
+  color: #16a34a;
+  border: 1px solid #dcfce7;
+  margin-bottom: 12px;
+}
+
+.wom-cx-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.wom-cx-icon--brand {
+  background: #eef2ff;
+  color: #4f46e5;
+  border-color: #e0e7ff;
+}
+
+.wom-cx-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.01em;
+  line-height: 1.6;
+}
+
+.wom-cx-desc {
+  font-size: 12.5px;
+  color: #6b7280;
+  line-height: 1.95;
+  margin-top: 5px;
+}
+
+.wom-cx-orderchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: #f4f4f5;
+  color: #3f3f46;
+  font-size: 11.5px;
+  margin-top: 12px;
+}
+
+.wom-cx-orderchip strong {
+  font-weight: 650;
+  color: #111827;
+}
+
+.wom-cx-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.wom-cx-qr {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px dashed #e4e4e7;
+  border-radius: 10px;
+  background: #fcfcfd;
+}
+
+.wom-cx-qr__code {
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #ececf1;
+  border-radius: 8px;
+  display: inline-flex;
+  flex: none;
+}
+
+.wom-cx-qr__text {
+  font-size: 11px;
+  color: #6b7280;
+  line-height: 1.85;
+}
+
+.wom-cx-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #4f46e5;
+  font-size: 11.5px;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wom-cx-link:hover {
+  text-decoration: underline;
+}
+
+.wom-cx-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.wom-cx-label {
+  font-size: 11.5px;
+  font-weight: 550;
+  color: #374151;
+}
+
+.wom-cx-input {
+  height: 38px;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  padding: 0 11px;
+  font-size: 13px;
+  font-family: inherit;
+  letter-spacing: 0.08em;
+  direction: ltr;
+  text-align: center;
+  color: #111827;
+  width: 100%;
+  transition: border-color 160ms var(--wom-ease), box-shadow 160ms var(--wom-ease);
+}
+
+.wom-cx-input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.wom-cx-input[aria-invalid='true'] {
+  border-color: #dc2626;
+}
+
+.wom-cx-error {
+  font-size: 11px;
+  color: #dc2626;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  line-height: 1.8;
+}
+
+.wom-cx-error svg {
+  width: 12px;
+  height: 12px;
+  margin-top: 3px;
+  flex: none;
+}
+
+.wom-cx-note {
+  display: flex;
+  gap: 7px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  line-height: 1.9;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  color: #075985;
+  margin-top: 12px;
+}
+
+.wom-cx-note svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin-top: 3px;
+}
+
+.wom-cx-note--success {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.wom-cx-note--warning {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+@keyframes wom-cx-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes wom-cx-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+}
+
+/* ---------- Demo toolbar ---------- */
+.wom-demo {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 800;
+  background: #18181b;
+  color: #fafafa;
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-shadow: 0 12px 30px rgba(17, 24, 39, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 11px;
+  max-width: 260px;
+}
+
+.wom-demo__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #a1a1aa;
+  font-size: 10px;
+}
+
+.wom-demo__row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.wom-demo select {
+  width: 100%;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid #3f3f46;
+  background: #27272a;
+  color: #fafafa;
+  font-size: 11px;
+  font-family: inherit;
+  padding: 0 8px;
+}
+
+.wom-demo button {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: #4f46e5;
+  color: #fff;
+  font-size: 11px;
+  font-family: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.wom-demo button:hover {
+  background: #4338ca;
+}
+
+@media (max-width: 640px) {
+  .wom-shop__bar {
+    gap: 12px;
+  }
+  .wom-shop__nav {
+    display: none;
+  }
+  .wom-shop__container {
+    padding: 22px 14px 48px;
+  }
+  .wom-cx-qr {
+    display: none;
+  }
+  .wom-cx-modal {
+    padding: 20px 18px;
+    border-radius: 12px;
+  }
+  .wom-demo {
+    left: 8px;
+    bottom: 8px;
+    max-width: 220px;
+  }
+}

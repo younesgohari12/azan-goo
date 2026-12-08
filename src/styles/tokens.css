@@ -1,0 +1,82 @@
+/*
+ * Woo Order Messenger — design tokens
+ * Everything is prefixed with --wom- so nothing can leak into (or be
+ * overwritten by) the surrounding WordPress admin / shop theme.
+ */
+:root {
+  /* Brand */
+  --wom-brand: #4f46e5;
+  --wom-brand-hover: #4338ca;
+  --wom-brand-active: #3730a3;
+  --wom-brand-soft: #eef2ff;
+  --wom-brand-soft-hover: #e0e7ff;
+  --wom-brand-border: #c7d2fe;
+
+  /* Surfaces */
+  --wom-bg: #f8f9fc;
+  --wom-surface: #ffffff;
+  --wom-surface-sunken: #f4f4f5;
+  --wom-surface-hover: #fafafa;
+
+  /* Text */
+  --wom-text: #18181b;
+  --wom-text-secondary: #52525b;
+  --wom-text-muted: #71717a;
+  --wom-text-faint: #a1a1aa;
+
+  /* Lines */
+  --wom-border: #e4e4e7;
+  --wom-border-strong: #d4d4d8;
+
+  /* Semantic */
+  --wom-success: #16a34a;
+  --wom-success-soft: #f0fdf4;
+  --wom-success-border: #bbf7d0;
+  --wom-danger: #dc2626;
+  --wom-danger-soft: #fef2f2;
+  --wom-danger-border: #fecaca;
+  --wom-warning: #d97706;
+  --wom-warning-soft: #fffbeb;
+  --wom-warning-border: #fde68a;
+  --wom-info: #0284c7;
+  --wom-info-soft: #f0f9ff;
+  --wom-info-border: #bae6fd;
+
+  /* Radius */
+  --wom-radius-sm: 8px;
+  --wom-radius: 10px;
+  --wom-radius-lg: 12px;
+  --wom-radius-full: 999px;
+
+  /* Elevation — intentionally faint */
+  --wom-shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --wom-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.04);
+  --wom-shadow-md: 0 4px 12px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.04);
+  --wom-shadow-lg: 0 16px 40px rgba(16, 24, 40, 0.12);
+
+  /* Spacing scale (8px grid, plus a 4px half-step) */
+  --wom-space-1: 4px;
+  --wom-space-2: 8px;
+  --wom-space-3: 12px;
+  --wom-space-4: 16px;
+  --wom-space-5: 20px;
+  --wom-space-6: 24px;
+  --wom-space-8: 32px;
+  --wom-space-10: 40px;
+  --wom-space-12: 48px;
+
+  /* Motion */
+  --wom-duration: 160ms;
+  --wom-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Type */
+  --wom-font: 'Vazirmatn Variable', 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --wom-font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+
+  /* Layout */
+  --wom-sidebar-width: 264px;
+  --wom-sidebar-collapsed: 76px;
+  --wom-wp-bar-height: 40px;
+  --wom-wp-rail-width: 56px;
+  --wom-content-max: 1240px;
+}
