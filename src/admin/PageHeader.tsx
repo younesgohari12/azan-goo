@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
+import { ThemeToggle } from './ThemeToggle'
+import type { AdminTheme } from './useAdminTheme'
 
 export function PageHeader({
   title,
@@ -46,7 +48,15 @@ export function ConnectionPill({
   )
 }
 
-export function WpBar({ onMenu }: { onMenu: () => void }) {
+export function WpBar({
+  onMenu,
+  theme,
+  onToggleTheme,
+}: {
+  onMenu: () => void
+  theme: AdminTheme
+  onToggleTheme: () => void
+}) {
   return (
     <div className="wom-wpbar" role="banner">
       <button type="button" className="wom-wpbar__link wom-wpbar__menu" onClick={onMenu} aria-label="نمایش منوی افزونه">
@@ -75,6 +85,7 @@ export function WpBar({ onMenu }: { onMenu: () => void }) {
         <span>رابط مشتری</span>
       </NavLink>
       <span className="wom-wpbar__spacer" />
+      <ThemeToggle theme={theme} onToggle={onToggleTheme} />
       <span className="wom-wpbar__user">
         <span className="wom-wpbar__avatar" aria-hidden="true">
           م

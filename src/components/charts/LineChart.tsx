@@ -54,8 +54,8 @@ export function LineChart({ labels, series }: { labels: string[]; series: LineSe
           const yPos = PAD.top + (H - PAD.top - PAD.bottom) - ((H - PAD.top - PAD.bottom) * t) / max
           return (
             <g key={t}>
-              <line x1={PAD.left} x2={W - PAD.right} y1={yPos} y2={yPos} stroke="#f0f0f3" strokeWidth={1} />
-              <text x={PAD.left - 10} y={yPos + 4} textAnchor="end" fontSize={10} fill="#a1a1aa">
+              <line x1={PAD.left} x2={W - PAD.right} y1={yPos} y2={yPos} stroke="var(--wom-border)" strokeWidth={1} />
+              <text x={PAD.left - 10} y={yPos + 4} textAnchor="end" fontSize={10} fill="var(--wom-text-faint)">
                 {faNum(t)}
               </text>
             </g>
@@ -75,20 +75,20 @@ export function LineChart({ labels, series }: { labels: string[]; series: LineSe
             x2={points[0].coords[hover].x}
             y1={PAD.top}
             y2={H - PAD.bottom}
-            stroke="#d4d4d8"
+            stroke="var(--wom-border-strong)"
             strokeDasharray="3 3"
           />
         )}
 
         {points.map((s) =>
           s.coords.map((c, i) =>
-            i === hover ? <circle key={`${s.name}-${i}`} cx={c.x} cy={c.y} r={3.5} fill="#fff" stroke={s.color} strokeWidth={2} /> : null,
+            i === hover ? <circle key={`${s.name}-${i}`} cx={c.x} cy={c.y} r={3.5} fill="var(--wom-surface)" stroke={s.color} strokeWidth={2} /> : null,
           ),
         )}
 
         {labels.map((label, i) =>
           i % labelStep === 0 ? (
-            <text key={label + i} x={points[0].coords[i].x} y={H - 8} textAnchor="middle" fontSize={10} fill="#a1a1aa">
+            <text key={label + i} x={points[0].coords[i].x} y={H - 8} textAnchor="middle" fontSize={10} fill="var(--wom-text-faint)">
               {label}
             </text>
           ) : null,

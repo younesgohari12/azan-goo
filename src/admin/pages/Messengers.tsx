@@ -46,7 +46,7 @@ const messengerColors: Record<string, string> = {
 
 function MessengerMark({ card }: { card: MessengerCard }) {
   return (
-    <span className="wom-messenger__mark" style={{ background: card.available ? messengerColors[card.id] : '#e4e4e7', color: card.available ? '#fff' : '#a1a1aa' }}>
+    <span className="wom-messenger__mark" style={{ background: card.available ? messengerColors[card.id] : 'var(--wom-surface-sunken)', color: card.available ? '#fff' : 'var(--wom-text-faint)' }}>
       {card.id === 'bale' ? <MessageCircle aria-hidden="true" /> : <MessageSquare aria-hidden="true" />}
     </span>
   )

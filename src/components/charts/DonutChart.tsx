@@ -28,7 +28,7 @@ export function DonutChart({
     <div style={{ display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
       <div style={{ position: 'relative', width: size, height: size, flex: 'none' }}>
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label="نمودار وضعیت ارسال پیام‌ها">
-          <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#f4f4f5" strokeWidth={stroke} />
+          <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="var(--wom-surface-sunken)" strokeWidth={stroke} />
           <g transform={`rotate(-90 ${size / 2} ${size / 2})`}>
             {slices.map((slice) => {
               const fraction = slice.value / sum

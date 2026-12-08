@@ -8,6 +8,7 @@
   --wom-brand: #4f46e5;
   --wom-brand-hover: #4338ca;
   --wom-brand-active: #3730a3;
+  --wom-brand-text: #4f46e5;
   --wom-brand-soft: #eef2ff;
   --wom-brand-soft-hover: #e0e7ff;
   --wom-brand-border: #c7d2fe;
@@ -17,6 +18,8 @@
   --wom-surface: #ffffff;
   --wom-surface-sunken: #f4f4f5;
   --wom-surface-hover: #fafafa;
+  --wom-surface-tint: #fcfcfd;
+  --wom-surface-selected: #fbfbff;
 
   /* Text */
   --wom-text: #18181b;
@@ -28,19 +31,32 @@
   --wom-border: #e4e4e7;
   --wom-border-strong: #d4d4d8;
 
-  /* Semantic */
+  /* Semantic — solid (fills) + soft (tints) + ink (readable text on tints) */
   --wom-success: #16a34a;
   --wom-success-soft: #f0fdf4;
   --wom-success-border: #bbf7d0;
+  --wom-success-ink: #15803d;
   --wom-danger: #dc2626;
   --wom-danger-soft: #fef2f2;
   --wom-danger-border: #fecaca;
+  --wom-danger-ink: #b91c1c;
   --wom-warning: #d97706;
   --wom-warning-soft: #fffbeb;
   --wom-warning-border: #fde68a;
+  --wom-warning-ink: #b45309;
   --wom-info: #0284c7;
   --wom-info-soft: #f0f9ff;
   --wom-info-border: #bae6fd;
+  --wom-info-ink: #0369a1;
+
+  /* Chat / message previews, skeletons, scrollbars */
+  --wom-chat-bg: #f4f6fa;
+  --wom-bubble-bg: #ffffff;
+  --wom-bubble-out-bg: #e9f0ff;
+  --wom-daydivider-bg: rgba(255, 255, 255, 0.8);
+  --wom-skeleton-a: #f1f1f4;
+  --wom-skeleton-b: #f8f8fa;
+  --wom-scrollbar: #d4d4d8;
 
   /* Radius */
   --wom-radius-sm: 8px;
@@ -79,4 +95,79 @@
   --wom-wp-bar-height: 40px;
   --wom-wp-rail-width: 56px;
   --wom-content-max: 1240px;
+}
+
+/*
+ * Dark theme — admin panel only.
+ * The admin layout sets data-wom-theme="dark" on its root, so the setup
+ * wizard and the customer (storefront) bundle always stay on the light
+ * palette and the plugin never ships a dark shop page by accident.
+ */
+.wom-admin[data-wom-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --wom-bg: #0e0e11;
+  --wom-surface: #17171c;
+  --wom-surface-sunken: #202028;
+  --wom-surface-hover: #1e1e25;
+  --wom-surface-tint: #1b1b21;
+  --wom-surface-selected: rgba(99, 102, 241, 0.12);
+
+  /* Text */
+  --wom-text: #f2f2f5;
+  --wom-text-secondary: #c3c3cc;
+  --wom-text-muted: #9b9ba6;
+  --wom-text-faint: #74747f;
+
+  /* Lines */
+  --wom-border: #2a2a33;
+  --wom-border-strong: #3c3c48;
+
+  /* Brand */
+  --wom-brand-text: #a5b4fc;
+  --wom-brand-soft: rgba(99, 102, 241, 0.16);
+  --wom-brand-soft-hover: rgba(99, 102, 241, 0.26);
+  --wom-brand-border: rgba(129, 140, 248, 0.4);
+
+  /* Semantic tints + readable ink */
+  --wom-success-soft: rgba(22, 163, 74, 0.16);
+  --wom-success-border: rgba(74, 222, 128, 0.32);
+  --wom-success-ink: #6ee7a0;
+  --wom-danger-soft: rgba(220, 38, 38, 0.16);
+  --wom-danger-border: rgba(248, 113, 113, 0.34);
+  --wom-danger-ink: #fca5a5;
+  --wom-warning-soft: rgba(217, 119, 6, 0.18);
+  --wom-warning-border: rgba(251, 191, 36, 0.32);
+  --wom-warning-ink: #fcd34d;
+  --wom-info-soft: rgba(2, 132, 199, 0.18);
+  --wom-info-border: rgba(56, 189, 248, 0.32);
+  --wom-info-ink: #7dd3fc;
+
+  /* Elevation reads as depth, not as a light haze */
+  --wom-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --wom-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
+  --wom-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.4);
+  --wom-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.65);
+
+  /* Previews, skeletons, scrollbars */
+  --wom-chat-bg: #101014;
+  --wom-bubble-bg: #1f1f27;
+  --wom-bubble-out-bg: rgba(99, 102, 241, 0.2);
+  --wom-daydivider-bg: rgba(255, 255, 255, 0.06);
+  --wom-skeleton-a: #22222a;
+  --wom-skeleton-b: #2b2b35;
+  --wom-scrollbar: #3a3a45;
+}
+
+/* Root shell behind the panel follows the panel theme (see useAdminTheme) */
+html[data-wom-admin-theme='dark'] {
+  color-scheme: dark;
+  background: #0e0e11;
+}
+
+/* Selection inside the dark panel needs a light foreground */
+.wom-admin[data-wom-theme='dark'] ::selection {
+  background: rgba(99, 102, 241, 0.35);
+  color: #ffffff;
 }

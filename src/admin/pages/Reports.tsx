@@ -210,7 +210,7 @@ export function ReportsPage() {
                           style={{
                             width: `${total ? (item.count / total) * 100 : 0}%`,
                             height: '100%',
-                            background: item.state === 'success' ? '#16a34a' : item.state === 'failed' ? '#dc2626' : '#d4d4d8',
+                            background: item.state === 'success' ? '#16a34a' : item.state === 'failed' ? '#dc2626' : 'var(--wom-border-strong)',
                           }}
                         />
                       </div>

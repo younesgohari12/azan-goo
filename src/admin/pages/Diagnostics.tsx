@@ -116,7 +116,7 @@ export function DiagnosticsPage() {
                   <span
                     className="wom-ring"
                     style={{
-                      background: `conic-gradient(${critical ? '#dc2626' : warnings ? '#d97706' : '#16a34a'} ${score}%, #f1f1f4 ${score}% 100%)`,
+                      background: `conic-gradient(${critical ? '#dc2626' : warnings ? '#d97706' : '#16a34a'} ${score}%, var(--wom-surface-sunken) ${score}% 100%)`,
                       color: 'var(--wom-text)',
                     }}
                   >
@@ -125,7 +125,7 @@ export function DiagnosticsPage() {
                         width: 34,
                         height: 34,
                         borderRadius: '50%',
-                        background: '#fff',
+                        background: 'var(--wom-surface)',
                         display: 'grid',
                         placeItems: 'center',
                         fontSize: 11,

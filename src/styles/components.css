@@ -96,7 +96,7 @@
 
 .wom-btn--subtle {
   background: var(--wom-brand-soft);
-  color: var(--wom-brand);
+  color: var(--wom-brand-text);
 }
 
 .wom-btn--subtle:hover:not(:disabled) {
@@ -114,7 +114,7 @@
 
 .wom-btn--danger-ghost {
   background: transparent;
-  color: var(--wom-danger);
+  color: var(--wom-danger-ink);
 }
 
 .wom-btn--danger-ghost:hover:not(:disabled) {
@@ -197,7 +197,7 @@
   gap: 12px;
   padding: 12px 20px;
   border-top: 1px solid var(--wom-border);
-  background: #fcfcfd;
+  background: var(--wom-surface-tint);
   border-radius: 0 0 var(--wom-radius-lg) var(--wom-radius-lg);
 }
 
@@ -224,31 +224,31 @@
 
 .wom-badge--brand {
   background: var(--wom-brand-soft);
-  color: var(--wom-brand);
+  color: var(--wom-brand-text);
   border-color: var(--wom-brand-border);
 }
 
 .wom-badge--success {
   background: var(--wom-success-soft);
-  color: #15803d;
+  color: var(--wom-success-ink);
   border-color: var(--wom-success-border);
 }
 
 .wom-badge--warning {
   background: var(--wom-warning-soft);
-  color: #b45309;
+  color: var(--wom-warning-ink);
   border-color: var(--wom-warning-border);
 }
 
 .wom-badge--danger {
   background: var(--wom-danger-soft);
-  color: #b91c1c;
+  color: var(--wom-danger-ink);
   border-color: var(--wom-danger-border);
 }
 
 .wom-badge--info {
   background: var(--wom-info-soft);
-  color: #0369a1;
+  color: var(--wom-info-ink);
   border-color: var(--wom-info-border);
 }
 
@@ -297,7 +297,7 @@
 
 .wom-error-text {
   font-size: 11.5px;
-  color: var(--wom-danger);
+  color: var(--wom-danger-ink);
   display: flex;
   align-items: flex-start;
   gap: 4px;
@@ -471,7 +471,7 @@
   width: 36px;
   height: 20px;
   border-radius: var(--wom-radius-full);
-  background: #d4d4d8;
+  background: var(--wom-border-strong);
   transition: background-color var(--wom-duration) var(--wom-ease);
   margin-top: 2px;
 }
@@ -587,7 +587,7 @@
 }
 
 .wom-tabs__item[aria-selected='true'] {
-  color: var(--wom-brand);
+  color: var(--wom-brand-text);
   font-weight: 600;
 }
 
@@ -836,7 +836,7 @@
   display: flex;
   gap: 8px;
   justify-content: flex-start;
-  background: #fcfcfd;
+  background: var(--wom-surface-tint);
 }
 
 @keyframes wom-slide-in {
@@ -868,7 +868,7 @@
   color: var(--wom-text-muted);
   font-size: 11.5px;
   padding: 10px 16px;
-  background: #fcfcfd;
+  background: var(--wom-surface-tint);
   border-bottom: 1px solid var(--wom-border);
   white-space: nowrap;
 }
@@ -924,14 +924,14 @@
 
 .wom-chip--button:hover {
   border-color: var(--wom-brand-border);
-  color: var(--wom-brand);
+  color: var(--wom-brand-text);
   background: var(--wom-brand-soft);
 }
 
 .wom-chip--selected {
   background: var(--wom-brand-soft);
   border-color: var(--wom-brand-border);
-  color: var(--wom-brand);
+  color: var(--wom-brand-text);
   font-weight: 550;
 }
 
@@ -958,7 +958,7 @@
   font-weight: 600;
   flex: none;
   background: var(--wom-brand-soft);
-  color: var(--wom-brand);
+  color: var(--wom-brand-text);
   border: 1px solid var(--wom-brand-border);
 }
 
@@ -976,7 +976,7 @@
 
 /* ---------- Skeletons / states ---------- */
 .wom-skeleton {
-  background: linear-gradient(90deg, #f1f1f4 25%, #f8f8fa 37%, #f1f1f4 63%);
+  background: linear-gradient(90deg, var(--wom-skeleton-a) 25%, var(--wom-skeleton-b) 37%, var(--wom-skeleton-a) 63%);
   background-size: 400% 100%;
   animation: wom-shimmer 1.4s ease infinite;
   border-radius: 6px;
@@ -1020,7 +1020,7 @@
 
 .wom-state--error .wom-state__icon {
   background: var(--wom-danger-soft);
-  color: var(--wom-danger);
+  color: var(--wom-danger-ink);
 }
 
 .wom-state__title {
@@ -1154,7 +1154,7 @@
 }
 
 .wom-copy-btn--done {
-  color: var(--wom-success);
+  color: var(--wom-success-ink);
   border-color: var(--wom-success-border);
   background: var(--wom-success-soft);
 }
@@ -1199,7 +1199,7 @@
   border: 1px solid var(--wom-info-border);
   font-size: 12px;
   line-height: 1.85;
-  color: #075985;
+  color: var(--wom-info-ink);
 }
 
 .wom-note svg {
@@ -1207,13 +1207,13 @@
   height: 15px;
   flex: none;
   margin-top: 3px;
-  color: #0284c7;
+  color: var(--wom-info-ink);
 }
 
 .wom-note--warning {
   background: var(--wom-warning-soft);
   border-color: var(--wom-warning-border);
-  color: #92400e;
+  color: var(--wom-warning-ink);
 }
 
 .wom-note--warning svg {
@@ -1223,7 +1223,7 @@
 .wom-note--danger {
   background: var(--wom-danger-soft);
   border-color: var(--wom-danger-border);
-  color: #991b1b;
+  color: var(--wom-danger-ink);
 }
 
 .wom-note--danger svg {
@@ -1233,7 +1233,7 @@
 .wom-note--success {
   background: var(--wom-success-soft);
   border-color: var(--wom-success-border);
-  color: #166534;
+  color: var(--wom-success-ink);
 }
 
 .wom-note--success svg {
@@ -1271,7 +1271,7 @@
   height: 28px;
   border-radius: 7px;
   background: var(--wom-brand-soft);
-  color: var(--wom-brand);
+  color: var(--wom-brand-text);
   flex: none;
 }
 

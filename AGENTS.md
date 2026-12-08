@@ -9,6 +9,7 @@ UI/UX prototype for the **Woo Order Messenger** WordPress/WooCommerce plugin (Ba
 - **Never fetch directly in a component.** All reads/writes go through `src/data/adapter.ts` (`WomApi`). The mock keeps state in memory, so edits survive client-side navigation but reset on reload.
 - **Styling is scoped**: everything lives under `.wom` with `wom-` prefixed classes. `src/styles/admin.css` is imported by the admin layout and wizard; `src/styles/customer.css` only by the customer bundle. Do not import admin CSS into customer components — the plugin must not ship admin styles on shop pages.
 - **Design tokens** are only in `src/styles/tokens.css`. Use the variables; no raw hex in components.
+- **Dark mode is admin-only.** `AdminLayout` sets `data-wom-theme="dark"` on `.wom-admin` (`useAdminTheme`, persisted in `localStorage`); the dark palette lives in `tokens.css` under `.wom-admin[data-wom-theme='dark']`. Never move it to `:root` — the setup wizard and the storefront must stay light. Text on a brand/semantic tint uses `--wom-brand-text` / `--wom-*-ink`, never the solid `--wom-brand` / `--wom-*` fills.
 - Fonts (`@fontsource-variable/vazirmatn`) and QR codes (`qrcode.react`) are bundled locally — no CDN, no external QR service.
 - The bot token is never rendered or stored client-side; only a "توکن ثبت شده" state plus secure replacement.
 

@@ -44,8 +44,8 @@ export function StackedBarChart({ labels, series }: { labels: string[]; series: 
           const yPos = PAD.top + innerH - (innerH * t) / max
           return (
             <g key={t}>
-              <line x1={PAD.left} x2={W - PAD.right} y1={yPos} y2={yPos} stroke="#f0f0f3" />
-              <text x={PAD.left - 8} y={yPos + 4} textAnchor="end" fontSize={10} fill="#a1a1aa">
+              <line x1={PAD.left} x2={W - PAD.right} y1={yPos} y2={yPos} stroke="var(--wom-border)" />
+              <text x={PAD.left - 8} y={yPos + 4} textAnchor="end" fontSize={10} fill="var(--wom-text-faint)">
                 {faNum(t)}
               </text>
             </g>
@@ -57,7 +57,7 @@ export function StackedBarChart({ labels, series }: { labels: string[]; series: 
           const xPos = PAD.left + slot * i + (slot - barWidth) / 2
           return (
             <g key={label + i} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
-              <rect x={PAD.left + slot * i} y={PAD.top} width={slot} height={innerH} fill={hover === i ? '#fafafa' : 'transparent'} />
+              <rect x={PAD.left + slot * i} y={PAD.top} width={slot} height={innerH} fill={hover === i ? 'var(--wom-surface-hover)' : 'transparent'} />
               {series.map((s) => {
                 const value = s.values[i] ?? 0
                 const h = (innerH * value) / max
@@ -65,7 +65,7 @@ export function StackedBarChart({ labels, series }: { labels: string[]; series: 
                 return <rect key={s.name} x={xPos} y={yCursor} width={barWidth} height={Math.max(0, h)} fill={s.color} rx={1.5} />
               })}
               {i % labelStep === 0 && (
-                <text x={PAD.left + slot * i + slot / 2} y={H - 8} textAnchor="middle" fontSize={10} fill="#a1a1aa">
+                <text x={PAD.left + slot * i + slot / 2} y={H - 8} textAnchor="middle" fontSize={10} fill="var(--wom-text-faint)">
                   {label}
                 </text>
               )}

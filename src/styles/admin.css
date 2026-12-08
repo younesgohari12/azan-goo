@@ -306,12 +306,12 @@
 
 .wom-navitem--active {
   background: var(--wom-brand-soft);
-  color: var(--wom-brand);
+  color: var(--wom-brand-text);
   font-weight: 600;
 }
 
 .wom-navitem--active svg {
-  color: var(--wom-brand);
+  color: var(--wom-brand-text);
 }
 
 .wom-navitem__label {
@@ -388,7 +388,7 @@
   background: var(--wom-success-soft);
   border: 1px solid var(--wom-success-border);
   font-size: 11.5px;
-  color: #166534;
+  color: var(--wom-success-ink);
 }
 
 .wom-sidebar__status-dot {
@@ -535,18 +535,18 @@
   align-items: center;
   justify-content: center;
   background: var(--wom-brand-soft);
-  color: var(--wom-brand);
+  color: var(--wom-brand-text);
   flex: none;
 }
 
 .wom-stat__icon--green {
   background: var(--wom-success-soft);
-  color: var(--wom-success);
+  color: var(--wom-success-ink);
 }
 
 .wom-stat__icon--amber {
   background: var(--wom-warning-soft);
-  color: var(--wom-warning);
+  color: var(--wom-warning-ink);
 }
 
 .wom-stat__icon--neutral {
@@ -588,7 +588,7 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  color: #15803d;
+  color: var(--wom-success-ink);
   font-weight: 550;
 }
 
@@ -615,7 +615,7 @@
   border: 1px solid var(--wom-border);
   border-radius: var(--wom-radius-sm);
   padding: 10px 12px;
-  background: #fcfcfd;
+  background: var(--wom-surface-tint);
 }
 
 .wom-queue__label {
@@ -666,7 +666,7 @@
   height: 28px;
   border-radius: 7px;
   background: var(--wom-danger-soft);
-  color: var(--wom-danger);
+  color: var(--wom-danger-ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -675,7 +675,7 @@
 
 .wom-errlist__icon--warning {
   background: var(--wom-warning-soft);
-  color: var(--wom-warning);
+  color: var(--wom-warning-ink);
 }
 
 .wom-errlist__icon svg {
@@ -730,7 +730,7 @@
 }
 
 .wom-messenger--muted {
-  background: #fcfcfd;
+  background: var(--wom-surface-tint);
 }
 
 .wom-messenger__top {
@@ -778,7 +778,7 @@
   padding: 12px;
   border: 1px solid var(--wom-border);
   border-radius: var(--wom-radius-sm);
-  background: #fcfcfd;
+  background: var(--wom-surface-tint);
 }
 
 .wom-kv__item {
@@ -884,7 +884,7 @@
 }
 
 .wom-evt--active .wom-evt__title {
-  color: var(--wom-brand-active);
+  color: var(--wom-brand-text);
   font-weight: 600;
 }
 
@@ -927,7 +927,7 @@
   gap: 12px;
   padding: 12px 18px;
   border-top: 1px solid var(--wom-border);
-  background: #fcfcfd;
+  background: var(--wom-surface-tint);
   flex-wrap: wrap;
 }
 
@@ -956,7 +956,7 @@
 .wom-var:hover {
   background: var(--wom-brand-soft);
   border-color: var(--wom-brand-border);
-  color: var(--wom-brand);
+  color: var(--wom-brand-text);
 }
 
 .wom-savebar {
@@ -1004,7 +1004,7 @@
   gap: 9px;
   padding: 11px 14px;
   border-bottom: 1px solid var(--wom-border);
-  background: #fcfcfd;
+  background: var(--wom-surface-tint);
 }
 
 .wom-chatwrap__title {
@@ -1019,7 +1019,7 @@
 
 .wom-chat {
   padding: 18px 14px;
-  background: #f4f6fa;
+  background: var(--wom-chat-bg);
   min-height: 300px;
   display: flex;
   flex-direction: column;
@@ -1027,7 +1027,7 @@
 }
 
 .wom-bubble {
-  background: #fff;
+  background: var(--wom-surface);
   border-radius: 12px 12px 12px 4px;
   padding: 10px 12px;
   box-shadow: 0 1px 1px rgba(16, 24, 40, 0.05);
@@ -1057,7 +1057,7 @@
 .wom-bubble__button {
   padding: 8px 12px;
   font-size: 12px;
-  color: var(--wom-brand);
+  color: var(--wom-brand-text);
   font-weight: 550;
   text-align: center;
   border-bottom: 1px solid var(--wom-border);
@@ -1071,7 +1071,7 @@
   align-self: center;
   font-size: 10px;
   color: var(--wom-text-muted);
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--wom-daydivider-bg);
   border-radius: 999px;
   padding: 2px 10px;
   margin-bottom: 4px;
@@ -1079,7 +1079,7 @@
 
 .wom-sms-preview {
   padding: 18px 14px;
-  background: #f4f6fa;
+  background: var(--wom-chat-bg);
   min-height: 300px;
   display: flex;
   flex-direction: column;
@@ -1087,7 +1087,7 @@
 }
 
 .wom-sms-bubble {
-  background: #e9f0ff;
+  background: var(--wom-bubble-out-bg);
   border-radius: 14px;
   padding: 11px 13px;
   font-size: 12.5px;
@@ -1172,17 +1172,17 @@
 
 .wom-healthitem__icon--healthy {
   background: var(--wom-success-soft);
-  color: var(--wom-success);
+  color: var(--wom-success-ink);
 }
 
 .wom-healthitem__icon--warning {
   background: var(--wom-warning-soft);
-  color: var(--wom-warning);
+  color: var(--wom-warning-ink);
 }
 
 .wom-healthitem__icon--critical {
   background: var(--wom-danger-soft);
-  color: var(--wom-danger);
+  color: var(--wom-danger-ink);
 }
 
 .wom-healthitem__title {
@@ -1379,7 +1379,7 @@
 .wom-step--done .wom-step__dot {
   border-color: var(--wom-brand);
   background: var(--wom-brand-soft);
-  color: var(--wom-brand);
+  color: var(--wom-brand-text);
 }
 
 .wom-step__label {
@@ -1433,7 +1433,7 @@
   gap: 12px;
   padding: 14px 24px;
   border-top: 1px solid var(--wom-border);
-  background: #fcfcfd;
+  background: var(--wom-surface-tint);
   flex-wrap: wrap;
 }
 
@@ -1463,12 +1463,12 @@
 
 .wom-choice--selected {
   border-color: var(--wom-brand);
-  background: #fbfbff;
+  background: var(--wom-surface-selected);
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.08);
 }
 
 .wom-choice:disabled {
-  background: #fcfcfd;
+  background: var(--wom-surface-tint);
   opacity: 0.75;
   cursor: not-allowed;
 }
@@ -1522,7 +1522,7 @@
 
 .wom-radio--selected {
   border-color: var(--wom-brand);
-  background: #fbfbff;
+  background: var(--wom-surface-selected);
 }
 
 .wom-radio__dot {
@@ -1534,7 +1534,7 @@
   margin-top: 3px;
   display: grid;
   place-items: center;
-  background: #fff;
+  background: var(--wom-surface);
 }
 
 .wom-radio--selected .wom-radio__dot {
@@ -1632,7 +1632,7 @@
 .wom-timeline__step--active .wom-timeline__dot {
   border-color: var(--wom-brand);
   background: var(--wom-brand-soft);
-  color: var(--wom-brand);
+  color: var(--wom-brand-text);
 }
 
 .wom-timeline__step--done .wom-timeline__dot {
@@ -1804,4 +1804,21 @@
   height: 18px;
   font-size: 10px;
   padding: 0 6px;
+}
+
+/* ---------- Theme toggle ---------- */
+.wom-theme-toggle svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* The WordPress bar blends with the dark panel instead of floating above it */
+.wom-admin[data-wom-theme='dark'] .wom-wpbar {
+  background: #0b0b0e;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.wom-admin[data-wom-theme='dark'] .wom-wpbar__link:hover,
+.wom-admin[data-wom-theme='dark'] .wom-wpbar__link--active {
+  background: #202027;
 }

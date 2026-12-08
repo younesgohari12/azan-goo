@@ -15,6 +15,17 @@ body,
   min-height: 100%;
 }
 
+/*
+ * Admin panel and setup wizard roots carry the same typeface as `.wom`.
+ * They are not nested in `.wom`, so the font has to be applied here.
+ */
+.wom-admin,
+.wom-wizard {
+  font-family: var(--wom-font);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'ss01';
+}
+
 .wom {
   font-family: var(--wom-font);
   color: var(--wom-text);
@@ -78,7 +89,7 @@ body,
 }
 
 .wom a {
-  color: var(--wom-brand);
+  color: var(--wom-brand-text);
   text-decoration: none;
 }
 
@@ -115,7 +126,7 @@ body,
 /* Thin, quiet scrollbars inside the app shell */
 .wom * {
   scrollbar-width: thin;
-  scrollbar-color: #d4d4d8 transparent;
+  scrollbar-color: var(--wom-scrollbar) transparent;
 }
 
 .wom *::-webkit-scrollbar {
@@ -124,7 +135,7 @@ body,
 }
 
 .wom *::-webkit-scrollbar-thumb {
-  background: #d4d4d8;
+  background: var(--wom-scrollbar);
   border-radius: 999px;
 }
 
