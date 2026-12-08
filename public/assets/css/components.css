@@ -1,0 +1,905 @@
+/* اجزای پایه: دکمه، فیلد، کارت، نشان، هشدار، خالی، اسکلت، دیالوگ، توست */
+
+/* ---------- دکمه ---------- */
+.wom-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--wom-radius-sm);
+  background: #fff;
+  color: var(--wom-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.wom-btn svg {
+  flex: 0 0 auto;
+}
+
+.wom-btn--primary {
+  background: var(--wom-primary);
+  color: #fff;
+  border-color: var(--wom-primary);
+}
+.wom-btn--primary:hover {
+  background: var(--wom-primary-hover);
+  border-color: var(--wom-primary-hover);
+}
+
+.wom-btn--secondary {
+  background: #fff;
+  border-color: var(--wom-line-2);
+  color: var(--wom-ink);
+}
+.wom-btn--secondary:hover {
+  background: #f6f7fb;
+  border-color: #bcc4d8;
+}
+
+.wom-btn--ghost {
+  background: transparent;
+  color: var(--wom-ink-2);
+}
+.wom-btn--ghost:hover {
+  background: #f2f3f8;
+  color: var(--wom-ink);
+}
+
+.wom-btn--danger {
+  background: #fff;
+  border-color: #ebc7c7;
+  color: var(--wom-err);
+}
+.wom-btn--danger:hover {
+  background: var(--wom-err-soft);
+}
+
+.wom-btn--sm {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+.wom-btn--block {
+  width: 100%;
+}
+
+.wom-btn[disabled],
+.wom-btn.is-busy {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.wom-btn:focus-visible {
+  outline: 2px solid var(--wom-primary);
+  outline-offset: 2px;
+}
+
+.wom-btn--primary:focus-visible {
+  outline-color: var(--wom-accent);
+}
+
+.wom-spinner {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: wom-spin 0.7s linear infinite;
+}
+
+.wom-spinner--lg {
+  width: 22px;
+  height: 22px;
+  border-width: 2.5px;
+}
+
+@keyframes wom-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- فیلد ---------- */
+.wom-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.wom-field__label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--wom-ink-2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wom-field__hint {
+  font-size: 11.5px;
+  color: var(--wom-muted);
+  line-height: 1.7;
+}
+
+.wom-field__error {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--wom-err);
+}
+
+.wom-input,
+.wom-textarea,
+.wom-select {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid var(--wom-line-2);
+  border-radius: var(--wom-radius-sm);
+  background: #fff;
+  color: var(--wom-ink);
+  font-size: 13.5px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.wom-textarea {
+  min-height: 148px;
+  resize: vertical;
+  line-height: 1.95;
+}
+
+.wom-input::placeholder,
+.wom-textarea::placeholder {
+  color: #9aa2b8;
+}
+
+.wom-input:focus,
+.wom-textarea:focus,
+.wom-select:focus {
+  outline: none;
+  border-color: var(--wom-primary);
+  box-shadow: 0 0 0 3px rgba(59, 32, 114, 0.13);
+}
+
+.wom-input[aria-invalid="true"],
+.wom-textarea[aria-invalid="true"] {
+  border-color: var(--wom-err);
+}
+
+.wom-input:disabled,
+.wom-textarea:disabled,
+.wom-select:disabled {
+  background: #f6f7fb;
+  color: var(--wom-muted);
+  cursor: not-allowed;
+}
+
+.wom-input--ltr {
+  direction: ltr;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.wom-input--code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: 0.22em;
+  font-size: 15px;
+  text-align: center;
+}
+
+.wom-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.wom-input-wrap .wom-input {
+  padding-inline-end: 44px;
+}
+
+.wom-input-wrap__action {
+  position: absolute;
+  inset-inline-end: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wom-muted);
+}
+.wom-input-wrap__action:hover {
+  background: #f1f2f8;
+  color: var(--wom-ink);
+}
+
+.wom-checkline {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12.5px;
+  color: var(--wom-ink-2);
+  line-height: 1.7;
+  cursor: pointer;
+}
+
+.wom-checkline input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 4px;
+  accent-color: var(--wom-primary);
+  flex: 0 0 auto;
+}
+
+/* ---------- کلید ---------- */
+.wom-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 12.5px;
+  color: var(--wom-ink-2);
+}
+
+.wom-switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wom-switch__track {
+  position: relative;
+  width: 40px;
+  height: 23px;
+  flex: 0 0 auto;
+  border-radius: 99px;
+  background: #d7dbe7;
+  transition: background 0.16s;
+}
+
+.wom-switch__track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(23, 32, 51, 0.25);
+  transition: transform 0.16s;
+}
+
+.wom-switch input:checked + .wom-switch__track {
+  background: var(--wom-primary);
+}
+
+.wom-switch input:checked + .wom-switch__track::after {
+  transform: translateX(-17px);
+}
+
+.wom-switch input:focus-visible + .wom-switch__track {
+  outline: 2px solid var(--wom-accent);
+  outline-offset: 2px;
+}
+
+.wom-switch input:disabled + .wom-switch__track {
+  opacity: 0.45;
+}
+
+.wom-switch input:disabled ~ .wom-switch__label {
+  color: var(--wom-faint);
+}
+
+/* ---------- نشان ---------- */
+.wom-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wom-badge svg {
+  flex: 0 0 auto;
+}
+
+.wom-badge--ok {
+  background: var(--wom-ok-soft);
+  border-color: #c9e6dc;
+  color: #15634b;
+}
+.wom-badge--warn {
+  background: var(--wom-warn-soft);
+  border-color: #f0dcb6;
+  color: #74500a;
+}
+.wom-badge--err {
+  background: var(--wom-err-soft);
+  border-color: #f0cbcb;
+  color: #8a2323;
+}
+.wom-badge--info {
+  background: var(--wom-primary-soft);
+  border-color: #ddd2f1;
+  color: var(--wom-primary);
+}
+.wom-badge--neutral {
+  background: #f1f2f7;
+  border-color: var(--wom-line);
+  color: #525c73;
+}
+
+/* ---------- کارت ---------- */
+.wom-card {
+  background: var(--wom-card);
+  border: 1px solid var(--wom-line);
+  border-radius: var(--wom-radius);
+  box-shadow: var(--wom-shadow);
+  min-width: 0;
+}
+
+.wom-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--wom-line);
+}
+
+.wom-card__head--plain {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.wom-card__title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.wom-card__desc {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--wom-muted);
+  line-height: 1.8;
+}
+
+.wom-card__body {
+  padding: 18px;
+}
+
+.wom-card__body--tight {
+  padding: 12px;
+}
+
+.wom-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 13px 18px;
+  border-top: 1px solid var(--wom-line);
+  background: #fcfcfe;
+  border-radius: 0 0 var(--wom-radius) var(--wom-radius);
+}
+
+.wom-card--soft {
+  background: #fbfaff;
+  border-color: #e7e0f5;
+}
+
+/* ---------- هشدار ---------- */
+.wom-alert {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid;
+  border-radius: 12px;
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+.wom-alert__icon {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.wom-alert__body {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.wom-alert__title {
+  font-weight: 700;
+}
+
+.wom-alert__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.wom-alert--info {
+  background: #f7f5fd;
+  border-color: #e4dbf5;
+  color: #3d2c60;
+}
+.wom-alert--ok {
+  background: var(--wom-ok-soft);
+  border-color: #c9e6dc;
+  color: #155d48;
+}
+.wom-alert--warn {
+  background: var(--wom-warn-soft);
+  border-color: #f0dcb6;
+  color: #6e4900;
+}
+.wom-alert--err {
+  background: var(--wom-err-soft);
+  border-color: #f0cbcb;
+  color: #8a2323;
+}
+
+/* ---------- وضعیت خالی / بارگذاری ---------- */
+.wom-empty {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 32px 18px;
+  text-align: center;
+  color: var(--wom-muted);
+}
+
+.wom-empty__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #f2f3f8;
+  color: #7b8499;
+  margin-bottom: 4px;
+}
+
+.wom-empty__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--wom-ink-2);
+}
+
+.wom-empty__text {
+  font-size: 11.5px;
+  max-width: 42ch;
+  line-height: 1.8;
+}
+
+.wom-skel {
+  background: linear-gradient(90deg, #eef0f6 25%, #f6f7fb 37%, #eef0f6 63%);
+  background-size: 400% 100%;
+  animation: wom-shimmer 1.4s ease infinite;
+  border-radius: 8px;
+  height: 12px;
+}
+
+@keyframes wom-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+.wom-loading {
+  display: grid;
+  gap: 14px;
+}
+
+.wom-loading__row {
+  display: grid;
+  gap: 8px;
+}
+
+/* ---------- دیالوگ ---------- */
+.wom-dialog {
+  width: min(440px, 92vw);
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--wom-ink);
+  font-family: var(--wom-font);
+  font-size: 13px;
+  box-shadow: 0 30px 60px -30px rgba(23, 32, 51, 0.55);
+}
+
+.wom-dialog::backdrop {
+  background: rgba(23, 32, 51, 0.42);
+}
+
+.wom-dialog__body {
+  padding: 20px 20px 6px;
+  display: grid;
+  gap: 8px;
+}
+
+.wom-dialog__title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.wom-dialog__text {
+  font-size: 12.5px;
+  color: var(--wom-ink-2);
+  line-height: 1.9;
+}
+
+.wom-dialog__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 20px 20px;
+}
+
+/* ---------- توست ---------- */
+.wom-toasts {
+  position: fixed;
+  inset-block-end: 18px;
+  inset-inline-start: 18px;
+  z-index: 300;
+  display: grid;
+  gap: 8px;
+  max-width: min(360px, 88vw);
+}
+
+.wom-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 13px;
+  border-radius: 11px;
+  background: #172033;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.7;
+  box-shadow: 0 16px 34px -20px rgba(23, 32, 51, 0.8);
+  animation: wom-toast-in 0.18s ease;
+}
+
+.wom-toast--ok {
+  background: #14513f;
+}
+.wom-toast--err {
+  background: #7d2020;
+}
+
+@keyframes wom-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- تب ---------- */
+.wom-tabs {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  background: #f0f1f7;
+  border-radius: 10px;
+}
+
+.wom-tabs__btn {
+  border: 0;
+  background: transparent;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--wom-muted);
+}
+
+.wom-tabs__btn.is-active {
+  background: #fff;
+  color: var(--wom-primary);
+  box-shadow: 0 1px 3px rgba(23, 32, 51, 0.12);
+}
+
+/* ---------- ردیف‌های اطلاعاتی ---------- */
+.wom-rows {
+  display: grid;
+}
+
+.wom-rows > * + * {
+  border-top: 1px solid var(--wom-line);
+}
+
+.wom-rowline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 0;
+  font-size: 12.5px;
+}
+
+.wom-rowline:first-child {
+  padding-top: 0;
+}
+
+.wom-rowline:last-child {
+  padding-bottom: 0;
+}
+
+.wom-rowline__label {
+  color: var(--wom-muted);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.wom-rowline__value {
+  font-weight: 600;
+  color: var(--wom-ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* ---------- چیپ ---------- */
+.wom-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid var(--wom-line-2);
+  border-radius: 99px;
+  background: #fff;
+  font-size: 11.5px;
+  color: var(--wom-ink-2);
+  font-weight: 500;
+}
+
+button.wom-chip:hover {
+  border-color: var(--wom-accent);
+  color: var(--wom-primary);
+  background: var(--wom-accent-soft);
+}
+
+.wom-chip.is-on {
+  background: var(--wom-primary-soft);
+  border-color: #d7c9ee;
+  color: var(--wom-primary);
+  font-weight: 600;
+}
+
+.wom-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ---------- جزئیات بازشو ---------- */
+.wom-details {
+  border: 1px solid var(--wom-line);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.wom-details > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--wom-ink-2);
+  cursor: pointer;
+  list-style: none;
+  background: #fbfbfe;
+}
+
+.wom-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.wom-details > summary::after {
+  content: "";
+  margin-inline-start: auto;
+  width: 7px;
+  height: 7px;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+
+.wom-details[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+.wom-details__body {
+  padding: 14px;
+  border-top: 1px solid var(--wom-line);
+}
+
+/* ---------- وضعیت صفحه ---------- */
+.wom-page-state {
+  display: grid;
+  place-items: center;
+  padding: 44px 20px;
+}
+
+.wom-page-state__inner {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+  max-width: 48ch;
+}
+
+.wom-page-state__title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.wom-page-state__text {
+  font-size: 12.5px;
+  color: var(--wom-muted);
+  line-height: 1.9;
+}
+
+/* ---------- نوار ذخیره ---------- */
+.wom-savebar {
+  position: sticky;
+  inset-block-end: 12px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid var(--wom-line);
+  border-radius: 14px;
+  box-shadow: 0 14px 34px -22px rgba(23, 32, 51, 0.5);
+}
+
+.wom-savebar__status {
+  font-size: 11.5px;
+}
+
+.wom-savebar__message {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.wom-savebar__message:empty {
+  display: none;
+}
+
+.wom-savebar > .wom-btn {
+  margin-inline-start: auto;
+}
+
+/* ---------- QR ---------- */
+.wom-qr {
+  display: inline-grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--wom-line);
+  border-radius: 12px;
+}
+
+.wom-qr canvas {
+  width: 156px;
+  height: 156px;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.wom-qr__caption {
+  font-size: 10.5px;
+  color: var(--wom-muted);
+  text-align: center;
+  max-width: 20ch;
+}
+
+/* ---------- لیست ---------- */
+.wom-list {
+  display: grid;
+}
+
+.wom-list > li + li {
+  border-top: 1px solid var(--wom-line);
+}
+
+.wom-list__item {
+  padding: 13px 18px;
+  display: grid;
+  gap: 4px;
+}
+
+.wom-list__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wom-list__title {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.wom-list__time {
+  margin-inline-start: auto;
+  font-size: 11px;
+  color: var(--wom-faint);
+  white-space: nowrap;
+}
+
+.wom-list__text {
+  font-size: 12px;
+  color: var(--wom-ink-2);
+  line-height: 1.8;
+}
+
+.wom-list__meta {
+  font-size: 10.5px;
+  color: var(--wom-faint);
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+@media (max-width: 520px) {
+  .wom-card__head,
+  .wom-card__body,
+  .wom-list__item {
+    padding-inline: 14px;
+  }
+  .wom-card__foot {
+    padding-inline: 14px;
+  }
+  .wom-btn {
+    min-height: 42px;
+  }
+}
