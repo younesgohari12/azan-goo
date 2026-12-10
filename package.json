@@ -1,0 +1,15 @@
+{
+  "name": "mehr",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mehr — a provider-agnostic, multimodal AI chat workspace",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "signin-link": "node server/cli.js signin-link"
+  }
+}

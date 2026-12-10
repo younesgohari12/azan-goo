@@ -1,0 +1,17 @@
+{
+  "previewPort": 3000,
+  "healthPath": "/api/health",
+  "startCommand": "docker compose -f docker-compose.base44.yml up -d",
+  "secrets": [
+    {
+      "name": "ADMIN_PASSWORD",
+      "description": "Password for the owner (admin) account used to sign in to the workspace.",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "APP_SECRET",
+      "description": "Optional long random string used to encrypt provider API keys at rest. When unset, a random key is generated once and kept in the database.",
+      "requiredAtBoot": false
+    }
+  ]
+}
