@@ -9,6 +9,7 @@ import { registerMessageRoutes } from './routes/messages.js';
 import { registerProviderRoutes } from './routes/providers.js';
 import { registerArtifactRoutes, registerFileRoutes } from './routes/files.js';
 import { registerSystemRoutes } from './routes/system.js';
+import { sendSourceZip } from './source-zip.js';
 
 seed();
 
@@ -104,6 +105,16 @@ const server = http.createServer(async (req, res) => {
 
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     sendJSON(res, 405, { error: 'Method not allowed' });
+    return;
+  }
+
+  if (url.pathname === '/download/source.zip') {
+    try {
+      await sendSourceZip(req, res);
+    } catch (error) {
+      console.error('[download]', error);
+      if (!res.headersSent) sendJSON(res, 500, { error: 'Could not build archive' });
+    }
     return;
   }
 
