@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GodUpload · چت خصوصی</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/chat.css">
+</head>
+<body>
+<!-- Only the chat content. GodUpload supplies the production header, navigation and footer. -->
+<section class="gu-chat" aria-label="چت خصوصی"
+    data-chat data-api="" data-page=""
+    data-csrf="" data-intent=""
+    data-ready="1">
+    <aside class="gu-chat-inbox" aria-label="گفت‌وگوها">
+        <header class="gu-chat-heading">
+            <h1 class="gu-chat-title">چت</h1>
+            <button type="button" class="gu-chat-btn" data-chat-settings>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <span>تنظیمات</span>
+            </button>
+        </header>
+        <form class="gu-chat-search" data-chat-search>
+            <label for="gu-chat-find">گفت‌وگوی جدید</label>
+            <div class="gu-chat-input-row">
+                <input id="gu-chat-find" name="username" type="text" dir="ltr" maxlength="25" autocomplete="off" placeholder="@username" required>
+                <button class="gu-chat-btn" type="submit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m20 20-3.4-3.4"/>
+                    </svg>
+                    <span>پیدا کردن</span>
+                </button>
+            </div>
+            <p class="gu-chat-feedback" role="status" data-chat-search-status></p>
+        </form>
+        <div class="gu-chat-list" data-chat-threads></div>
+        <button type="button" class="gu-chat-btn gu-chat-more" data-chat-more-threads hidden>گفت‌وگوهای بیشتر</button>
+        <p class="gu-chat-feedback gu-chat-inbox-status" role="status" data-chat-inbox-status></p>
+    </aside>
+    <section class="gu-chat-conversation" aria-label="پیام‌ها">
+        <div class="gu-chat-empty" data-chat-empty>
+            <span class="gu-chat-empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+            </span>
+            <h2>گفت‌وگویی باز نیست</h2>
+            <p data-chat-empty-copy>یکی از گفت‌وگوها را باز کن یا با یوزرنیم پیام بده.</p>
+        </div>
+        <div class="gu-chat-thread" data-chat-thread hidden>
+            <header class="gu-chat-thread-head">
+                <button type="button" class="gu-chat-btn gu-chat-back" data-chat-back>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="m9 18 6-6-6-6"/>
+                    </svg>
+                    <span>بازگشت</span>
+                </button>
+                <button type="button" class="gu-chat-contact" data-chat-profile aria-label="مشاهدهٔ پروفایل گفتگو">
+                    <span class="gu-chat-avatar" data-chat-peer-avatar aria-hidden="true"></span>
+                    <span class="gu-chat-contact-text">
+                        <strong data-chat-peer-name></strong>
+                        <small class="gu-chat-handle" dir="ltr" data-chat-peer-handle></small>
+                    </span>
+                    <span class="gu-chat-role" data-chat-peer-role hidden>مدیر</span>
+                    <svg class="gu-chat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                </button>
+            </header>
+            <div class="gu-chat-history" data-chat-history tabindex="0" aria-label="تاریخچهٔ پیام‌ها">
+                <button type="button" class="gu-chat-btn gu-chat-more" data-chat-older hidden>پیام‌های قبلی</button>
+                <div class="gu-chat-messages" data-chat-messages></div>
+            </div>
+            <form class="gu-chat-compose" data-chat-send>
+                <p class="gu-chat-feedback" role="status" data-chat-thread-status></p>
+                <label class="gu-chat-sr" for="gu-chat-message">متن پیام</label>
+                <div class="gu-chat-input-row">
+                    <textarea id="gu-chat-message" name="body" dir="auto" rows="2" maxlength="4000" placeholder="پیام بنویس…" required></textarea>
+                    <button class="gu-chat-btn gu-chat-primary" type="submit">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="m22 2-7 20-4-9-9-4Z"/>
+                            <path d="M22 2 11 13"/>
+                        </svg>
+                        <span>ارسال</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+    <dialog class="gu-chat-dialog" data-chat-settings-dialog aria-labelledby="gu-chat-settings-title">
+        <form class="gu-chat-dialog-body" data-chat-edit>
+            <header class="gu-chat-heading">
+                <h2 id="gu-chat-settings-title">تنظیمات چت</h2>
+                <button type="button" class="gu-chat-btn" data-chat-close>بستن</button>
+            </header>
+            <label for="gu-chat-name">نام نمایشی</label>
+            <input id="gu-chat-name" name="name" dir="auto" maxlength="80" autocomplete="off" required
+                value="یونس">
+            <label for="gu-chat-username">یوزرنیم</label>
+            <input id="gu-chat-username" name="username" dir="ltr" minlength="3" maxlength="25" pattern="@?[a-zA-Z0-9_]{3,24}"
+                autocomplete="off" required aria-describedby="gu-chat-username-help" value="younes">
+            <small id="gu-chat-username-help">۳ تا ۲۴ حرف انگلیسی، عدد یا زیرخط (_)</small>
+            <button type="submit" class="gu-chat-btn gu-chat-primary">ذخیره</button>
+            <p class="gu-chat-feedback" role="status" data-chat-edit-status></p>
+        </form>
+    </dialog>
+    <dialog class="gu-chat-dialog" data-chat-profile-dialog aria-labelledby="gu-chat-profile-title">
+        <div class="gu-chat-dialog-body">
+            <header class="gu-chat-heading">
+                <h2 id="gu-chat-profile-title">پروفایل چت</h2>
+                <button type="button" class="gu-chat-btn" data-chat-close>بستن</button>
+            </header>
+            <div class="gu-chat-profile-card">
+                <a class="gu-chat-photo-link" target="_blank" rel="noopener noreferrer" data-chat-photo-link hidden aria-label="نمایش عکس در اندازهٔ کامل"></a>
+                <span class="gu-chat-avatar gu-chat-avatar-large" data-chat-profile-avatar aria-hidden="true"></span>
+                <strong data-chat-profile-name></strong>
+                <span class="gu-chat-role" data-chat-profile-role hidden>مدیر</span>
+                <button type="button" class="gu-chat-btn gu-chat-copy" dir="ltr" data-chat-copy aria-label="کپی یوزرنیم"></button>
+                <p class="gu-chat-feedback" role="status" data-chat-copy-status></p>
+            </div>
+        </div>
+    </dialog>
+</section>
+
+<script>
+/* Sample UI data only. The real forms post with the same ids, names and data-chat-* hooks. */
+(() => {
+    const chat = document.querySelector('[data-chat]');
+    if (!chat) return;
+    const find = name => chat.querySelector('[data-chat-' + name + ']');
+    const photo = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%238a4df0'/%3E%3Cstop offset='1' stop-color='%233a1d6e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='96' height='96' fill='url(%23g)'/%3E%3Ccircle cx='48' cy='38' r='16' fill='%23f0e7ff' opacity='.92'/%3E%3Cpath d='M14 96c0-19 15-32 34-32s34 13 34 32z' fill='%23f0e7ff' opacity='.92'/%3E%3C/svg%3E";
+
+    const people = [
+        { name: 'مینا رضایی', username: 'mina', initial: 'م', time: '۱۴:۳۲', unread: 2, preview: 'باشه، تا فردا آماده می‌کنم.' },
+        { name: 'آرمان محمدی', username: 'arman', initial: 'آ', time: '۱۲:۰۵', preview: 'تا فردا نسخهٔ جدید رو می‌فرستم.' },
+        { name: 'پشتیبانی گادآپلود', username: 'godupload', initial: 'گ', time: 'دیروز', preview: 'در خدمتم.', admin: true, photo }
+    ];
+
+    const threads = {
+        mina: {
+            older: [
+                { from: 'them', text: 'سلام، وقت بخیر 👋', time: '۲۱:۱۰' },
+                { from: 'me', text: 'سلام، در خدمتم.', time: '۲۱:۱۲' }
+            ],
+            messages: [
+                { from: 'them', text: 'سلام! فایل پروژه رو دیدم، ممنون.', time: '۱۴:۲۷' },
+                { from: 'me', text: 'خواهش می‌کنم 🙏 اگر جایی نیاز به تغییر داشت بگو.', time: '۱۴:۲۸' },
+                { from: 'them', text: 'فقط نسخهٔ فشرده رو هم بفرست. @arman هم گفت بهش نیاز داره.', time: '۱۴:۳۱' },
+                { from: 'me', text: 'باشه، تا فردا آماده می‌کنم.', time: '۱۴:۳۲' }
+            ]
+        },
+        arman: {
+            messages: [
+                { from: 'them', text: 'نسخهٔ جدید قالب رو آماده کردم.', time: '۱۲:۰۱' },
+                { from: 'me', text: 'عالیه، لینکش رو می‌فرستی؟', time: '۱۲:۰۳' },
+                { from: 'them', text: 'تا فردا نسخهٔ جدید رو می‌فرستم.', time: '۱۲:۰۵' }
+            ]
+        },
+        godupload: {
+            older: [
+                { from: 'them', text: 'پشتیبانی گادآپلود در خدمت شماست.', time: '۱۷:۴۰' }
+            ],
+            messages: [
+                { from: 'them', text: 'سلام، برای ارتقای حساب راهنمایی می‌خوای؟', time: '۰۹:۱۰' },
+                { from: 'me', text: 'سلام، بله. محدودیت آپلود دارم.', time: '۰۹:۱۲' },
+                { from: 'them', text: 'در خدمتم.', time: '۰۹:۱۳' }
+            ]
+        }
+    };
+
+    let peer = null;
+    const olderLoaded = new Set();
+
+    function renderAvatar(node, person) {
+        node.replaceChildren();
+        if (person.photo) {
+            const img = document.createElement('img');
+            img.src = person.photo;
+            img.alt = '';
+            node.append(img);
+        } else {
+            node.textContent = person.initial;
+        }
+    }
+
+    const mentionPattern = /@([a-zA-Z0-9_]{3,24})/g;
+    function linkify(node, text) {
+        let last = 0;
+        for (const match of text.matchAll(mentionPattern)) {
+            if (match.index > last) node.append(text.slice(last, match.index));
+            const handle = match[1].toLowerCase();
+            const person = people.find(item => item.username === handle);
+            const link = document.createElement('a');
+            link.className = 'gu-chat-mention';
+            link.href = '#' + handle;
+            link.dir = 'ltr';
+            link.textContent = '@' + match[1];
+            link.addEventListener('click', event => {
+                event.preventDefault();
+                if (person) open(person);
+            });
+            node.append(link);
+            last = match.index + match[0].length;
+        }
+        if (last < text.length) node.append(text.slice(last));
+    }
+
+    function bubble(message) {
+        const block = document.createElement('article');
+        block.className = 'gu-chat-bubble';
+        if (message.from === 'me') block.dataset.mine = '';
+        const text = document.createElement('p');
+        linkify(text, message.text);
+        const time = document.createElement('time');
+        time.textContent = message.time;
+        block.append(text, time);
+        find('messages').append(block);
+    }
+
+    function day(text) {
+        const node = document.createElement('p');
+        node.className = 'gu-chat-day';
+        node.textContent = text;
+        find('messages').append(node);
+    }
+
+    function paintThread(person, scrollToEnd = true) {
+        const thread = threads[person.username] || { messages: [] };
+        find('messages').replaceChildren();
+        if (olderLoaded.has(person.username) && thread.older) {
+            day('دیروز');
+            thread.older.forEach(bubble);
+            day('امروز');
+        } else {
+            day('امروز');
+        }
+        thread.messages.forEach(bubble);
+        find('older').hidden = !thread.older || olderLoaded.has(person.username);
+        if (scrollToEnd) find('history').scrollTop = find('history').scrollHeight;
+    }
+
+    function open(person) {
+        peer = person;
+        chat.dataset.open = '';
+        find('empty').hidden = true;
+        find('thread').hidden = false;
+        find('peer-name').textContent = person.name;
+        find('peer-handle').textContent = '@' + person.username;
+        renderAvatar(find('peer-avatar'), person);
+        find('peer-role').hidden = !person.admin;
+        find('thread-status').textContent = '';
+        paintThread(person);
+        find('threads').querySelectorAll('.gu-chat-row').forEach(row => {
+            const active = row.dataset.previewUser === person.username;
+            row.setAttribute('aria-current', active ? 'true' : 'false');
+            if (active) {
+                const pill = row.querySelector('.gu-chat-pill');
+                if (pill) pill.remove();
+                const preview = row.querySelector('small');
+                if (preview) preview.textContent = person.preview;
+            }
+        });
+        if (window.matchMedia('(max-width: 820px)').matches) {
+            find('history').focus({ preventScroll: true });
+        }
+    }
+
+    for (const person of people) {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'gu-chat-row';
+        row.dataset.previewUser = person.username;
+        row.setAttribute('aria-current', 'false');
+
+        const avatar = document.createElement('span');
+        avatar.className = 'gu-chat-avatar';
+        avatar.setAttribute('aria-hidden', 'true');
+        renderAvatar(avatar, person);
+
+        const copy = document.createElement('span');
+        copy.className = 'gu-chat-row-copy';
+        const name = document.createElement('strong');
+        name.textContent = person.name;
+        if (person.admin) {
+            const role = document.createElement('span');
+            role.className = 'gu-chat-role';
+            role.textContent = 'مدیر';
+            name.append(role);
+        }
+        const preview = document.createElement('small');
+        preview.textContent = person.preview;
+        copy.append(name, preview);
+
+        const meta = document.createElement('span');
+        meta.className = 'gu-chat-row-meta';
+        const time = document.createElement('span');
+        time.className = 'gu-chat-row-time';
+        time.textContent = person.time;
+        meta.append(time);
+        if (person.unread) {
+            const pill = document.createElement('span');
+            pill.className = 'gu-chat-pill';
+            pill.textContent = new Intl.NumberFormat('fa-IR').format(person.unread);
+            meta.append(pill);
+        }
+
+        row.append(avatar, copy, meta);
+        row.addEventListener('click', () => open(person));
+        find('threads').append(row);
+    }
+
+    find('back').addEventListener('click', () => {
+        delete chat.dataset.open;
+        find('thread').hidden = true;
+        find('empty').hidden = false;
+        find('threads').querySelectorAll('.gu-chat-row[aria-current="true"]').forEach(row => row.setAttribute('aria-current', 'false'));
+        peer = null;
+    });
+
+    find('older').addEventListener('click', () => {
+        if (!peer) return;
+        const history = find('history');
+        const before = history.scrollHeight - history.scrollTop;
+        olderLoaded.add(peer.username);
+        paintThread(peer, false);
+        history.scrollTop = history.scrollHeight - before;
+    });
+
+    find('settings').addEventListener('click', () => {
+        find('edit-status').textContent = '';
+        find('settings-dialog').showModal();
+        find('settings-dialog').querySelector('#gu-chat-name').focus();
+    });
+
+    find('profile').addEventListener('click', () => {
+        if (!peer) return;
+        renderAvatar(find('profile-avatar'), peer);
+        find('profile-name').textContent = peer.name;
+        find('profile-role').hidden = !peer.admin;
+        find('copy').textContent = '@' + peer.username;
+        find('copy-status').textContent = '';
+        find('profile-dialog').showModal();
+    });
+
+    find('copy').addEventListener('click', async () => {
+        const handle = find('copy').textContent.trim();
+        try {
+            await navigator.clipboard.writeText(handle);
+            find('copy-status').textContent = 'یوزرنیم کپی شد.';
+        } catch {
+            const range = document.createRange();
+            range.selectNodeContents(find('copy'));
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            find('copy-status').textContent = 'یوزرنیم انتخاب شد؛ با Ctrl+C کپی کن.';
+        }
+    });
+
+    for (const control of chat.querySelectorAll('[data-chat-close]')) {
+        control.addEventListener('click', () => control.closest('dialog').close());
+    }
+
+    find('edit').addEventListener('submit', event => {
+        event.preventDefault();
+        find('edit-status').textContent = 'ذخیره شد.';
+    });
+
+    const search = find('search');
+    search.addEventListener('submit', event => {
+        event.preventDefault();
+        const value = event.currentTarget.elements.username.value.trim().replace(/^@/, '').toLowerCase();
+        const match = people.find(person => person.username === value);
+        find('search-status').textContent = match ? '' : 'کاربری با این یوزرنیم پیدا نشد.';
+        if (match) {
+            open(match);
+            event.currentTarget.reset();
+        }
+    });
+    search.elements.username.addEventListener('input', () => {
+        find('search-status').textContent = '';
+    });
+
+    find('send').addEventListener('submit', event => {
+        event.preventDefault();
+        if (!peer) return;
+        const field = event.currentTarget.elements.body;
+        const text = field.value.trim();
+        if (!text) return;
+        const message = { from: 'me', text, time: 'الان' };
+        const thread = threads[peer.username] || (threads[peer.username] = { messages: [] });
+        thread.messages.push(message);
+        peer.preview = text;
+        const row = find('threads').querySelector('[data-preview-user="' + peer.username + '"]');
+        if (row) {
+            const preview = row.querySelector('small');
+            if (preview) preview.textContent = text;
+            const stamp = row.querySelector('.gu-chat-row-time');
+            if (stamp) stamp.textContent = 'الان';
+        }
+        bubble(message);
+        field.value = '';
+        field.focus();
+        find('history').scrollTop = find('history').scrollHeight;
+    });
+})();
+</script>
+</body>
+</html>
