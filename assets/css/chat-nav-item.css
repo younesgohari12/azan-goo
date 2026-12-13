@@ -1,0 +1,83 @@
+/* ============================================================
+   آیتم منوی «چت» — GodUpload
+   مستقل از بقیهٔ رابط؛ رنگ متن را از منوی سایت به ارث می‌برد.
+   فقط برای شمارنده از لهجهٔ بنفش استفاده می‌کند.
+   ============================================================ */
+
+.chat-nav-item {
+  --cn-accent: #8b5cf6;
+  --cn-accent-strong: #7c3aed;
+  --cn-hover: rgba(139, 92, 246, 0.12);
+  --cn-radius: 12px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--cn-radius);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.chat-nav-item:hover,
+.chat-nav-item:focus-visible {
+  background: var(--cn-hover);
+  color: inherit;
+  text-decoration: none;
+}
+
+.chat-nav-item[aria-current="page"] {
+  background: var(--cn-hover);
+  color: var(--cn-accent-strong);
+}
+
+.chat-nav-item:focus-visible {
+  outline: 2px solid var(--cn-accent);
+  outline-offset: 2px;
+}
+
+.chat-nav-item__icon {
+  display: block;
+  width: 19px;
+  height: 19px;
+  flex: none;
+  opacity: 0.9;
+}
+
+.chat-nav-item__label {
+  line-height: 1.4;
+}
+
+.chat-nav-item__badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--cn-accent), var(--cn-accent-strong));
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 6px 14px -6px rgba(124, 58, 237, 0.8);
+}
+
+/* شمارندهٔ صفر نباید دیده شود — چه با hidden چه با data-empty */
+.chat-nav-item__badge[hidden],
+.chat-nav-item__badge[data-empty="true"] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-nav-item {
+    transition: none;
+  }
+}

@@ -1,0 +1,29 @@
+<!--
+  ─────────────────────────────────────────────────────────────
+  آیتم منوی «چت» + شمارندهٔ خوانده‌نشده — GodUpload
+  ─────────────────────────────────────────────────────────────
+  این قطعه را در منوی سایت (پنل کاربر و پنل مدیر) قرار دهید.
+  پیش‌نیازها:
+    1) assets/css/chat-nav-item.css
+    2) assets/js/chat-nav-item.js
+
+  تنظیم شمارنده از سمت بک‌اند (هر صفحه‌ای که بارگذاری می‌شود):
+    <a ... data-chat-nav-item data-unread="4">   ← مقدار اولیه
+    یا
+    window.ChatNavItem.setUnread(4);
+
+  برای هم‌گام‌سازی با صفحهٔ چت (SPA):
+    document.dispatchEvent(new CustomEvent('godupload:unread', {
+      detail: { count: 4 }
+    }));
+
+  وقتی تعداد صفر باشد، شمارنده به‌صورت خودکار پنهان می‌شود.
+  برچسب دسترس‌پذیر به‌صورت خودکار به‌روزرسانی می‌شود.
+-->
+<a href="/chat" class="chat-nav-item" data-chat-nav-item data-unread="0" aria-label="چت">
+  <svg class="chat-nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-3.4-.6L3 21l1.7-4.3A8.4 8.4 0 1 1 21 11.5Z"/>
+  </svg>
+  <span class="chat-nav-item__label">چت</span>
+  <span class="chat-nav-item__badge" data-chat-unread hidden>۰</span>
+</a>
