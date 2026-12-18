@@ -1,0 +1,11 @@
+/* Only integration chrome; reference CSS supplies every public card and field. */
+.ln-modal-wrap .ln-dialog{border:0;padding:0;width:min(760px,96vw);max-height:92dvh;max-width:96vw;overflow:auto;border-radius:20px;margin:auto;}
+.ln-modal-wrap .ln-dialog::backdrop{background:#0008;}
+.ln-modal-wrap .ln-close{position:sticky;top:8px;float:left;margin:8px;z-index:110;font:500 14px "Loginova Vazirmatn",sans-serif;background:#fff;color:#222;border:1px solid #ddd;border-radius:8px;padding:8px 14px;cursor:pointer}
+.ln-modal-wrap .ln-open{font-family:"Loginova Vazirmatn",sans-serif;cursor:pointer}
+.loginova :is(button,input,a):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.loginova .lv-no-script{position:absolute;top:10px;inset-inline:15px;text-align:center;padding:8px;color:#111;background:#fff;border-radius:8px;z-index:20;}
+.loginova .stage{min-width:0;}
+.loginova .lv-methods{flex-wrap:wrap;}
+.loginova .lv-method{white-space:normal;}
+@media(max-height:520px){.loginova.lv-fullscreen .stage{padding-block:20px 34px}}

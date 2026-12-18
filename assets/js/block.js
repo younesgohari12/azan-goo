@@ -1,0 +1,1 @@
+(()=>{if(!window.wp?.blocks)return;const h=wp.element.createElement;wp.blocks.registerBlockType('loginova/auth',{title:'فرم ورود لاگینوا',icon:'lock',category:'widgets',edit:()=>h('div',{style:{padding:'24px',border:'1px dashed #6757db',borderRadius:'12px',textAlign:'center'}},'فرم واقعی لاگینوا در صفحه منتشرشده نمایش داده می‌شود.'),save:()=>null});})();

@@ -1,0 +1,510 @@
+.loginova.lv-theme-1 *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', "Loginova Vazirmatn", 'Segoe UI', Tahoma, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+.loginova.lv-theme-1{
+    height: 100%;
+    overflow: hidden;
+  }
+.loginova.lv-theme-1 .bg{
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(-45deg, #ff6b9d, #7b5cff, #00d4ff, #ff9a3c, #ff6b9d);
+    background-size: 400% 400%;
+    animation: lv1-gradientMove 18s ease infinite;
+    z-index: -2;
+  }
+@keyframes lv1-gradientMove{
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+.loginova.lv-theme-1 .blob{
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.52;
+    z-index: -1;
+    animation: lv1-float 12s ease-in-out infinite;
+  }
+.loginova.lv-theme-1 .blob-1{ width: 380px; height: 380px; background: #ff6b9d; top: -100px; right: -100px; animation-delay: 0s; }
+.loginova.lv-theme-1 .blob-2{ width: 320px; height: 320px; background: #00d4ff; bottom: -80px; left: -80px; animation-delay: -4s; }
+.loginova.lv-theme-1 .blob-3{ width: 260px; height: 260px; background: #ffb84d; top: 40%; left: 50%; animation-delay: -8s; }
+@keyframes lv1-float{
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%      { transform: translate(40px, -40px) scale(1.1); }
+  }
+.loginova.lv-theme-1 .stage{
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+.loginova.lv-theme-1 .card{
+    width: 100%;
+    max-width: 390px;
+    padding: 42px 32px 36px;
+    border-radius: 34px;
+
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    box-shadow:
+      0 30px 60px rgba(0, 0, 0, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+
+    color: #fff;
+    animation: lv1-cardIn 1s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+    position: relative;
+    overflow: hidden;
+    transition: height 0.5s cubic-bezier(0.25, 1, 0.3, 1);
+    perspective: 1000px;
+  }
+.loginova.lv-theme-1 .card::before{
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.85), transparent);
+  }
+@keyframes lv1-cardIn{
+    0%   { opacity: 0; transform: translateY(40px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+.loginova.lv-theme-1 .logo{
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ffffff33, #ffffff11);
+    border: 1px solid rgba(255,255,255,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    animation: lv1-pulse 3s ease-in-out infinite;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+.loginova.lv-theme-1 .logo svg{ width: 32px; height: 32px; transition: transform 0.5s ease; }
+@keyframes lv1-pulse{
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.06); }
+  }
+.loginova.lv-theme-1 .header-text{
+    transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+.loginova.lv-theme-1 h1{
+    text-align: center;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    margin-bottom: 8px;
+  }
+.loginova.lv-theme-1 .subtitle{
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.7;
+    opacity: 0.78;
+    margin-bottom: 26px;
+    min-height: 20px;
+    font-weight: 400;
+  }
+.loginova.lv-theme-1 .form-body{
+    transform-style: preserve-3d;
+    margin-bottom: 24px; 
+  }
+.loginova.lv-theme-1 .fields-wrapper{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+.loginova.lv-theme-1 .field{
+    position: relative;
+    transform-origin: center top;
+  }
+.loginova.lv-theme-1 .field.enter-field{
+    animation: lv1-fieldEnter 0.65s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 75ms);
+  }
+@keyframes lv1-fieldEnter{
+    0% {
+      opacity: 0;
+      transform: translateY(22px) rotateX(-45deg) scale(0.88);
+      filter: blur(4px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg) scale(1);
+      filter: blur(0);
+    }
+  }
+.loginova.lv-theme-1 .fields-wrapper.exit-fields .field{
+    animation: lv1-fieldExit 0.32s cubic-bezier(0.4, 0, 0.8, 0.4) both;
+    animation-delay: calc(var(--i, 0) * 40ms);
+  }
+@keyframes lv1-fieldExit{
+    0% {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg) scale(1);
+      filter: blur(0);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-18px) rotateX(40deg) scale(0.9);
+      filter: blur(5px);
+    }
+  }
+.loginova.lv-theme-1 .field input{
+    width: 100%;
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    font-size: 14.5px;
+    outline: none;
+    transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
+    backdrop-filter: blur(10px);
+  }
+.loginova.lv-theme-1 .field input[type="password"],.loginova.lv-theme-1 .field input.has-toggle{
+    padding-left: 48px;
+  }
+.loginova.lv-theme-1 .field input[type="tel"]{
+    direction: ltr;
+    text-align: right;
+    letter-spacing: 0.6px;
+  }
+.loginova.lv-theme-1 .field input::placeholder{
+    color: rgba(255,255,255,0.58);
+    transition: opacity 0.2s;
+    letter-spacing: 0;
+  }
+.loginova.lv-theme-1 .field input:focus::placeholder{
+    opacity: 0.42;
+  }
+.loginova.lv-theme-1 .field input:focus{
+    border-color: rgba(255,255,255,0.85);
+    background: rgba(255,255,255,0.22);
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.14), 0 8px 20px rgba(0,0,0,0.12);
+    transform: scale(1.015);
+  }
+.loginova.lv-theme-1 .field input.invalid{
+    border-color: rgba(255, 90, 120, 0.9);
+    box-shadow: 0 0 0 4px rgba(255, 90, 120, 0.22);
+    animation: lv1-shake 0.4s ease;
+  }
+.loginova.lv-theme-1 .field input.valid{
+    border-color: rgba(110, 255, 190, 0.85);
+    box-shadow: 0 0 0 4px rgba(110, 255, 190, 0.18);
+  }
+@keyframes lv1-shake{
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+.loginova.lv-theme-1 .toggle-pass{
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+    opacity: 0.85;
+  }
+.loginova.lv-theme-1 .toggle-pass:hover{
+    background: rgba(255,255,255,0.25);
+    transform: translateY(-50%) scale(1.08);
+  }
+.loginova.lv-theme-1 .toggle-pass svg{ width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; }
+.loginova.lv-theme-1 .checkbox-label{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.92);
+    padding: 3px 2px;
+    border-radius: 10px;
+    transition: opacity 0.25s ease;
+  }
+.loginova.lv-theme-1 .checkbox-label input[type="checkbox"]{
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+.loginova.lv-theme-1 .checkbox-box{
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.4),
+      0 3px 10px rgba(0, 0, 0, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      background 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+      border-color 0.3s ease,
+      box-shadow 0.35s ease,
+      transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+  }
+.loginova.lv-theme-1 .checkbox-box::before{
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 45%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.25), transparent);
+    pointer-events: none;
+  }
+.loginova.lv-theme-1 .checkbox-box svg{
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: #6c4dff;
+    stroke-width: 2.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    transform: scale(0.5);
+    transition:
+      stroke-dashoffset 0.35s cubic-bezier(0.65, 0, 0.35, 1) 0.05s,
+      transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    z-index: 1;
+  }
+.loginova.lv-theme-1 .checkbox-label:hover .checkbox-box{
+    border-color: rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.22);
+    transform: scale(1.06);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.55),
+      0 5px 14px rgba(0, 0, 0, 0.16);
+  }
+.loginova.lv-theme-1 .checkbox-label:active .checkbox-box{
+    transform: scale(0.92);
+  }
+.loginova.lv-theme-1 .checkbox-label input:checked + .checkbox-box{
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(235, 240, 255, 0.84));
+    border-color: rgba(255, 255, 255, 0.98);
+    box-shadow:
+      0 0 0 3.5px rgba(255, 255, 255, 0.16),
+      0 6px 18px rgba(255, 255, 255, 0.32),
+      0 4px 12px rgba(108, 77, 255, 0.22),
+      inset 0 1px 0 #ffffff;
+    transform: scale(1.07);
+  }
+.loginova.lv-theme-1 .checkbox-label input:checked + .checkbox-box svg{
+    stroke-dashoffset: 0;
+    transform: scale(1);
+  }
+.loginova.lv-theme-1 .checkbox-label:hover input:checked + .checkbox-box{
+    background: #ffffff;
+    transform: scale(1.11);
+    box-shadow:
+      0 0 0 4px rgba(255, 255, 255, 0.22),
+      0 8px 22px rgba(255, 255, 255, 0.4),
+      0 4px 14px rgba(108, 77, 255, 0.28);
+  }
+.loginova.lv-theme-1 .checkbox-label input:focus-visible + .checkbox-box{
+    outline: 2px solid rgba(255, 255, 255, 0.85);
+    outline-offset: 3px;
+  }
+.loginova.lv-theme-1 .options{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    margin: 2px 4px 16px;
+    opacity: 0.9;
+  }
+.loginova.lv-theme-1 .link-btn{
+    color: #fff;
+    text-decoration: none;
+    background: none;
+    border: none;
+    font-size: 12.5px;
+    font-family: inherit;
+    cursor: pointer;
+    opacity: 0.9;
+    transition: opacity 0.2s, transform 0.2s;
+    padding: 2px 4px;
+    position: relative;
+  }
+.loginova.lv-theme-1 .link-btn::after{
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 4px;
+    width: 0;
+    height: 1px;
+    background: #fff;
+    transition: width 0.3s ease;
+  }
+.loginova.lv-theme-1 .link-btn:hover::after{ width: calc(100% - 8px); }
+.loginova.lv-theme-1 .link-btn:active{ transform: scale(0.96); }
+.loginova.lv-theme-1 .btn{
+    width: 100%;
+    padding: 16px;
+    margin-top: 0;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.45);
+    background: rgba(255,255,255,0.28);
+    color: #fff;
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    backdrop-filter: blur(12px) saturate(180%);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.55);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+.loginova.lv-theme-1 .btn::before{
+    content: "";
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent);
+    transition: left 0.6s ease;
+  }
+.loginova.lv-theme-1 .btn:hover{
+    transform: translateY(-2px);
+    background: rgba(255,255,255,0.4);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.7);
+  }
+.loginova.lv-theme-1 .btn:hover::before{ left: 100%; }
+.loginova.lv-theme-1 .btn:active{ transform: translateY(0) scale(0.98); }
+.loginova.lv-theme-1 .btn.loading{
+    pointer-events: none;
+    opacity: 0.85;
+  }
+.loginova.lv-theme-1 .spinner{
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255,255,255,0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: lv1-spin 0.7s linear infinite;
+    display: none;
+  }
+.loginova.lv-theme-1 .btn.loading .spinner{ display: block; }
+@keyframes lv1-spin{
+    to { transform: rotate(360deg); }
+  }
+.loginova.lv-theme-1 .signup{
+    text-align: center;
+    margin-top: 22px;
+    font-size: 12.5px;
+    opacity: 0.86;
+  }
+.loginova.lv-theme-1 .toast{
+    position: absolute;
+    top: 26px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-110px);
+    background: rgba(28, 28, 38, 0.46);
+    backdrop-filter: blur(26px) saturate(180%);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.26);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.35);
+    opacity: 0;
+    transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    z-index: 100;
+    pointer-events: none;
+    white-space: nowrap;
+    max-width: calc(100vw - 32px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+.loginova.lv-theme-1 .toast.show{
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+@media (max-width: 400px){.loginova.lv-theme-1 .card{ padding: 34px 22px 28px; }
+.loginova.lv-theme-1 h1{ font-size: 21px; }
+.loginova.lv-theme-1 .toast{ font-size: 12.5px; padding: 11px 20px; }}
+.loginova.lv-theme-1{ height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
+.loginova.lv-theme-1 .stage{ height: auto; min-height: 100vh; min-height: 100dvh; }
+.loginova.lv-theme-1 .lv-hidden{ display: none !important; }
+.loginova.lv-theme-1 .lv-methods{ display: flex; gap: 6px; padding: 4px; margin-bottom: 14px;
+  border-radius: 14px; background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.22);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%); }
+.loginova.lv-theme-1 .lv-method{ flex: 1; min-width: 0; padding: 9px 4px; border: none; border-radius: 11px;
+  background: transparent; color: rgba(255,255,255,.78); font-family: inherit;
+  font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap;
+  transition: background .25s ease, color .25s ease; }
+.loginova.lv-theme-1 .lv-method:hover{ background: rgba(255,255,255,.18); color: #fff; }
+.loginova.lv-theme-1 .lv-method[aria-pressed="true"]{ background: rgba(255,255,255,.30); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55); }
+.loginova.lv-theme-1 .field input.lv-ltr{ direction: ltr; text-align: right; letter-spacing: .6px; }
+.loginova.lv-theme-1 .field input.lv-otp{ direction: ltr; text-align: center; font-size: 17px;
+  letter-spacing: .38em; text-indent: .38em; font-weight: 600; }
+.loginova.lv-theme-1 .lv-extras:empty{ display: none; }
+.loginova.lv-theme-1 .lv-otp-row{ display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px;
+  margin-top: 14px; font-size: 12.5px; color: rgba(255,255,255,.9); }
+.loginova.lv-theme-1 .lv-timer{ opacity: .72; }
+.loginova.lv-theme-1 .lv-resend[disabled]{ opacity: .42; pointer-events: none; }
+.loginova.lv-theme-1 .lv-resend[disabled]::after{ display: none; }
+.loginova.lv-theme-1 .lv-badge{ position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+  padding: 7px 14px; border-radius: 999px; font-size: 11.5px; z-index: 90;
+  background: rgba(20,20,30,.55); color: #fff; border: 1px solid rgba(255,255,255,.25);
+  backdrop-filter: blur(18px); pointer-events: none; }
+@media (prefers-reduced-motion: reduce){.loginova.lv-theme-1 .field.enter-field,.loginova.lv-theme-1 .fields-wrapper.exit-fields .field,.loginova.lv-theme-1 .card,.loginova.lv-theme-1 .logo,.loginova.lv-theme-1 .blob,.loginova.lv-theme-1 .bg{ animation: none !important; }
+.loginova.lv-theme-1 .btn,.loginova.lv-theme-1 .link-btn,.loginova.lv-theme-1 .field input,.loginova.lv-theme-1 .toggle-pass,.loginova.lv-theme-1 .lv-method{ transition-duration: .01ms !important; }}
+.loginova.lv-theme-1{position:relative;isolation:isolate;display:block;width:100%;height:auto;min-height:0;overflow:hidden;direction:rtl;margin:0;box-sizing:border-box;font-family:var(--ln-font,"Loginova Vazirmatn",Tahoma,sans-serif);}
+.loginova.lv-theme-1 .stage{height:auto;min-height:600px;min-height:min(600px,100dvh);}
+.loginova.lv-theme-1.lv-fullscreen{min-height:100vh;min-height:100dvh;}
+.loginova.lv-theme-1.lv-fullscreen .stage{min-height:100vh;min-height:100dvh;}
+.loginova.lv-theme-1 .stage{box-sizing:border-box;}
+.loginova.lv-theme-1 [hidden]{display:none!important;}
+.loginova.lv-theme-1 .lv-custom-bg{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;z-index:-1;pointer-events:none;}
+.loginova.lv-theme-1 .logo img{width:100%;height:100%;object-fit:contain;border-radius:inherit;}
+.loginova.lv-theme-1[style*="--ln-font"] *{font-family:var(--ln-font)!important;}
+.loginova.lv-theme-1[style*="--ln-radius"] .card{border-radius:var(--ln-radius);}
+.loginova.lv-theme-1[style*="--ln-size"] .field input,.loginova.lv-theme-1[style*="--ln-size"] .btn{font-size:var(--ln-size);}
+.loginova.lv-theme-1[style*="--ln-shadow"] .card{box-shadow:0 24px 60px rgba(0,0,0,var(--ln-shadow));}
+.loginova.lv-theme-1[style*="--ln-primary"] .btn,.loginova.lv-theme-1[style*="--ln-secondary"] .btn{background:linear-gradient(135deg,var(--ln-primary,#fff),var(--ln-secondary,#e6e7ff));}
+.loginova.lv-theme-1 .lv-badge{position:absolute;}

@@ -1,0 +1,521 @@
+.loginova.ln-theme-3{
+    --font-main: "Vazirmatn", "SF Pro Display", -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", Tahoma, "IRANSans", "Vazir", sans-serif;
+
+    
+    --ink: #171b2e;
+    --ink-soft: #4f5871;
+    --muted: #7a839b;
+    --line: #e6e9f3;
+    --field-bg: #f5f6fb;
+    --surface: #ffffff;
+
+    --violet: #7c5cff;
+    --sky: #4f8cff;
+    --mint: #23b58f;
+    --coral: #f25c6a;
+  }
+.loginova.ln-theme-3 *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-main);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+.loginova.ln-theme-3 input,.loginova.ln-theme-3 button,.loginova.ln-theme-3 textarea,.loginova.ln-theme-3 select{ font-family: inherit; }
+.loginova.ln-theme-3 input::placeholder{ font-family: inherit; }
+.loginova.ln-theme-3,.loginova.ln-theme-3{
+    height: 100%;
+    overflow:hidden;
+    font-family: var(--font-main);
+    color: var(--ink);
+  }
+.loginova.ln-theme-3{
+    background:
+      radial-gradient(760px 560px at 92% -10%, rgba(124, 92, 255, 0.13), transparent 70%),
+      radial-gradient(680px 520px at -10% 108%, rgba(79, 140, 255, 0.13), transparent 70%),
+      radial-gradient(520px 420px at 50% 118%, rgba(35, 181, 143, 0.08), transparent 70%),
+      #f6f7fc;
+    background-attachment: fixed;
+  }
+.loginova.ln-theme-3::before{
+    content: "";
+    position:absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--violet), var(--sky), var(--mint));
+    opacity: 0.9;
+    z-index: 5;
+  }
+.loginova.ln-theme-3 .stage{
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+.loginova.ln-theme-3 .card-wrap{
+    position: relative;
+    width: 100%;
+    max-width: 394px;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+  }
+.loginova.ln-theme-3 .card{
+    width: 100%;
+    padding: 42px 34px 36px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(23, 27, 46, 0.07);
+    box-shadow:
+      0 30px 70px rgba(23, 27, 46, 0.10),
+      0 4px 14px rgba(23, 27, 46, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+    color: var(--ink);
+    font-family: var(--font-main);
+    position: relative;
+    overflow:hidden;
+    animation: ln3-cardIn 0.85s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+    transition: height 0.5s cubic-bezier(0.25, 1, 0.3, 1);
+  }
+.loginova.ln-theme-3 .card::before{
+    content: "";
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    height: 220px;
+    background: radial-gradient(closest-side, rgba(124, 92, 255, 0.10), transparent);
+    pointer-events: none;
+  }
+@keyframes ln3-cardIn{
+    0%   { opacity: 0; transform: translateY(34px) scale(0.96); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+.loginova.ln-theme-3 .logo{
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 18px;
+    border-radius: 19px;
+    background: linear-gradient(150deg, #f2efff, #e8f1ff);
+    border: 1px solid #e4e8f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+      0 10px 24px rgba(110, 120, 255, 0.16),
+      inset 0 1px 0 #ffffff;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+  }
+.loginova.ln-theme-3 .logo svg{ width: 28px; height: 28px; }
+.loginova.ln-theme-3 .header-text{
+    transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+.loginova.ln-theme-3 h1{
+    font-family: var(--font-main);
+    text-align: center;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+.loginova.ln-theme-3 .subtitle{
+    font-family: var(--font-main);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.85;
+    color: var(--muted);
+    margin-bottom: 28px;
+    min-height: 20px;
+  }
+.loginova.ln-theme-3 .form-body{
+    transform-style: preserve-3d;
+    margin-bottom: 24px; 
+  }
+.loginova.ln-theme-3 .fields-wrapper{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+.loginova.ln-theme-3 .field{
+    position: relative;
+    transform-origin: center top;
+  }
+.loginova.ln-theme-3 .field.enter-field{
+    animation: ln3-fieldEnter 0.6s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+@keyframes ln3-fieldEnter{
+    0% {
+      opacity: 0;
+      transform: translateY(20px) rotateX(-40deg) scale(0.9);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg) scale(1);
+    }
+  }
+.loginova.ln-theme-3 .fields-wrapper.exit-fields .field{
+    animation: ln3-fieldExit 0.3s cubic-bezier(0.4, 0, 0.8, 0.4) both;
+    animation-delay: calc(var(--i, 0) * 38ms);
+  }
+@keyframes ln3-fieldExit{
+    0% {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-16px) rotateX(35deg) scale(0.92);
+    }
+  }
+.loginova.ln-theme-3 .field input{
+    width: 100%;
+    padding: 15px 16px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: var(--field-bg);
+    color: var(--ink);
+    font-family: var(--font-main);
+    font-size: 14.5px;
+    font-weight: 500;
+    outline: none;
+    transition:
+      border-color 0.22s ease,
+      background 0.22s ease,
+      box-shadow 0.22s ease;
+  }
+.loginova.ln-theme-3 .field input[type="password"],.loginova.ln-theme-3 .field input.has-toggle{
+    padding-left: 48px;
+  }
+.loginova.ln-theme-3 .field input[type="tel"]{
+    direction: ltr;
+    text-align: right;
+    letter-spacing: 0.6px;
+  }
+.loginova.ln-theme-3 .field input::placeholder{
+    font-family: var(--font-main);
+    color: #9aa3b8;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+.loginova.ln-theme-3 .field input:focus{
+    border-color: var(--violet);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.14);
+  }
+.loginova.ln-theme-3 .field input.valid{
+    border-color: var(--mint);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(35, 181, 143, 0.14);
+  }
+.loginova.ln-theme-3 .field input.invalid{
+    border-color: var(--coral);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(242, 92, 106, 0.14);
+    animation: ln3-shake 0.4s ease;
+  }
+@keyframes ln3-shake{
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+  }
+.loginova.ln-theme-3 .toggle-pass{
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid #e1e6f3;
+    background: #eef1fa;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  }
+.loginova.ln-theme-3 .toggle-pass:hover{
+    background: #e6ebf8;
+    border-color: #cfd7ee;
+    transform: translateY(-50%) scale(1.06);
+  }
+.loginova.ln-theme-3 .toggle-pass svg{
+    width: 18px;
+    height: 18px;
+    stroke: #5b6478;
+    fill: none;
+    stroke-width: 2;
+  }
+.loginova.ln-theme-3 .cb{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    font-family: var(--font-main);
+    font-size: 12.5px;
+    font-weight: 400;
+    color: #4b5468;
+    padding: 3px 2px;
+  }
+.loginova.ln-theme-3 .cb input[type="checkbox"]{
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+.loginova.ln-theme-3 .cb-box{
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border-radius: 7px;
+    background: #ffffff;
+    border: 1.5px solid #d7dcea;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 2px rgba(23, 27, 46, 0.05);
+    transition:
+      background 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+      border-color 0.25s ease,
+      box-shadow 0.3s ease,
+      transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+.loginova.ln-theme-3 .cb-box svg{
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    transform: scale(0.55);
+    transition:
+      stroke-dashoffset 0.34s cubic-bezier(0.65, 0, 0.35, 1) 0.05s,
+      transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+.loginova.ln-theme-3 .cb:hover .cb-box{
+    border-color: #b9c1da;
+    transform: scale(1.06);
+    box-shadow: 0 3px 10px rgba(23, 27, 46, 0.10);
+  }
+.loginova.ln-theme-3 .cb:active .cb-box{ transform: scale(0.92); }
+.loginova.ln-theme-3 .cb input:checked + .cb-box{
+    background: linear-gradient(135deg, var(--violet), var(--sky));
+    border-color: transparent;
+    box-shadow:
+      0 0 0 3px rgba(124, 92, 255, 0.16),
+      0 6px 16px rgba(110, 120, 255, 0.35);
+    transform: scale(1.06);
+  }
+.loginova.ln-theme-3 .cb input:checked + .cb-box svg{
+    stroke-dashoffset: 0;
+    transform: scale(1);
+  }
+.loginova.ln-theme-3 .cb:hover input:checked + .cb-box{
+    transform: scale(1.11);
+  }
+.loginova.ln-theme-3 .cb input:focus-visible + .cb-box{
+    outline: 2px solid var(--violet);
+    outline-offset: 3px;
+  }
+.loginova.ln-theme-3 .options{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-main);
+    font-size: 12.5px;
+    margin: 2px 4px 16px;
+  }
+.loginova.ln-theme-3 .link-btn{
+    color: var(--ink-soft);
+    text-decoration: none;
+    background: none;
+    border: none;
+    font-family: var(--font-main);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 2px 4px;
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    vertical-align: baseline;
+    transition: color 0.22s ease, transform 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+.loginova.ln-theme-3 .link-btn::after{
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    left: 4px;
+    right: 4px;
+    height: 1.5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--violet), var(--sky));
+    transform: scaleX(0);
+    transform-origin: right center;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    transition:
+      transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.25s ease;
+  }
+.loginova.ln-theme-3 .link-btn:hover{ color: var(--ink); }
+.loginova.ln-theme-3 .link-btn:hover::after,.loginova.ln-theme-3 .link-btn:focus-visible::after{
+    transform: scaleX(1);
+    opacity: 1;
+  }
+.loginova.ln-theme-3 .link-btn:focus-visible{ outline: none; }
+.loginova.ln-theme-3 .link-btn:active{ transform: scale(0.96); }
+.loginova.ln-theme-3 .btn{
+    width: 100%;
+    padding: 16px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(135deg, var(--violet), var(--sky));
+    color: #ffffff;
+    font-family: var(--font-main);
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    position: relative;
+    overflow:hidden;
+    box-shadow: 0 12px 26px rgba(110, 120, 255, 0.30);
+    transition:
+      transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+      box-shadow 0.28s ease,
+      filter 0.28s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+.loginova.ln-theme-3 .btn::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+    transition: left 0.65s ease;
+    z-index: 0;
+  }
+.loginova.ln-theme-3 .btn > span:not(.ripple){
+    position: relative;
+    z-index: 2;
+  }
+.loginova.ln-theme-3 .btn:hover{
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    box-shadow: 0 18px 34px rgba(110, 120, 255, 0.38);
+  }
+.loginova.ln-theme-3 .btn:hover::before{ left: 100%; }
+.loginova.ln-theme-3 .btn:active{ transform: translateY(0) scale(0.985); }
+.loginova.ln-theme-3 .btn.loading{
+    pointer-events: none;
+    opacity: 0.86;
+  }
+.loginova.ln-theme-3 .ripple{
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(0);
+    animation: ln3-rippleAnim 0.65s ease-out forwards;
+    pointer-events: none;
+    z-index: 1;
+  }
+@keyframes ln3-rippleAnim{
+    to { transform: scale(3.2); opacity: 0; }
+  }
+.loginova.ln-theme-3 .spinner{
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: ln3-spin 0.7s linear infinite;
+    display: none;
+  }
+.loginova.ln-theme-3 .btn.loading .spinner{ display: block; }
+@keyframes ln3-spin{ to { transform: rotate(360deg); } }
+.loginova.ln-theme-3 .signup{
+    font-family: var(--font-main);
+    text-align: center;
+    margin-top: 22px;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+.loginova.ln-theme-3 .toast{
+    position:absolute;
+    top: 26px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-120px);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid #e7eaf4;
+    color: var(--ink);
+    font-family: var(--font-main);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    padding: 12px 22px 12px 18px;
+    border-radius: 999px;
+    box-shadow: 0 18px 40px rgba(23, 27, 46, 0.14);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100;
+    white-space: nowrap;
+    max-width: calc(100vw - 32px);
+    overflow:hidden;
+    text-overflow: ellipsis;
+    transition:
+      transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+      opacity 0.35s ease;
+  }
+.loginova.ln-theme-3 .toast::before{
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--violet), var(--sky));
+  }
+.loginova.ln-theme-3 .toast.show{
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+@media  (max-width: 420px) {.loginova.ln-theme-3 .card{ padding: 34px 22px 28px; }
+.loginova.ln-theme-3 h1{ font-size: 23px; }
+.loginova.ln-theme-3 .toast{ font-size: 12.5px; padding: 11px 18px; }}
+@media  (prefers-reduced-motion: reduce) {.loginova.ln-theme-3 .field.enter-field,.loginova.ln-theme-3 .fields-wrapper.exit-fields .field,.loginova.ln-theme-3 .card{ animation: none !important; }
+.loginova.ln-theme-3 .btn,.loginova.ln-theme-3 .link-btn,.loginova.ln-theme-3 .field input{ transition-duration: 0.01ms !important; }}
+.loginova.ln-theme-3{position:relative;isolation:isolate;min-height:600px;height:auto;overflow:hidden;direction:rtl;font-family:var(--ln-font,Tahoma,Arial,sans-serif);box-sizing:border-box;}
+.loginova.ln-theme-3 .stage{height:auto;min-height:600px;padding:24px 16px;position:relative;}
+.loginova.ln-theme-3 .card-wrap{width:100%;max-width:394px;position:relative;}
+.loginova.ln-theme-3 .card{max-width:394px;margin:auto;border-radius:var(--ln-radius,30px);}
+.loginova.ln-theme-3 .bg,.loginova.ln-theme-3 .blob,.loginova.ln-theme-3 .grid,.loginova.ln-theme-3 .aurora,.loginova.ln-theme-3 .grain{pointer-events:none;}

@@ -1,0 +1,74 @@
+# Base44 development environment for the Loginova WordPress plugin.
+# The plugin runs straight from this checkout (bind mount) on host port 3000.
+services:
+  db:
+    image: mysql:8.0
+    restart: on-failure
+    command: ["--default-authentication-plugin=mysql_native_password", "--character-set-server=utf8mb4"]
+    environment:
+      MYSQL_ROOT_PASSWORD: loginova_root_dev
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: loginova
+      MYSQL_PASSWORD: loginova_dev
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-ploginova_root_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  wp:
+    image: wordpress:php8.3-apache
+    restart: on-failure
+    ports:
+      - "3000:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: loginova
+      WORDPRESS_DB_PASSWORD: loginova_dev
+      BASE44_PREVIEW_MODE: ${BASE44_PREVIEW_MODE:-}
+      BASE44_PUBLIC_HOST_SUFFIX: ${BASE44_PUBLIC_HOST_SUFFIX:-}
+    volumes:
+      - wp_data:/var/www/html
+      - ./:/var/www/html/wp-content/plugins/loginova
+      - ./dev/wp-config.php:/var/www/html/wp-config.php
+      - ./dist:/var/www/html/downloads:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1/wp-login.php || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 45s
+
+  # One-shot WordPress install and plugin activation:
+  #   docker compose -f docker-compose.base44.yml run --rm setup
+  setup:
+    image: wordpress:cli-php8.3
+    profiles: ["setup"]
+    depends_on:
+      db:
+        condition: service_healthy
+      wp:
+        condition: service_started
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: loginova
+      WORDPRESS_DB_PASSWORD: loginova_dev
+    user: "33:33"
+    volumes:
+      - wp_data:/var/www/html
+      - ./:/var/www/html/wp-content/plugins/loginova
+      - ./dev/wp-config.php:/var/www/html/wp-config.php
+      - ./dev:/dev-setup:ro
+    entrypoint: ["sh", "/dev-setup/setup.sh"]
+
+volumes:
+  db_data:
+  wp_data:
